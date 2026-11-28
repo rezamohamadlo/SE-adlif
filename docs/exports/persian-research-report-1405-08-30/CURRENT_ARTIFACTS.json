@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "recorded_date": "2026-11-28",
+  "scope": "Current artifact identity and presentation-version relationships only.",
+  "scientific_execution": false,
+  "tests_run": false,
+  "inspection_methods": [
+    "SHA-256 of current files",
+    "DOCX paragraph-text comparison",
+    "DOCX embedded-image hash comparison"
+  ],
+  "historical_review": {
+    "path": "docs/exports/persian-research-report-1405-08-30/REVIEW.json",
+    "sha256": "94e1a750cff303c0ce89acb87db27c21fad72d3f740e5f44dc32ff9f9a7a329b",
+    "preserved_unchanged": true,
+    "interpretation": "The supervisor-guideline-report-fa.docx hash in REVIEW.json identifies the earlier reviewed Word file, which remains available as research-report-fa.docx. It does not authenticate the later editorial variants."
+  },
+  "artifacts": [
+    {
+      "path": "supervisor-guideline-report-fa.md",
+      "sha256": "3c85701217e3b2ed7983efe4d1e2d9953d3d5c080a3112721c6c24a5f84f7e40",
+      "relationship": "Matches the artifact hash recorded by the historical presentation review.",
+      "review_status": "matches_historical_presentation_review"
+    },
+    {
+      "path": "research-report-fa.md",
+      "sha256": "3c85701217e3b2ed7983efe4d1e2d9953d3d5c080a3112721c6c24a5f84f7e40",
+      "relationship": "Matches the artifact hash recorded by the historical presentation review.",
+      "review_status": "matches_historical_presentation_review"
+    },
+    {
+      "path": "supervisor-guideline-report-fa.pdf",
+      "sha256": "0de477ee3de36d5245ee74dab2affce73a1e96ea2d3c4ddc23f9dfb0de6df893",
+      "relationship": "Matches the artifact hash recorded by the historical presentation review.",
+      "review_status": "matches_historical_presentation_review"
+    },
+    {
+      "path": "research-report-fa.docx",
+      "sha256": "bd3bd87a6cd4fa7aca4173eda088749be50f1fb3486ef6220f4037d22f055536",
+      "relationship": "Matches the artifact hash recorded by the historical presentation review.",
+      "review_status": "matches_historical_presentation_review"
+    },
+    {
+      "path": "supervisor-guideline-report-fa.docx",
+      "sha256": "6a5a808d658a921d0aa7d23e32f7eab5e6be67c51eee5245ff74b93de061161d",
+      "relationship": "Later editorial Word variant; paragraph text and embedded image hashes match the other editorial Word variant.",
+      "review_status": "not_covered_by_historical_presentation_review",
+      "scientific_content_reverified": false
+    },
+    {
+      "path": "fourth_report.docx",
+      "sha256": "db99106f4aa9e10b223b5afecf72ac9c1a19ecf5d829cdcdfe4070a49751c38d",
+      "relationship": "Later editorial Word variant; paragraph text and embedded image hashes match the other editorial Word variant.",
+      "review_status": "not_covered_by_historical_presentation_review",
+      "scientific_content_reverified": false
+    }
+  ]
+}

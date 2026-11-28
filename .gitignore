@@ -214,6 +214,12 @@ tensorboard/
 .evaluation.lock
 .extension.lock
 .analysis.lock
+.io-compatibility.lock
+.suite.lock
+.report.lock
+
+# Temporary Microsoft Office owner files, while a report is open.
+~$*
 
 # Frozen-model pilot details are transferred separately; summaries retain provenance.
 results/**/diagnostic_rows/
@@ -230,3 +236,7 @@ results/experiments/shd_scratch_search_overlap_*/
 
 # Local historical research artifacts; transfer separately between PCs.
 /archive/
+
+# Generated source copies for isolated development; retain their small patches/manifests.
+results/experiments/**/cost_draft/checkout/
+results/experiments/**/gain_control_draft/checkout/
