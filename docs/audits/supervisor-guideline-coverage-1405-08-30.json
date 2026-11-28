@@ -1,0 +1,59 @@
+{
+  "date_jalali": "1405-08-30",
+  "date_gregorian": "2026-11-21",
+  "conclusion": "Core registered scope implemented/executed/reported; not every guideline suggestion or mechanism fully covered",
+  "all_guideline_requests_fully_implemented_and_reported": false,
+  "core_four_section_report_present": true,
+  "direct_scientific_blockers": [
+    "ECG temporal permutation lacks an authenticated label-region contract"
+  ],
+  "partial_mechanistic_coverage": [
+    "MT-TC useful stable versus brief evidence",
+    "LT-DTH learned constants versus input timescales",
+    "SA-MT transient/sustained mechanism uses feature proxies",
+    "sample difficulty only partially adjusted"
+  ],
+  "presentation_gaps": [
+    "input sparsity/count distributions not numerically displayed",
+    "class/individual input examples linked rather than embedded",
+    "MT-TC window diagnostic numeric detail linked rather than displayed",
+    "SSC time constants recorded but not numerically displayed; no equivalent reviewed ECG table"
+  ],
+  "unimplemented_suggested_features": [
+    "CV-ISI",
+    "separately defined low-activity channel fraction",
+    "dedicated burstiness descriptor"
+  ],
+  "unexecuted_conditional_suggestion": "Training on altered data",
+  "evidence_checks": {
+    "report_artifacts_match_presentation_review": true,
+    "main_sections": 4,
+    "permutation_summary_groups": 24,
+    "permutation_review_complete_hash_matches": true,
+    "stage8_registered_output_hashes_checked": 16
+  },
+  "input_sha256": {
+    "supervisor-guideline-report-fa.md": "3c85701217e3b2ed7983efe4d1e2d9953d3d5c080a3112721c6c24a5f84f7e40",
+    "supervisor_guideline.md": "0a1ff83d6d9118ed8425e2fa78a77f143943dfb11958b48c84090cf93f3ff844",
+    "scripts/adaptation_analysis/features.py": "86aacea315c9cd28b79d3e228c90415ae37b85d325011a4c92b430502a433b80",
+    "scripts/adaptation_statistics/methods.py": "b2ec305884a23290b264586c8c5cb92af9e88506901a933b97f97ba4d960eab0",
+    "scripts/adaptation_statistics/analyze.py": "eda67a1752f7ccaf65d4283230a3741e1357f1459f06e95367d9481f1c9f2d59",
+    "scripts/adaptation_ecg_extension/analysis.py": "a8c33cf18d60cf762e670123c5bf10ffbbf46b983262237df106fa6094a005d8",
+    "scripts/adaptation_ecg_extension/runtime.py": "4e6049ee42d8a3c5d4d31db104f30e0b50f969c0ac3a6e2f9ed68f8ec3686a05",
+    "scripts/adaptation_tc_windows/metrics.py": "a749893b0f29edf8d698f2099bdf194f3241fc42a5c9490bb40da15f6daa7992",
+    "scripts/adaptation_ssc_windows/metrics.py": "cf16f6b6d3d8251a2871d0dc46e0245f1de3d68056ee4773642ff12e67b0139d",
+    "results/experiments/adaptation_temporal_permutation_finalized_v1/SUMMARY.json": "946d71b004962d465d9bf0258759556f4d11fa720681c20ba03880593027a614",
+    "results/experiments/adaptation_temporal_permutation_finalized_v1/COMPLETE.json": "5c1669a7745c39e1d95fc31f9a0d48e8c973d6a9cad786167cbcd4c8641137f0",
+    "results/experiments/adaptation_temporal_permutation_finalized_v1/POST_RUN_REVIEW.json": "1686b27ee589e4d4a1d211b8a54e979a529cd815329d4e877d66ce71625e1568",
+    "results/experiments/adaptation_stage8_synthesis_v1/STAGE8_SCOPE_AUDIT.json": "afa263dea63db2b25d2b78d0f90f8e773d9909b496322e7f6c336fc600b13aa6",
+    "docs/exports/persian-research-report-1405-08-30/REVIEW.json": "94e1a750cff303c0ce89acb87db27c21fad72d3f740e5f44dc32ff9f9a7a329b",
+    "docs/audits/supervisor-stage6-closeout-2026-11-16.md": "a899774d4772afa62575038f61bbe90b659bd9b7f3436ba5b844caed252dd0e9",
+    "results/experiments/adaptation_stage7_suite_v1/POST_RUN_REVIEW.json": "f0c73171f795690ca254566ab4e04d0c1cd39df7ad398a64730ab645ea75873c"
+  },
+  "scientific_execution": false,
+  "tests_run": false,
+  "model_forward": false,
+  "new_statistical_aggregation": false,
+  "report_modified_by_this_audit": false,
+  "full_checkpoint_or_gradient_reverification": false
+}

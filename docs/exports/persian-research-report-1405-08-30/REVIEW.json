@@ -1,0 +1,35 @@
+{
+  "status": "presentation_verified",
+  "date_jalali": "1405-08-30",
+  "main_sections": 4,
+  "pdf_pages": 31,
+  "word_rendered_pages": 41,
+  "tables": 17,
+  "figures": 8,
+  "existing_numeric_table_rows_preserved": 171,
+  "full_validation_groups": 24,
+  "full_validation_table_rows_checked": 72,
+  "full_validation_summary_sha256": "946d71b004962d465d9bf0258759556f4d11fa720681c20ba03880593027a614",
+  "artifacts": {
+    "supervisor-guideline-report-fa.md": "3c85701217e3b2ed7983efe4d1e2d9953d3d5c080a3112721c6c24a5f84f7e40",
+    "supervisor-guideline-report-fa.pdf": "0de477ee3de36d5245ee74dab2affce73a1e96ea2d3c4ddc23f9dfb0de6df893",
+    "supervisor-guideline-report-fa.docx": "bd3bd87a6cd4fa7aca4173eda088749be50f1fb3486ef6220f4037d22f055536",
+    "research-report-fa.md": "3c85701217e3b2ed7983efe4d1e2d9953d3d5c080a3112721c6c24a5f84f7e40",
+    "research-report-fa.docx": "bd3bd87a6cd4fa7aca4173eda088749be50f1fb3486ef6220f4037d22f055536"
+  },
+  "sources": {
+    "scripts/rebuild_persian_research_report.py": "b675dc22ef848d003abbfa319adf4382c0fac747f715a86a1458a2b7a143b9ef",
+    "scripts/export_research_report_pdf.py": "799d28b2a6cf78338cfe64378b8b4264a33b6eb58a5dea986fc1197988e05f45"
+  },
+  "checks": [
+    "Jalali date confirmed using .NET PersianCalendar",
+    "PDF font embedding and visual page review",
+    "Word rendered in Microsoft Word; no blank pages",
+    "DOCX tables compared cell-for-cell with Markdown",
+    "72 new rows copied from saved summary; historical numerical rows preserved",
+    "Links checked; no supervisor-facing prose",
+    "Previous PDF and Markdown archive hashes matched historical export record"
+  ],
+  "scientific_execution": false,
+  "tests_run": false
+}
