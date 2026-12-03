@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-28",
+  "status": "first_stage_supervisor_review_package",
+  "language": {
+    "manuscript": "English",
+    "discussion": "Persian"
+  },
+  "scope": "Supervisor manuscript framework, abstract, introduction, related work, full mechanism equations and figure/table evidence plan. Detailed results sections remain reserved.",
+  "supervisor_manuscript_brief": "manuscript/guidance/supervisor-manuscript-guideline.md",
+  "authoritative_git_base": "8835502d986043dff5cbe9fe9de86386aae0193e",
+  "experiment_execution": false,
+  "scientific_tests": false,
+  "model_execution": false,
+  "new_statistical_analysis": false,
+  "input_identities": {
+    "manuscript/drafts/v01/manuscript_guideline.docx": "9b27b1dc97cf1213d6f56350e8d8466d8cdafbf5dd565b95bf5e00287fbab847",
+    "manuscript/guidance/manuscript_guideline.docx": "9b27b1dc97cf1213d6f56350e8d8466d8cdafbf5dd565b95bf5e00287fbab847",
+    "supervisor_guideline.md": "0a1ff83d6d9118ed8425e2fa78a77f143943dfb11958b48c84090cf93f3ff844",
+    "fourth_report.pdf": "7f074660d7fb0072e962189f646c8b6d13f9520b9f0bfd3cde78db5da3a4a3ed",
+    "docs/audits/local-preservation-supervisor-fourth-report-2026-11-28.json": "9e5c62e332d1c13425fd3b746c1b421eb674833648ed7f14f755df7a1cccd69f",
+    "results/experiments/adaptation_stage8_synthesis_v1/AGGREGATES.json": "3f13c0f0d7304101a267b06316878a6a6b1fb44f71de28d10f6a51c565fee39d",
+    "results/experiments/adaptation_stage8_synthesis_v1/SUMMARY.md": "48fcf0fb4f377c6b3d08898ea1e7b330141561af030e563ad3763b0a81f6a416",
+    "results/experiments/adaptation_stage7_suite_v1/MANIFEST.json": "9502a7e2003d7d9ed5bc7fc27b378fb33bb799f404b87198ba7b11f069964c32",
+    "results/experiments/adaptation_temporal_permutation_finalized_v1/SUMMARY.json": "946d71b004962d465d9bf0258759556f4d11fa720681c20ba03880593027a614",
+    "manuscript/guidance/supervisor-manuscript-guideline.md": "fac11d65988bf4a4a71a37187e6a93674c8527a7055ea4cf1e2a734fa7071226"
+  },
+  "equation_source_map": [
+    {
+      "equations": "1-4",
+      "preserved_source": "results/experiments/adaptation_stage7_suite_v1/source_snapshot/files/models/alif.py",
+      "sha256": "a07e84b2a6238a67585b9f927be4c5f4f514fb28234d24acecfc6c2608aa480d",
+      "symbols": [
+        "SEAdLIF.__init__.step_fn"
+      ],
+      "review_note": "Current post-reset state drives adaptation; reset spike detached."
+    },
+    {
+      "equations": "5",
+      "preserved_source": "results/experiments/adaptation_stage7_suite_v1/source_snapshot/files/models/helpers.py",
+      "sha256": "d50e6d7f16a75b4c793ce16e8c6629469ffe60ca0ec4c792b30409fec606fadd",
+      "symbols": [
+        "SLAYER",
+        "spike_grad_injection_function"
+      ],
+      "review_note": "Hard forward spike, exponential surrogate derivative."
+    },
+    {
+      "equations": "6-7",
+      "preserved_source": "results/experiments/adaptation_stage7_suite_v1/source_snapshot/files/models/ours/mt_adlif.py",
+      "sha256": "0460a93c46fc14b748ef450a82c15b916c3679132288a1fe3d98d881409642b8",
+      "symbols": [
+        "MTSEAdLIF.step"
+      ],
+      "review_note": "Static learned mixture; shared a,b,q across branches."
+    },
+    {
+      "equations": "8-9",
+      "preserved_source": "results/experiments/adaptation_stage7_suite_v1/source_snapshot/files/models/ours/amt_adlif.py",
+      "sha256": "506a65b10f69b31cae7404240af799052810608f38c11a8e7fa3aca60b2bb448",
+      "symbols": [
+        "AMTSEAdLIF.step",
+        "adaptation_mix"
+      ],
+      "review_note": "Previous spike fraction; zero-start traces; neuron-specific unconstrained gate gain."
+    },
+    {
+      "equations": "10-12",
+      "preserved_source": "results/experiments/adaptation_stage7_suite_v1/source_snapshot/files/functional/temporal_consistency.py",
+      "sha256": "843d901621fc503a503040858dd01cc4d53cb81fa9a348e62d7fb6807dd67ef9",
+      "symbols": [
+        "temporal_js_loss"
+      ],
+      "review_note": "Stride-one overlapping probability windows; same-label masks; pair-weighted JS."
+    },
+    {
+      "equations": "12",
+      "preserved_source": "results/experiments/adaptation_stage7_suite_v1/source_snapshot/files/models/ours/mt_consistency.py",
+      "sha256": "2878f77259cabac33ec031bab696a51b3e08bd04301c2cd0d8463ad2079f5475",
+      "symbols": [
+        "MTConsistencyMLPSNN.training_step"
+      ],
+      "review_note": "Supervised plus weighted JS only during training."
+    },
+    {
+      "equations": "12a-12b",
+      "preserved_source": "results/experiments/adaptation_stage7_suite_v1/source_snapshot/files/models/pl_module.py",
+      "sha256": "9305660b5dc02e67aa150b8123840a0c1355c49668660c125aebf8e0b36adde9",
+      "symbols": [
+        "aggregate_temporal_outputs",
+        "process_predictions_and_compute_losses"
+      ],
+      "review_note": "CrossEntropyLoss on dataset-specific block scores; no replacement SHD probability loss."
+    },
+    {
+      "equations": "13-14",
+      "preserved_source": "results/experiments/adaptation_stage7_suite_v1/source_snapshot/files/models/ours/sa_mt_adlif.py",
+      "sha256": "d7e8efc0e1cf1c37e88274dcf967cbd20b139e3db90482129dcf37e17bf8a44e",
+      "symbols": [
+        "SAMTSEAdLIF.step"
+      ],
+      "review_note": "Separate b_slow only; copy initialization; shared a."
+    },
+    {
+      "equations": "15",
+      "preserved_source": "results/experiments/adaptation_stage7_suite_v1/source_snapshot/files/models/ours/dth_adlif.py",
+      "sha256": "51efa18cf88c556dba8598ec351cdb50e9e7d4bf525b2bea993c449fcaf8f66d",
+      "symbols": [
+        "dynamic_threshold",
+        "initial_state"
+      ],
+      "review_note": "Absolute trace difference; gains shared per layer; target-rate initialization."
+    },
+    {
+      "equations": "16-17",
+      "preserved_source": "results/experiments/adaptation_stage7_suite_v1/source_snapshot/files/models/ours/lt_dth_adlif.py",
+      "sha256": "da1b0a2fb184487a9548ad8b6c54a74d33f77023827d02c3ef93a51327f27775",
+      "symbols": [
+        "trace_decays",
+        "_initial_logit"
+      ],
+      "review_note": "Disjoint bounded layer-scalar trace decays initialized at parent values."
+    }
+  ],
+  "derived_equations": {
+    "18": "Geometric exponential decay e-folding conversion, preserving dataset native units.",
+    "19": "Saved parent-minus-variant supervised loss and transformed-minus-clean benefit definitions."
+  },
+  "checks": {
+    "equation_tags": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "12a",
+      "12b",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19"
+    ],
+    "missing_local_links": [],
+    "abstract_LT_DTH_accuracy_differences_match_saved_display": true,
+    "reference_count": 15,
+    "planned_figures": 8,
+    "planned_tables": 10
+  },
+  "draft_identities": {
+    "manuscript/drafts/v01/manuscript-draft.md": "34c8a5283fd79f798c8ffbdf454433682f78958f25a902d06788c4a6c1ba99a2",
+    "manuscript/drafts/v01/authoring-plan.md": "365c27b574b2db39da3ddd0f6c80e0077b1fca16e4ae6735636ac262bfc58b60"
+  },
+  "open_items": [
+    "Supervisor review of framing and exact novelty scope",
+    "Figures1-5 explanatory diagrams and journal layouts for saved figures6-8",
+    "Results prose and publication tables after framework review",
+    "Journal format, authors/affiliations, release destination and citation style",
+    "An exhaustive priority review remains open for publication."
+  ],
+  "literature_checked_date": "2026-12-01",
+  "literature_scope": "Fifteen primary references. The targeted comparison covers fast and slow gating, branch-specific spike feedback, learned threshold-trace decays, and temporal self-distillation or alignment. The LT-Gate reference is a preprint.",
+  "historical_brief_source": {
+    "path": "paper_text.docx",
+    "commit": "8835502d986043dff5cbe9fe9de86386aae0193e",
+    "sha256": "9b27b1dc97cf1213d6f56350e8d8466d8cdafbf5dd565b95bf5e00287fbab847"
+  },
+  "revision_date": "2026-12-01",
+  "word_identity": {
+    "path": "manuscript/drafts/v01/manuscript-draft.docx",
+    "sha256": "c3c2185e50dcfe0c1500b6821fb92299ba11f0308b0b2d36e29d3410aa752718",
+    "source": "manuscript/drafts/v01/manuscript-draft.md",
+    "source_sha256": "34c8a5283fd79f798c8ffbdf454433682f78958f25a902d06788c4a6c1ba99a2",
+    "export_date": "2026-12-03",
+    "checks": {
+      "editable_equations": 79,
+      "display_equations": 21,
+      "table_rows_including_headers": [5, 5, 9, 11],
+      "external_links": 33
+    }
+  },
+  "historical_pdf_export": {
+    "path": "manuscript/archive/v01-pdf/manuscript-draft.pdf",
+    "manifest": "manuscript/archive/v01-pdf/manuscript-pdf-export.json",
+    "sha256": "919e8c7d2a8f12d96c74ff4bb86da52d0c36911da239d78b457bc97d52736c9c"
+  },
+  "supervisor_manuscript_brief_docx": "manuscript/drafts/v01/manuscript_guideline.docx"
+}

@@ -1,0 +1,439 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-11-28",
+  "report": "fourth_report.pdf",
+  "report_sha256": "7f074660d7fb0072e962189f646c8b6d13f9520b9f0bfd3cde78db5da3a4a3ed",
+  "scientific_execution": false,
+  "tests_run": false,
+  "method": "Fresh byte hashes for all outputs of 27 completion packages, stage8/permutation input bindings, original source snapshot, and report documents. No model loading, inference or statistical analysis.",
+  "unique_files": 28606,
+  "total_bytes_hashed": 19483694419,
+  "missing_files": [],
+  "tracking": {
+    "tracked": 23826,
+    "ignored_local": 4780,
+    "untracked_not_ignored": [],
+    "checkpoint_files_tracked": 0,
+    "checkpoint_files_local_ignored": 54,
+    "method": "NUL-delimited binary Git input/output to preserve exact Windows path names."
+  },
+  "completion_packages": [
+    {
+      "root": "results/experiments/adaptation_stage8_synthesis_v1",
+      "status": "complete",
+      "outputs": 16
+    },
+    {
+      "root": "results/experiments/adaptation_temporal_permutation_finalized_v1",
+      "status": "complete",
+      "outputs": 3316
+    },
+    {
+      "root": "results/experiments/adaptation_ecg_extension_v1",
+      "status": "complete",
+      "outputs": 163
+    },
+    {
+      "root": "results/experiments/adaptation_ecg_pairs_v2",
+      "status": "complete",
+      "outputs": 96
+    },
+    {
+      "root": "results/experiments/adaptation_lt_dth_full_validation_v1",
+      "status": "complete",
+      "outputs": 63
+    },
+    {
+      "root": "results/experiments/adaptation_lt_dth_full_validation_v1/statistics_v1",
+      "status": "complete",
+      "outputs": 9
+    },
+    {
+      "root": "results/experiments/adaptation_mechanism_full_validation_v1",
+      "status": "complete",
+      "outputs": 57
+    },
+    {
+      "root": "results/experiments/adaptation_mechanism_full_validation_v1/statistics_v1",
+      "status": "complete",
+      "outputs": 8
+    },
+    {
+      "root": "results/experiments/adaptation_mt_tc_full_validation_v1",
+      "status": "complete",
+      "outputs": 58
+    },
+    {
+      "root": "results/experiments/adaptation_mt_tc_full_validation_v1/statistics_v1",
+      "status": "complete",
+      "outputs": 8
+    },
+    {
+      "root": "results/experiments/adaptation_mt_tc_full_validation_v1/window_evidence_v1",
+      "status": "complete",
+      "outputs": 10
+    },
+    {
+      "root": "results/experiments/adaptation_sa_mt_full_validation_v1",
+      "status": "complete",
+      "outputs": 58
+    },
+    {
+      "root": "results/experiments/adaptation_sa_mt_full_validation_v1/statistics_v1",
+      "status": "complete",
+      "outputs": 8
+    },
+    {
+      "root": "results/experiments/adaptation_ssc_suite_v2",
+      "status": "complete",
+      "outputs": 230
+    },
+    {
+      "root": "results/experiments/adaptation_ssc_suite_v2/pairs/amt_mt/evaluation",
+      "status": "complete",
+      "outputs": 62
+    },
+    {
+      "root": "results/experiments/adaptation_ssc_suite_v2/pairs/amt_mt/statistics_v1",
+      "status": "complete",
+      "outputs": 8
+    },
+    {
+      "root": "results/experiments/adaptation_ssc_suite_v2/pairs/lt_dth/evaluation",
+      "status": "complete",
+      "outputs": 66
+    },
+    {
+      "root": "results/experiments/adaptation_ssc_suite_v2/pairs/lt_dth/statistics_v1",
+      "status": "complete",
+      "outputs": 8
+    },
+    {
+      "root": "results/experiments/adaptation_ssc_suite_v2/pairs/mt_tc/evaluation",
+      "status": "complete",
+      "outputs": 60
+    },
+    {
+      "root": "results/experiments/adaptation_ssc_suite_v2/pairs/mt_tc/statistics_v1",
+      "status": "complete",
+      "outputs": 8
+    },
+    {
+      "root": "results/experiments/adaptation_ssc_suite_v2/pairs/sa_mt/evaluation",
+      "status": "complete",
+      "outputs": 60
+    },
+    {
+      "root": "results/experiments/adaptation_ssc_suite_v2/pairs/sa_mt/statistics_v1",
+      "status": "complete",
+      "outputs": 8
+    },
+    {
+      "root": "results/experiments/adaptation_ssc_suite_v2/shared/amt_mt_full_validation",
+      "status": "complete",
+      "outputs": 57
+    },
+    {
+      "root": "results/experiments/adaptation_ssc_windows_v1",
+      "status": "complete",
+      "outputs": 256
+    },
+    {
+      "root": "results/experiments/adaptation_stage7_suite_v1",
+      "status": "complete",
+      "outputs": 15439
+    },
+    {
+      "root": "results/experiments/adaptation_stage7_suite_v1/origin_controls_v1",
+      "status": "complete",
+      "outputs": 4
+    },
+    {
+      "root": "results/experiments/adaptation_stage7_suite_v1/presentation_v1",
+      "status": "complete",
+      "outputs": 44
+    }
+  ],
+  "groups": {
+    "results/experiments/adaptation_stage8_synthesis_v1/outputs": {
+      "bindings": 16,
+      "passed": 16,
+      "mismatches": []
+    },
+    "results/experiments/adaptation_temporal_permutation_finalized_v1/outputs": {
+      "bindings": 3316,
+      "passed": 3316,
+      "mismatches": []
+    },
+    "results/experiments/adaptation_ecg_extension_v1/outputs": {
+      "bindings": 163,
+      "passed": 163,
+      "mismatches": []
+    },
+    "results/experiments/adaptation_ecg_pairs_v2/outputs": {
+      "bindings": 96,
+      "passed": 96,
+      "mismatches": []
+    },
+    "results/experiments/adaptation_lt_dth_full_validation_v1/outputs": {
+      "bindings": 63,
+      "passed": 63,
+      "mismatches": []
+    },
+    "results/experiments/adaptation_lt_dth_full_validation_v1/statistics_v1/outputs": {
+      "bindings": 9,
+      "passed": 9,
+      "mismatches": []
+    },
+    "results/experiments/adaptation_mechanism_full_validation_v1/outputs": {
+      "bindings": 57,
+      "passed": 57,
+      "mismatches": []
+    },
+    "results/experiments/adaptation_mechanism_full_validation_v1/statistics_v1/outputs": {
+      "bindings": 8,
+      "passed": 8,
+      "mismatches": []
+    },
+    "results/experiments/adaptation_mt_tc_full_validation_v1/outputs": {
+      "bindings": 58,
+      "passed": 58,
+      "mismatches": []
+    },
+    "results/experiments/adaptation_mt_tc_full_validation_v1/statistics_v1/outputs": {
+      "bindings": 8,
+      "passed": 8,
+      "mismatches": []
+    },
+    "results/experiments/adaptation_mt_tc_full_validation_v1/window_evidence_v1/outputs": {
+      "bindings": 10,
+      "passed": 10,
+      "mismatches": []
+    },
+    "results/experiments/adaptation_sa_mt_full_validation_v1/outputs": {
+      "bindings": 58,
+      "passed": 58,
+      "mismatches": []
+    },
+    "results/experiments/adaptation_sa_mt_full_validation_v1/statistics_v1/outputs": {
+      "bindings": 8,
+      "passed": 8,
+      "mismatches": []
+    },
+    "results/experiments/adaptation_ssc_suite_v2/outputs": {
+      "bindings": 230,
+      "passed": 230,
+      "mismatches": []
+    },
+    "results/experiments/adaptation_ssc_suite_v2/pairs/amt_mt/evaluation/outputs": {
+      "bindings": 62,
+      "passed": 62,
+      "mismatches": []
+    },
+    "results/experiments/adaptation_ssc_suite_v2/pairs/amt_mt/statistics_v1/outputs": {
+      "bindings": 8,
+      "passed": 8,
+      "mismatches": []
+    },
+    "results/experiments/adaptation_ssc_suite_v2/pairs/lt_dth/evaluation/outputs": {
+      "bindings": 66,
+      "passed": 66,
+      "mismatches": []
+    },
+    "results/experiments/adaptation_ssc_suite_v2/pairs/lt_dth/statistics_v1/outputs": {
+      "bindings": 8,
+      "passed": 8,
+      "mismatches": []
+    },
+    "results/experiments/adaptation_ssc_suite_v2/pairs/mt_tc/evaluation/outputs": {
+      "bindings": 60,
+      "passed": 60,
+      "mismatches": []
+    },
+    "results/experiments/adaptation_ssc_suite_v2/pairs/mt_tc/statistics_v1/outputs": {
+      "bindings": 8,
+      "passed": 8,
+      "mismatches": []
+    },
+    "results/experiments/adaptation_ssc_suite_v2/pairs/sa_mt/evaluation/outputs": {
+      "bindings": 60,
+      "passed": 60,
+      "mismatches": []
+    },
+    "results/experiments/adaptation_ssc_suite_v2/pairs/sa_mt/statistics_v1/outputs": {
+      "bindings": 8,
+      "passed": 8,
+      "mismatches": []
+    },
+    "results/experiments/adaptation_ssc_suite_v2/shared/amt_mt_full_validation/outputs": {
+      "bindings": 57,
+      "passed": 57,
+      "mismatches": []
+    },
+    "results/experiments/adaptation_ssc_windows_v1/outputs": {
+      "bindings": 256,
+      "passed": 256,
+      "mismatches": []
+    },
+    "results/experiments/adaptation_stage7_suite_v1/outputs": {
+      "bindings": 15439,
+      "passed": 15439,
+      "mismatches": []
+    },
+    "results/experiments/adaptation_stage7_suite_v1/origin_controls_v1/outputs": {
+      "bindings": 4,
+      "passed": 4,
+      "mismatches": []
+    },
+    "results/experiments/adaptation_stage7_suite_v1/presentation_v1/outputs": {
+      "bindings": 44,
+      "passed": 44,
+      "mismatches": []
+    },
+    "stage8_source_files": {
+      "bindings": 16814,
+      "passed": 16808,
+      "mismatches": [
+        {
+          "path": "models/ours/dth_adlif.py",
+          "expected_sha256": "51efa18cf88c556dba8598ec351cdb50e9e7d4bf525b2bea993c449fcaf8f66d",
+          "actual_sha256": "0c0cd22c46b84581f188191c706f60a85501182ed18370d8e4032b7cd7e6f835",
+          "status": "present"
+        },
+        {
+          "path": "models/pl_module.py",
+          "expected_sha256": "9305660b5dc02e67aa150b8123840a0c1355c49668660c125aebf8e0b36adde9",
+          "actual_sha256": "4ccaf3dd0b9062e44e0ff86bd6ca4c5babfee08e8ab37a436ebcc51718cac115",
+          "status": "present"
+        },
+        {
+          "path": "datasets/ssc.py",
+          "expected_sha256": "ebcd5a9f745a89c5e40c1bc022a14ad5228975db446ecbebc4cd15090ffc0b0a",
+          "actual_sha256": "57b04c39d46d2fda17bbeb3a8a7d455906ee379b1bf074b287a7b06362c072c3",
+          "status": "present"
+        },
+        {
+          "path": "datasets/ecg.py",
+          "expected_sha256": "58b84ca005120931083fa3a909f8592a001d91f21d2da89d24dc964ca5d48408",
+          "actual_sha256": "395582be70868579d260590f04acbf59f520e4ed12a3762a27efc6fddd1af632",
+          "status": "present"
+        },
+        {
+          "path": "run.py",
+          "expected_sha256": "95078eeaa42bb208e62f312d9f7cfe902b6f28b8ff9a04a9ea370ba3756b7f8b",
+          "actual_sha256": "13bd740231a82602c0b0a95c34e6e58cecc421703a94abc3a559436410ecb3d4",
+          "status": "present"
+        },
+        {
+          "path": "cost_records.py",
+          "expected_sha256": "d43f47eacdbc0046dd12882d90b8618c2db5dbef4d78fb8427c6883389616072",
+          "actual_sha256": "a237e749d1de5c91b3dfcd5f72f8d89a817f60a4953ac1b6ea0167fa0ccc3a49",
+          "status": "present"
+        }
+      ]
+    },
+    "permutation_source_files": {
+      "bindings": 8295,
+      "passed": 8295,
+      "mismatches": []
+    },
+    "permutation_finalizer_source": {
+      "bindings": 2,
+      "passed": 2,
+      "mismatches": []
+    },
+    "report_documents": {
+      "bindings": 4,
+      "passed": 4,
+      "mismatches": []
+    },
+    "preserved_source_snapshot": {
+      "bindings": 112,
+      "passed": 112,
+      "mismatches": []
+    }
+  },
+  "checkpoint_count": 54,
+  "history_count": 54,
+  "tracked_results_equal_pre_interruption": true,
+  "known_current_source_drift_recovery": [
+    {
+      "path": "models/ours/dth_adlif.py",
+      "original_snapshot": "results/experiments/adaptation_stage7_suite_v1/source_snapshot/files/models/ours/dth_adlif.py",
+      "original_snapshot_exact_match": true
+    },
+    {
+      "path": "models/pl_module.py",
+      "original_snapshot": "results/experiments/adaptation_stage7_suite_v1/source_snapshot/files/models/pl_module.py",
+      "original_snapshot_exact_match": true
+    },
+    {
+      "path": "datasets/ssc.py",
+      "original_snapshot": "results/experiments/adaptation_stage7_suite_v1/source_snapshot/files/datasets/ssc.py",
+      "original_snapshot_exact_match": true
+    },
+    {
+      "path": "datasets/ecg.py",
+      "original_snapshot": "results/experiments/adaptation_stage7_suite_v1/source_snapshot/files/datasets/ecg.py",
+      "original_snapshot_exact_match": true
+    },
+    {
+      "path": "run.py",
+      "original_snapshot": "results/experiments/adaptation_stage7_suite_v1/source_snapshot/files/run.py",
+      "original_snapshot_exact_match": true
+    },
+    {
+      "path": "cost_records.py",
+      "original_snapshot": null,
+      "original_snapshot_exact_match": false,
+      "original_git_ref": "f0bf2e16",
+      "original_git_sha256_matches": true
+    }
+  ],
+  "data_file_mismatches": [],
+  "limitations": [
+    "Ignored local artifacts are present but are not transferred by git clone/pull.",
+    "Six current source files may differ from old study source; this is separate from missing or changed scientific data.",
+    "This audit covers report-bound evidence and package outputs, not every unrelated file ever present on disk."
+  ],
+  "raw_input_datasets": [
+    {
+      "path": "data/SHDWrapper/shd_train.h5",
+      "manifest": "results/experiments/adaptation_mechanism_full_validation_v1/MANIFEST.json",
+      "expected_sha256": "2bddb4bd46732f09982b7d1631b7c29c19853c73d3d240e3eb32bba909bdd6c1",
+      "actual_sha256": "2bddb4bd46732f09982b7d1631b7c29c19853c73d3d240e3eb32bba909bdd6c1",
+      "exists": true,
+      "matches": true,
+      "bytes": 268826085,
+      "tracked": false
+    },
+    {
+      "path": "data/SSCWrapper/ssc_valid.h5",
+      "manifest": "results/experiments/adaptation_ssc_suite_v2/MANIFEST.json",
+      "expected_sha256": "6365c36ff8c680c4b0caf27ca52faa59e14359db5810b528f40dd80e2bcb9210",
+      "actual_sha256": "6365c36ff8c680c4b0caf27ca52faa59e14359db5810b528f40dd80e2bcb9210",
+      "exists": true,
+      "matches": true,
+      "bytes": 348352908,
+      "tracked": false
+    },
+    {
+      "path": "data/QTDB/QTDB_train.mat",
+      "manifest": "results/experiments/adaptation_ecg_extension_v1/MANIFEST.json",
+      "expected_sha256": "72d1a10c96f1540880447e07256835d66da419c0b34f3dff495731a7928c5bc7",
+      "actual_sha256": "72d1a10c96f1540880447e07256835d66da419c0b34f3dff495731a7928c5bc7",
+      "exists": true,
+      "matches": true,
+      "bytes": 537262,
+      "tracked": false
+    }
+  ],
+  "raw_input_dataset_count": 3,
+  "total_unique_files_including_raw_inputs": 28609,
+  "total_bytes_including_raw_inputs": 20101410674,
+  "raw_inputs_ignored": [
+    "data/SHDWrapper/shd_train.h5",
+    "data/SSCWrapper/ssc_valid.h5",
+    "data/QTDB/QTDB_train.mat"
+  ]
+}

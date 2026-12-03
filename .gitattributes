@@ -122,3 +122,9 @@ config/studies/adaptation_temporal_permutation_v1.yaml -text whitespace=blank-at
 results/experiments/adaptation_temporal_permutation_*/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 scripts/finalize_temporal_permutation.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 tests/test_finalize_temporal_permutation.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Keep the exact manuscript and audit bytes recorded in the evidence maps.
+manuscript/**/*.md -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+manuscript/**/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/audits/fourth-report-data-inventory-2026-11-28.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/audits/local-preservation-supervisor-fourth-report-2026-11-28.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

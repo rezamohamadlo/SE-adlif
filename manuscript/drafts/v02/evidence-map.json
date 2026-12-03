@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "version": "v02",
+  "prepared_date": "2026-12-03",
+  "status": "second_draft_ready_for_supervisor_review",
+  "supervisor_guideline": {
+    "path": "manuscript/drafts/v02/manuscript_guideline.docx",
+    "sha256": "9b27b1dc97cf1213d6f56350e8d8466d8cdafbf5dd565b95bf5e00287fbab847"
+  },
+  "supervisor_feedback": {
+    "path": "manuscript/drafts/v02/supervisor-feedback.md",
+    "sha256": "a458959e8fd542a5606c3ae53f2c869050668995884eb00b73a6de5ed8e789e3"
+  },
+  "previous_draft": {
+    "path": "manuscript/drafts/v01/manuscript-draft.docx",
+    "sha256": "c3c2185e50dcfe0c1500b6821fb92299ba11f0308b0b2d36e29d3410aa752718"
+  },
+  "source": {
+    "path": "manuscript/drafts/v02/manuscript-draft.md",
+    "sha256": "017ec48a6568600c538e2b2966ca9cb85f6c556f7bfdda832e90c9962ddd21e0"
+  },
+  "word_export": {
+    "path": "manuscript/drafts/v02/manuscript-draft.docx",
+    "sha256": "0d1a2e1d29aab66b3e5a2aa81c0cca33f1c736eb5d6d019f6ffb6b50d84b4b47",
+    "pages_in_microsoft_word": 20,
+    "tables": 10,
+    "embedded_figures": 8,
+    "editable_equations": 79,
+    "numbered_display_equations": 21,
+    "references": 21,
+    "hyperlinks": 49
+  },
+  "figures": [
+    {
+      "path": "manuscript/drafts/v02/figures/01-model-lineage.png",
+      "sha256": "92cec631d022a15f41f92d53853e220e5a0b5cc6a5d98fa1de3a9e327d2a6a3c"
+    },
+    {
+      "path": "manuscript/drafts/v02/figures/02-amt-activity.png",
+      "sha256": "64fe3c69e109d3bac0d1376496da24db07887f29609eb5ee8b49b7acffa100ff"
+    },
+    {
+      "path": "manuscript/drafts/v02/figures/03-mt-tc-windows.png",
+      "sha256": "7daf4223660f2b7b741e8b2ee930c622aca46b31de7ec383459a5f0eec3585a5"
+    },
+    {
+      "path": "manuscript/drafts/v02/figures/04-sa-mt-feedback.png",
+      "sha256": "a9b4b5e201aa0bdc9a7169fa03dce7448816c665538c22cf0ebae7e0f3ec34df"
+    },
+    {
+      "path": "manuscript/drafts/v02/figures/05-lt-dth-threshold.png",
+      "sha256": "ced9237ff1ee26362b19d1229c90f981c2e6f4f14a536d9459ae5df8ff754728"
+    },
+    {
+      "path": "manuscript/drafts/v02/figures/06-validation-accuracy.png",
+      "sha256": "eb4e932ac4d7c3f42f9a09b9347b2dbe479f659c3b52e869c713a08e3268ff8b"
+    },
+    {
+      "path": "manuscript/drafts/v02/figures/07-activity-cost.png",
+      "sha256": "7d18d9363a4344a1d83189a1c93480b394d817dc49b9c0b27dd3c07e1eaf5a30"
+    },
+    {
+      "path": "manuscript/drafts/v02/figures/08-temporal-sensitivity.png",
+      "sha256": "0823f6f6dc907f7d6b0e97d33b717927476c2ac16f9d21af3ed3fe5065c9e026"
+    }
+  ],
+  "training_seeds": [
+    42,
+    123,
+    456
+  ],
+  "pairs": {
+    "AMT": "MT",
+    "MT-TC": "MT",
+    "SA-MT": "MT",
+    "LT-DTH": "DTH"
+  },
+  "model_history_commits": {
+    "earliest_recorded_DTH": "28007779",
+    "earliest_recorded_MT": "15db9da0"
+  },
+  "source_equations": "manuscript/drafts/v01/evidence-map.json",
+  "table_sources": {
+    "1": "Primary references and related-work text in Section 2.",
+    "2": "Preserved equations and stage-8 total and trainable parameter counts.",
+    "3": "Fifty-four saved FULL_RUN_CONFIG.json records and validation/cost cohort identities.",
+    "4": [
+      "results/experiments/adaptation_stage8_synthesis_v1/AGGREGATES.json",
+      "results/experiments/adaptation_stage8_synthesis_v1/VALIDATION_PER_SEED.csv",
+      "results/experiments/adaptation_stage8_synthesis_v1/COST_AND_TEST_PER_SEED.csv"
+    ],
+    "5": [
+      "results/experiments/adaptation_stage8_synthesis_v1/AGGREGATES.json",
+      "results/experiments/adaptation_stage8_synthesis_v1/VALIDATION_PER_SEED.csv"
+    ],
+    "6": [
+      "results/experiments/adaptation_stage8_synthesis_v1/AGGREGATES.json",
+      "results/experiments/adaptation_stage8_synthesis_v1/COST_RECORDS.json",
+      "results/experiments/adaptation_stage8_synthesis_v1/ACTIVITY_EXTENTS.csv",
+      "results/experiments/adaptation_stage8_synthesis_v1/PAIRED_COST_DIFFERENCES.csv"
+    ],
+    "7": [
+      "results/experiments/adaptation_stage8_synthesis_v1/INTERVENTIONS.csv"
+    ],
+    "8": [
+      "results/experiments/adaptation_temporal_permutation_finalized_v1/SUMMARY.json"
+    ],
+    "9": [
+      "results/experiments/adaptation_stage8_synthesis_v1/INTERVENTIONS.csv"
+    ],
+    "10": [
+      "results/experiments/adaptation_stage8_synthesis_v1/DIAGNOSTIC_ORIGINS.csv",
+      "results/experiments/adaptation_stage7_suite_v1/origin_controls_v1/SUMMARY.md"
+    ]
+  },
+  "resolved_run_configs": {
+    "results/valid/MT_SE_adLIF/SHD/seed_42/FULL_RUN_CONFIG.json": "75ca6ffd2741c77c5e13b64b46ef83b528ac5354caca39db849d0bd128fabe66",
+    "results/valid/MT_SE_adLIF/SHD/seed_123/FULL_RUN_CONFIG.json": "41e3e567101c95eca46798d4833b2627cad356edd5b72c6c8c8798b2f1e14538",
+    "results/valid/MT_SE_adLIF/SHD/seed_456/FULL_RUN_CONFIG.json": "ea6f6cb645be19f9dba9c3a429b2bef6f1987e40b305e32687b593102cb0a8fe",
+    "results/not_improved/AMT_SE_adLIF/SHD/seed_42/FULL_RUN_CONFIG.json": "5e06fa01aac310d2a49d1affc857daa206af6d000244b5b838553f145b021ff5",
+    "results/not_improved/AMT_SE_adLIF/SHD/seed_123/FULL_RUN_CONFIG.json": "2e3aea4968f7e84603bd08be3bd869a703dbc2e9d71b06a7dc354d7bc0f27c69",
+    "results/not_improved/AMT_SE_adLIF/SHD/seed_456/FULL_RUN_CONFIG.json": "a97f043a5e8d6f9b0fa885aea9744a6744dc0a120fd396eb64d84a9f3213e5ef",
+    "results/valid/DTH_SE_adLIF/SHD/seed_42/FULL_RUN_CONFIG.json": "45284ab0f5605950f80473b2410eb7ea1075620dccd58d372d3b6e6ea4d948e6",
+    "results/valid/DTH_SE_adLIF/SHD/seed_123/FULL_RUN_CONFIG.json": "7e6682505de2337a84566204935f402ecc2af7714e7b7be0d761ee83f31dc241",
+    "results/valid/DTH_SE_adLIF/SHD/seed_456/FULL_RUN_CONFIG.json": "a6e9046050c24b9f6f01a7e1d1cef08e9ef1a4c9f257e9160e2e87cc55abd14b",
+    "results/not_improved/LT_DTH_SE_adLIF/SHD/seed_42/FULL_RUN_CONFIG.json": "15f933f64c0aea59dbe79f4859d518a854e2a1f42315f4d0aa02669cbd797712",
+    "results/not_improved/LT_DTH_SE_adLIF/SHD/seed_123/FULL_RUN_CONFIG.json": "313f2640c83e4c17e2784833b15aa7456e4799a05fb04e1af280af6f14f4a2c0",
+    "results/not_improved/LT_DTH_SE_adLIF/SHD/seed_456/FULL_RUN_CONFIG.json": "dc935a4a782dc13c657241b1b36123a07e7d9c4b3469650b326d780b51acf7df",
+    "results/experiments/sa_mt_v1/SA_MT_SE_adLIF/SHD/seed_42/FULL_RUN_CONFIG.json": "7fc93bbb503cd2f1f2ee2dd01cc2d6b13daa8cdf006f5b7784d2baa1eabd277b",
+    "results/experiments/sa_mt_v1/SA_MT_SE_adLIF/SHD/seed_123/FULL_RUN_CONFIG.json": "ac114a36385994347c90f99d2526e6a152d7618ca292d4e4596ec75edd63004d",
+    "results/experiments/sa_mt_v1/SA_MT_SE_adLIF/SHD/seed_456/FULL_RUN_CONFIG.json": "472714881b45751eaeaba6e8312d6e6530c9348d2246aa11987658a2b4da3e0f",
+    "results/experiments/mt_consistency_runner_v1/MT_TC_SE_adLIF/SHD/seed_42/FULL_RUN_CONFIG.json": "b9f27e4af8947e42bcc7d714d175c3231e5faac6ec091b1c6c3badcc194bc837",
+    "results/experiments/mt_consistency_runner_v1/MT_TC_SE_adLIF/SHD/seed_123/FULL_RUN_CONFIG.json": "d10875419be493701dbeb46236297287d02f3245e0bdfe0a0ad651f117e8fcbf",
+    "results/experiments/mt_consistency_runner_v1/MT_TC_SE_adLIF/SHD/seed_456/FULL_RUN_CONFIG.json": "48fdf3ae631e305755648a18b62e1e138137d2a8242ae0dea3a4761acb8593cd",
+    "results/valid/MT_SE_adLIF/SSC/seed_42/FULL_RUN_CONFIG.json": "7c6b625b17c0c25c75e4489edbc57cbff42c650f8842c5929c31b294dc66a923",
+    "results/valid/MT_SE_adLIF/SSC/seed_123/FULL_RUN_CONFIG.json": "e69c56a7719c0c92b52e2c009d2e4abb7c2946e08ba95c2f6cb099500d226503",
+    "results/valid/MT_SE_adLIF/SSC/seed_456/FULL_RUN_CONFIG.json": "ba2e4c8f9fbe89ed16c3479aeff1678712bb3b0375f8c575ede454f1af891e59",
+    "results/not_improved/AMT_SE_adLIF/SSC/seed_42/FULL_RUN_CONFIG.json": "ed0b70ae90fc9f8ec73159249a88bd9533b02d76b8d77aeaa5ad0adabbade2e0",
+    "results/not_improved/AMT_SE_adLIF/SSC/seed_123/FULL_RUN_CONFIG.json": "9b43446289e605a127f6757034d0c0588541a36533231634df848182998aea65",
+    "results/not_improved/AMT_SE_adLIF/SSC/seed_456/FULL_RUN_CONFIG.json": "b34a5621383d4b3ce0c8499d153290999d0de6217cdc18d341795468580dc915",
+    "results/valid/DTH_SE_adLIF/SSC/seed_42/FULL_RUN_CONFIG.json": "19b9659902e7a38911521831450369c3b7a1fdf03a04b57b48fbf4cebddc5d07",
+    "results/valid/DTH_SE_adLIF/SSC/seed_123/FULL_RUN_CONFIG.json": "5edeccf7ae3619c8ad99bff8eef486bc0e62d985b4860fefacde739d05045ca3",
+    "results/valid/DTH_SE_adLIF/SSC/seed_456/FULL_RUN_CONFIG.json": "a3f5c3d77c79f13054a6e6299b0ec6f1f69537d42b8c382834b35d3238b5eae0",
+    "results/not_improved/LT_DTH_SE_adLIF/SSC/seed_42/FULL_RUN_CONFIG.json": "41ddd5ff6adc6be4ab64b1090e81ffdd55c5776787084566b0c2778b6d76e31f",
+    "results/not_improved/LT_DTH_SE_adLIF/SSC/seed_123/FULL_RUN_CONFIG.json": "6c570a30893973a3ef52a725036bd8359621c9e7b8ec6fe695a707efaee9b35a",
+    "results/not_improved/LT_DTH_SE_adLIF/SSC/seed_456/FULL_RUN_CONFIG.json": "a9eefd407c019a193a2192a3653338164ff26c2aae94e9860b4b592d9f4c610c",
+    "results/experiments/sa_mt_v1/SA_MT_SE_adLIF/SSC/seed_42/FULL_RUN_CONFIG.json": "e275543599453064b9091a3cddf4891262e86132dc491c955b9e994d5a471603",
+    "results/experiments/sa_mt_v1/SA_MT_SE_adLIF/SSC/seed_123/FULL_RUN_CONFIG.json": "eb6d6d03887ba1c8b8ba8abc5353bdfeb5a9a13064ad4c8e8af8fb7e83f12936",
+    "results/experiments/sa_mt_v1/SA_MT_SE_adLIF/SSC/seed_456/FULL_RUN_CONFIG.json": "894a24909b799fb13c704857636637d1874f3ca23a0ded25844137fd2360f5d8",
+    "results/experiments/mt_consistency_runner_v1/MT_TC_SE_adLIF/SSC/seed_42/FULL_RUN_CONFIG.json": "405a08d499235797911eb6aeac706c2c424c8c96432075a7386b1298ac8bbbb2",
+    "results/experiments/mt_consistency_runner_v1/MT_TC_SE_adLIF/SSC/seed_123/FULL_RUN_CONFIG.json": "2eb1bc32d0ce34109974e94bc66a8c5c6b1ce4c3a6ed5b91a1fbbd569894ee9d",
+    "results/experiments/mt_consistency_runner_v1/MT_TC_SE_adLIF/SSC/seed_456/FULL_RUN_CONFIG.json": "93c5ef31c35cd1e0856cee55a3d9977e19b85af956f31398d6d4e518b6d4d3b6",
+    "results/valid/MT_SE_adLIF/ECG/seed_42/FULL_RUN_CONFIG.json": "becb186622f6f2cae6a72b993079e464471e0b6abe0351e9ccf1b43f520384bf",
+    "results/valid/MT_SE_adLIF/ECG/seed_123/FULL_RUN_CONFIG.json": "39d7a03c460e9991ffc62c6b0b6bf7907b9139a4910d252b214c990fa5c5c7bf",
+    "results/valid/MT_SE_adLIF/ECG/seed_456/FULL_RUN_CONFIG.json": "0844fd3e935b8a8a07945cda87a62c6790959d584e52022152a88992c99ca7c2",
+    "results/not_improved/AMT_SE_adLIF/ECG/seed_42/FULL_RUN_CONFIG.json": "804d0aae8d88f6051befe9fc10a21871df17eecd262f3e1d7d2411323448d4bb",
+    "results/not_improved/AMT_SE_adLIF/ECG/seed_123/FULL_RUN_CONFIG.json": "97c39e5676f4bd79a391df6c5ca195912e1f7b5c2310e60346ed34047860e6b4",
+    "results/not_improved/AMT_SE_adLIF/ECG/seed_456/FULL_RUN_CONFIG.json": "22775458674dab3f8f7bd371abeda2b1fd71aeec68e40c54ad5b8e0978476b2d",
+    "results/valid/DTH_SE_adLIF/ECG/seed_42/FULL_RUN_CONFIG.json": "de91f93efa2a1990d2582f2efbfdf735873281c17a14ec791160d1d76b400e94",
+    "results/valid/DTH_SE_adLIF/ECG/seed_123/FULL_RUN_CONFIG.json": "055dbdaf9194f4fee051c22173dfbd1e79575b2b6fe2b307c4f703d202a1da0e",
+    "results/valid/DTH_SE_adLIF/ECG/seed_456/FULL_RUN_CONFIG.json": "a80e24b69ab10d3b6eee421107377cb3391f8ea3194b393d3049b25b17c15899",
+    "results/not_improved/LT_DTH_SE_adLIF/ECG/seed_42/FULL_RUN_CONFIG.json": "2e95347bb83f902751cfeb55139ea34b3fd8053d5611dbf8d1f5910644495ea1",
+    "results/not_improved/LT_DTH_SE_adLIF/ECG/seed_123/FULL_RUN_CONFIG.json": "415786cd54e1013f8273e2789434509b7790bab9d90e85a73249ac167fd633b0",
+    "results/not_improved/LT_DTH_SE_adLIF/ECG/seed_456/FULL_RUN_CONFIG.json": "1d86126a494a6240372c80d9e40bfb54717f79316bb46f2420a9d7faa7a04fca",
+    "results/experiments/sa_mt_v1/SA_MT_SE_adLIF/ECG/seed_42/FULL_RUN_CONFIG.json": "01ce73aa7d3c0dde1efbe7949dffb64f0db72ea7fe2b8f94b93c84d58a4630d3",
+    "results/experiments/sa_mt_v1/SA_MT_SE_adLIF/ECG/seed_123/FULL_RUN_CONFIG.json": "cadcfb7a4d637da68adb89e141f5f38b0cf9a155a66d3aaa227adea88595d48a",
+    "results/experiments/sa_mt_v1/SA_MT_SE_adLIF/ECG/seed_456/FULL_RUN_CONFIG.json": "d198c05b8da3d418a962769c4b9c3c2a5863533ae1f016a63e5236f76f2e978c",
+    "results/experiments/mt_consistency_runner_v1/MT_TC_SE_adLIF/ECG/seed_42/FULL_RUN_CONFIG.json": "7ebfc20b5a1134c45952cce20531e280263c67897496ce4b7ae5caba1cca58ef",
+    "results/experiments/mt_consistency_runner_v1/MT_TC_SE_adLIF/ECG/seed_123/FULL_RUN_CONFIG.json": "b84ffd8d90db5db9b998571a4fdfd0cd7b874836da4014688ace4d4b6474b1cf",
+    "results/experiments/mt_consistency_runner_v1/MT_TC_SE_adLIF/ECG/seed_456/FULL_RUN_CONFIG.json": "ab7c2c8709e23bfd1cfa38587c62f411f3941a661af0ea7392eb7f20dd141d79"
+  },
+  "verified_saved_outputs": {
+    "results/experiments/adaptation_stage8_synthesis_v1/AGGREGATES.json": "3f13c0f0d7304101a267b06316878a6a6b1fb44f71de28d10f6a51c565fee39d",
+    "results/experiments/adaptation_stage8_synthesis_v1/VALIDATION_PER_SEED.csv": "b1fc1b3952ab41f819f1a80920ff1736b13d3598e2aa5fa8e82e0208a160f89e",
+    "results/experiments/adaptation_stage8_synthesis_v1/COST_RECORDS.json": "46dc4229f324e0d6ba66c922fd1b79a9ed373e3e6d2ed8f7ee21455c12677962",
+    "results/experiments/adaptation_stage8_synthesis_v1/COST_AND_TEST_PER_SEED.csv": "9d2d1be962117808be5504e0c5bf2602ed95f0d5cb446606250c5fb0a76bf85f",
+    "results/experiments/adaptation_stage8_synthesis_v1/ACTIVITY_EXTENTS.csv": "93a56a5c0eda964cddea199837125098bacb44783a9b5120f3b1872d8b48490f",
+    "results/experiments/adaptation_stage8_synthesis_v1/ASSOCIATIONS.csv": "226cca0022f15f8d92fa96edfa0d1a684f031fe5b941a16c490f7d6c4ba33af3",
+    "results/experiments/adaptation_stage8_synthesis_v1/INTERVENTIONS.csv": "b8ba6e7b90c29c04aa299a464dbb0d9c9a88651b1ebdb2fcde9208df7040b0fd",
+    "results/experiments/adaptation_stage8_synthesis_v1/DIAGNOSTIC_ORIGINS.csv": "41feb689332e246d7b7333753388676ef51aba89160c62a9ae4842a5b47a8e87",
+    "results/experiments/adaptation_stage8_synthesis_v1/PAIRED_COST_DIFFERENCES.csv": "3d81a5152ddab97659697773600bf4ec26c2b03a7a378fcb5719522fcc291585",
+    "results/experiments/adaptation_stage8_synthesis_v1/SUMMARY.md": "48fcf0fb4f377c6b3d08898ea1e7b330141561af030e563ad3763b0a81f6a416",
+    "results/experiments/adaptation_temporal_permutation_finalized_v1/SUMMARY.json": "946d71b004962d465d9bf0258759556f4d11fa720681c20ba03880593027a614"
+  },
+  "supporting_evidence": [
+    {
+      "path": "results/experiments/adaptation_stage8_synthesis_v1/MANIFEST.json",
+      "sha256": "911f024e03a295aa0d4a8dd192861b7ad0c097796d725fbf737d33d0d8b8da57"
+    },
+    {
+      "path": "results/experiments/adaptation_stage8_synthesis_v1/COMPLETE.json",
+      "sha256": "3bb4d298a764eccc61ecdd81928cf4900959f4ef6374d918b4c5e641995fa61a"
+    },
+    {
+      "path": "results/experiments/adaptation_temporal_permutation_finalized_v1/MANIFEST.json",
+      "sha256": "12459d93fa66bc26e0d092b7c3fb1daed861d9f5e69023415f6feb2a1fe9ea4f"
+    },
+    {
+      "path": "results/experiments/adaptation_temporal_permutation_finalized_v1/COMPLETE.json",
+      "sha256": "5c1669a7745c39e1d95fc31f9a0d48e8c973d6a9cad786167cbcd4c8641137f0"
+    },
+    {
+      "path": "results/experiments/adaptation_stage7_suite_v1/POST_RUN_REVIEW.md",
+      "sha256": "7597adddab47c1ced04d430cf426e2e3bc41e1c96b80c5159730802f13a29cac"
+    },
+    {
+      "path": "results/experiments/adaptation_stage7_suite_v1/presentation_v1/SUMMARY.md",
+      "sha256": "12f5939253f0565e6d11665f25ec87b6d1c79736d295a41dd7dc02f294d0d55a"
+    },
+    {
+      "path": "results/experiments/adaptation_stage7_suite_v1/origin_controls_v1/SUMMARY.md",
+      "sha256": "af796f3fc5e667373842f2167a1380c1c9476724de1495bdf5c3957e074fce42"
+    },
+    {
+      "path": "results/experiments/adaptation_ssc_windows_v1/SUMMARY.md",
+      "sha256": "969fe9b0e34ef0ca98b0e95063065535fb4a0d9e479764c3bba18871ec0446f1"
+    },
+    {
+      "path": "results/experiments/adaptation_mt_tc_full_validation_v1/window_evidence_v1/SUMMARY.md",
+      "sha256": "0529fd0d171ddc1d54517ae23748d12e0ac90b82db242d4d5fcd9e7a92f1c5d2"
+    },
+    {
+      "path": "config/paper_baseline.yaml",
+      "sha256": "950b5c0f29a1a7f200123cb32b84effb12e0048c85dcb051dd14d11bac08efb6"
+    },
+    {
+      "path": "docs/experiments/adaptation-statistics-v1.md",
+      "sha256": "8002ac24b73517087a4368a35b3d4b99c9bcf5a4bc235f1f98120d03aede7674"
+    },
+    {
+      "path": "docs/experiments/adaptation-ssc-suite-v1.md",
+      "sha256": "dc40222956b28c636e06430c362c8e1b9763641ed5eef70110ffb3d68d3c7e1a"
+    },
+    {
+      "path": "docs/experiments/adaptation-ecg-extension-v1.md",
+      "sha256": "3ef3f2849efa72249379c9ad377922b223f02441ac8711fbe186e5071c7ad388"
+    },
+    {
+      "path": "docs/experiments/adaptation-temporal-permutation-v1.md",
+      "sha256": "bd873cfc2787bba8dbfddff67474632e19593ee80ef714cc6bee257dcb185d92"
+    }
+  ],
+  "scope_notes": [
+    "Tables and figures use saved evidence. Only manuscript formatting, unit conversions and descriptive arithmetic on saved per-seed values were performed.",
+    "Historical ordinary test evaluation was already exposed during development. It is not independent confirmation.",
+    "ECG is descriptive and is outside the completed temporal-window permutation study.",
+    "The separate five-seed suggestion is pending; this version uses three matched seeds.",
+    "No new model execution, tests, official-test access, statistical fitting, bootstrap, resampling, or training was performed."
+  ]
+}

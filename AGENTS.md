@@ -1,8 +1,8 @@
 # Project instructions for agents
 
 These instructions apply throughout this repository. Keep durable policies
-here. Keep main comparison reports in `reports/`; put guides and audit
-documentation in `docs/`. Keep run progress, timing estimates and per-run
+here. Keep main comparison reports in `reports/`, manuscript work in
+`manuscript/`, and experiment guides and audits in `docs/`. Keep run progress, timing estimates and per-run
 provenance in the relevant results directory. Shared transfer manifests belong
 in `results/provenance/`.
 
@@ -27,6 +27,26 @@ in `results/provenance/`.
   the same task; distinguish implemented, executed, verified and pending work,
   and pilot subsets from full-validation results. Reconcile the three-PC plan
   when relevant. Never mark a stage complete from plans or stale summaries alone.
+
+## Manuscript workflow
+
+- Use the root-level [manuscript index](manuscript/README.md) to track the
+  current draft, completed writing steps, and the next step. Keep the
+  supervisor's manuscript instructions and subsequent feedback in
+  `manuscript/guidance/`.
+- Work through the writing steps defined by the supervisor. For each step,
+  record what changed, the supporting evidence, and any pending review in
+  the manuscript index or the version's authoring notes.
+- Keep each review version in its own numbered directory, starting with
+  `manuscript/drafts/v01/`. Save a copy of the supervisor's guideline used
+  for that version and the completed Word manuscript (`.docx`) together.
+  Keep the editable source, authoring plan, and evidence records beside them.
+  Produce a PDF only if the user requests one. Create the next numbered
+  version for substantive revisions after review and preserve earlier versions.
+- Verify the Word document against the source and check its links, tables,
+  and equations before marking a version ready. Write the manuscript in
+  English and keep working discussion and review notes in Persian.
+  Link to the authoritative study results using portable paths.
 
 ## Project map and configuration authority
 
