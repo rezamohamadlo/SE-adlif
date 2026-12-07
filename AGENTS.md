@@ -6,6 +6,13 @@ here. Keep main comparison reports in `reports/`, manuscript work in
 provenance in the relevant results directory. Shared transfer manifests belong
 in `results/provenance/`.
 
+## Formatting Persian replies
+
+- Use short Persian sentences and start each paragraph with a Persian word.
+- Format short English file names and identifiers as inline code.
+- Put terminal commands and long file paths in separate fenced code blocks.
+- Put longer English phrases on their own lines.
+
 ## Reports and documentation layout
 
 - Reserve the `reports/` root for main result comparisons:

@@ -1,0 +1,652 @@
+{
+  "schema_version": 1,
+  "version": "v03",
+  "date": "2026-12-07",
+  "status": "reference_artifact_audit_and_contribution_4_tables_prepared",
+  "matched_reference_counts": {
+    "SHD": 3,
+    "SSC": 3,
+    "ECG": 0
+  },
+  "historical_unmatched_ecg_reference_seeds": [
+    42,
+    123,
+    456
+  ],
+  "reference_records": [
+    {
+      "dataset": "SHD",
+      "seed": 42,
+      "status": "matched_settings",
+      "dataset_test_sha256": "f09ddaa3b6d2b01f7b4686325b09cd9c28c537ed5a23f239abc866cf2ca99637",
+      "selected_epoch": 261,
+      "training_epoch_budget": 300,
+      "completed_epochs": 300,
+      "early_stopping": false,
+      "validation_accuracy": 0.991416335105896,
+      "validation_ce": 0.06347879022359848,
+      "test_accuracy": 0.9293286204338074,
+      "test_ce": 0.6220112442970276,
+      "cost_record_version": "shd_costs_v1",
+      "measurement": {
+        "total_parameters": 450760,
+        "trainable_parameters": 450020,
+        "spikes_total_per_sample": 11199.321554770318,
+        "firing_l1_percent": 10.246040322283198,
+        "firing_l2_percent": 2.190004104268832,
+        "synops_per_sample": 10349786.749116607,
+        "arithmetic_gflops_test_padded": 0.2478243286130742,
+        "forward_ms_per_sample": 1.2332905035414055
+      },
+      "cost_environment": {
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "matmul_precision": "high",
+        "torch": "2.6.0+cu124",
+        "cuda": "12.4"
+      },
+      "protocol_differences_from_stage8_mt": {},
+      "sources": {
+        "reference_record": {
+          "path": "results/valid/reference/SHD/seed_42/REFERENCE_RESULT.json",
+          "sha256": "33da2a9c7ed78ba5dc153289931bc2a93e125b361de50f493d5623b501a54f25"
+        },
+        "cost": {
+          "path": "results/valid/reference/SHD/seed_42/COST_RESULTS.json",
+          "sha256": "0764c6150291de0f22099ac4ba4ddf292c5a93c6cb189151b4aafa91277e919e"
+        },
+        "training_config": {
+          "path": "results/valid/reference/SHD/seed_42/.hydra/config.yaml",
+          "sha256": "5d58f870fc3b99b72ab328c114853c98a6eed41b561560f7cf7b1d829bd8c2a8"
+        },
+        "metrics": {
+          "path": "results/valid/reference/SHD/seed_42/logs/mlp_snn/version_0/metrics.csv",
+          "sha256": "9cc30b2f535a90abced611bf06dfc4f2b8104155fd1ff877b6f6c1f02e973907"
+        },
+        "selected_checkpoint": {
+          "path": "results/valid/reference/SHD/seed_42/ckpt/epoch=261-step=6550.ckpt",
+          "sha256": "d571c7af2ac1c5b19a0c549a5fdb124774d31d63e254e16b501ef354103c4541"
+        },
+        "matched_mt_config_for_review": {
+          "path": "results/valid/MT_SE_adLIF/SHD/seed_42/FULL_RUN_CONFIG.json",
+          "sha256": "75ca6ffd2741c77c5e13b64b46ef83b528ac5354caca39db849d0bd128fabe66"
+        },
+        "final_test_sidecar": {
+          "path": "results/valid/reference/SHD/seed_42/TEST_RESULTS.json",
+          "sha256": "c5e1fa981165fb3c062ce18b2362f027aeb327ca438c9f59e7ebe89bebbea2c9"
+        }
+      }
+    },
+    {
+      "dataset": "SHD",
+      "seed": 123,
+      "status": "matched_settings",
+      "dataset_test_sha256": "f09ddaa3b6d2b01f7b4686325b09cd9c28c537ed5a23f239abc866cf2ca99637",
+      "selected_epoch": 204,
+      "training_epoch_budget": 300,
+      "completed_epochs": 300,
+      "early_stopping": false,
+      "validation_accuracy": 0.9938687682151794,
+      "validation_ce": 0.03837515413761139,
+      "test_accuracy": 0.9288869500160217,
+      "test_ce": 0.6164538264274597,
+      "cost_record_version": "shd_costs_v1",
+      "measurement": {
+        "total_parameters": 450760,
+        "trainable_parameters": 450020,
+        "spikes_total_per_sample": 10025.999116607774,
+        "firing_l1_percent": 8.883454460272954,
+        "firing_l2_percent": 2.2496994388216747,
+        "synops_per_sample": 9487493.51590106,
+        "arithmetic_gflops_test_padded": 0.2478243286130742,
+        "forward_ms_per_sample": 1.2367425353318542
+      },
+      "cost_environment": {
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "matmul_precision": "high",
+        "torch": "2.6.0+cu124",
+        "cuda": "12.4"
+      },
+      "protocol_differences_from_stage8_mt": {},
+      "sources": {
+        "reference_record": {
+          "path": "results/valid/reference/SHD/seed_123/REFERENCE_RESULT.json",
+          "sha256": "72fd6b9fbc94b993c87dd3f7ca349960dfd447cd22e614c4f7193e731bae5bb8"
+        },
+        "cost": {
+          "path": "results/valid/reference/SHD/seed_123/COST_RESULTS.json",
+          "sha256": "e1c7dc8d24adc50a428c79f2050ee1c349ab0ef7e5a41666326fb35e3c230cf9"
+        },
+        "training_config": {
+          "path": "results/valid/reference/SHD/seed_123/.hydra/config.yaml",
+          "sha256": "0fc35ea904abd7dc0f92751edcb02d1e6bafe9c532e7c9fc9be155b879ff6379"
+        },
+        "metrics": {
+          "path": "results/valid/reference/SHD/seed_123/logs/mlp_snn/version_0/metrics.csv",
+          "sha256": "84c40c4ff3bdf016ded6bfe41bdd66421f78a9227089a4d03da1f86dd8f0367e"
+        },
+        "selected_checkpoint": {
+          "path": "results/valid/reference/SHD/seed_123/ckpt/epoch=204-step=5125.ckpt",
+          "sha256": "187503fada10dc4ac773ab14637b1912c8df1bba8f0f0bc3433cfadf7af9bffe"
+        },
+        "matched_mt_config_for_review": {
+          "path": "results/valid/MT_SE_adLIF/SHD/seed_123/FULL_RUN_CONFIG.json",
+          "sha256": "41e3e567101c95eca46798d4833b2627cad356edd5b72c6c8c8798b2f1e14538"
+        },
+        "final_test_sidecar": {
+          "path": "results/valid/reference/SHD/seed_123/TEST_RESULTS.json",
+          "sha256": "184599611889884578d3b96916e757a29e6ac421205027b9055a4b9c66796184"
+        }
+      }
+    },
+    {
+      "dataset": "SHD",
+      "seed": 456,
+      "status": "matched_settings",
+      "dataset_test_sha256": "f09ddaa3b6d2b01f7b4686325b09cd9c28c537ed5a23f239abc866cf2ca99637",
+      "selected_epoch": 243,
+      "training_epoch_budget": 300,
+      "completed_epochs": 300,
+      "early_stopping": false,
+      "validation_accuracy": 0.9908031821250916,
+      "validation_ce": 0.07048723846673965,
+      "test_accuracy": 0.9363957643508911,
+      "test_ce": 0.589467465877533,
+      "cost_record_version": "shd_costs_v1",
+      "measurement": {
+        "total_parameters": 450760,
+        "trainable_parameters": 450020,
+        "spikes_total_per_sample": 9872.035335689046,
+        "firing_l1_percent": 8.96744139645589,
+        "firing_l2_percent": 1.9947467517027222,
+        "synops_per_sample": 9454926.810954064,
+        "arithmetic_gflops_test_padded": 0.2478243286130742,
+        "forward_ms_per_sample": 1.2537446113154391
+      },
+      "cost_environment": {
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "matmul_precision": "high",
+        "torch": "2.6.0+cu124",
+        "cuda": "12.4"
+      },
+      "protocol_differences_from_stage8_mt": {},
+      "sources": {
+        "reference_record": {
+          "path": "results/valid/reference/SHD/seed_456/REFERENCE_RESULT.json",
+          "sha256": "17e3d154cd5a93d56ada4726a3a6dd8aa1c1c5190c5347ad5c9f9b9b217c6fa9"
+        },
+        "cost": {
+          "path": "results/valid/reference/SHD/seed_456/COST_RESULTS.json",
+          "sha256": "e24d5e5b71a719008dd451b00c80f09f3d1ca025a34382b1adebaf5aa797d659"
+        },
+        "training_config": {
+          "path": "results/valid/reference/SHD/seed_456/.hydra/config.yaml",
+          "sha256": "a67328e1e94c1245aa67946a3c0e249eb362449b7faa2ea3fc6d1658745b2998"
+        },
+        "metrics": {
+          "path": "results/valid/reference/SHD/seed_456/logs/mlp_snn/version_0/metrics.csv",
+          "sha256": "74db6831b7c123f1e1c1907f8019c97bdc20c27bc135d375f81cea7643f178d2"
+        },
+        "selected_checkpoint": {
+          "path": "results/valid/reference/SHD/seed_456/ckpt/epoch=243-step=6100.ckpt",
+          "sha256": "56c1e85513c6ad84603614af79a613d6c5962b7e98a2577abcf4851039435d07"
+        },
+        "matched_mt_config_for_review": {
+          "path": "results/valid/MT_SE_adLIF/SHD/seed_456/FULL_RUN_CONFIG.json",
+          "sha256": "ea6f6cb645be19f9dba9c3a429b2bef6f1987e40b305e32687b593102cb0a8fe"
+        },
+        "final_test_sidecar": {
+          "path": "results/valid/reference/SHD/seed_456/TEST_RESULTS.json",
+          "sha256": "cf67f3e93318e8f22b4be72b16ec857eb8ba4efb19c3793e7240047eb2bfbc78"
+        }
+      }
+    },
+    {
+      "dataset": "SSC",
+      "seed": 42,
+      "status": "matched_settings",
+      "dataset_test_sha256": "cfadbed2d9e118c2c1a86441605f889171afa4d76e5ff35b6859f57afe6c808c",
+      "selected_epoch": 18,
+      "training_epoch_budget": 40,
+      "completed_epochs": 40,
+      "early_stopping": false,
+      "validation_accuracy": 0.8221620917320251,
+      "validation_ce": 0.6016137003898621,
+      "test_accuracy": 0.8069375157356262,
+      "test_ce": 0.6705818176269531,
+      "cost_record_version": "reference_test_costs_v1",
+      "measurement": {
+        "total_parameters": 1689910,
+        "trainable_parameters": 1688435,
+        "spikes_total_per_sample": 45261.396869787066,
+        "firing_l1_percent": 8.974523272168254,
+        "firing_l2_percent": 11.979827130510944,
+        "synops_per_sample": 53481855.85541164,
+        "arithmetic_gflops_test_padded": 1.0195844278834265,
+        "forward_ms_per_sample": 1.324857271124324
+      },
+      "cost_environment": {
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "matmul_precision": "high",
+        "torch": "2.6.0+cu124",
+        "cuda": "12.4"
+      },
+      "protocol_differences_from_stage8_mt": {},
+      "sources": {
+        "reference_record": {
+          "path": "results/valid/reference/SSC/seed_42/REFERENCE_RESULT.json",
+          "sha256": "8f8250072199bbd8a26c2fae04f87a290586577150d413236f79301171f85e45"
+        },
+        "cost": {
+          "path": "results/valid/reference/SSC/seed_42/COST_RESULTS.json",
+          "sha256": "a5784dbf2c962e1920a9d0502f7e610df2f270aa67304d432d43817933054377"
+        },
+        "training_config": {
+          "path": "results/valid/reference/SSC/seed_42/.hydra/config.yaml",
+          "sha256": "bed7a74ca2bed754479642267600e7ca9c3dccbdf6b194132b14ce368bab307a"
+        },
+        "metrics": {
+          "path": "results/valid/reference/SSC/seed_42/logs/mlp_snn/version_0/metrics.csv",
+          "sha256": "263c7b87eb4e659233bedce6edf529d60c20c9817e4a72f0aadb0568ca64cda0"
+        },
+        "selected_checkpoint": {
+          "path": "results/valid/reference/SSC/seed_42/ckpt/epoch=18-step=5586.ckpt",
+          "sha256": "05d179a2a65e5574b17d6eefab0f959ca421e352819732c74e7c1a1b02231a58"
+        },
+        "matched_mt_config_for_review": {
+          "path": "results/valid/MT_SE_adLIF/SSC/seed_42/FULL_RUN_CONFIG.json",
+          "sha256": "7c6b625b17c0c25c75e4489edbc57cbff42c650f8842c5929c31b294dc66a923"
+        },
+        "final_test_sidecar": {
+          "path": "results/valid/reference/SSC/seed_42/TEST_RESULTS.json",
+          "sha256": "ad9d9cf5bca40322d8cb9bec0b2f67c344d0c02b707e64735c227b514f0c1be3"
+        }
+      }
+    },
+    {
+      "dataset": "SSC",
+      "seed": 123,
+      "status": "matched_settings",
+      "dataset_test_sha256": "cfadbed2d9e118c2c1a86441605f889171afa4d76e5ff35b6859f57afe6c808c",
+      "selected_epoch": 13,
+      "training_epoch_budget": 40,
+      "completed_epochs": 40,
+      "early_stopping": false,
+      "validation_accuracy": 0.818154513835907,
+      "validation_ce": 0.5963256359100342,
+      "test_accuracy": 0.8032577633857727,
+      "test_ce": 0.6684175133705139,
+      "cost_record_version": "runner_test_costs_v1",
+      "measurement": {
+        "total_parameters": 1689910,
+        "trainable_parameters": 1688435,
+        "spikes_total_per_sample": 43681.19252281425,
+        "firing_l1_percent": 8.490599662192857,
+        "firing_l2_percent": 11.73217465392485,
+        "synops_per_sample": 51577850.702335395,
+        "arithmetic_gflops_test_padded": 1.0195844278834265,
+        "forward_ms_per_sample": 1.4564068867949052
+      },
+      "cost_environment": {
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "matmul_precision": "high",
+        "torch": "2.6.0+cu124",
+        "cuda": "12.4"
+      },
+      "protocol_differences_from_stage8_mt": {},
+      "sources": {
+        "reference_record": {
+          "path": "results/valid/reference/SSC/seed_123/REFERENCE_RESULT.json",
+          "sha256": "6b9dce617a1e64869c1beb3eee8246393412501ed3e898170e059f6bd1a6391c"
+        },
+        "cost": {
+          "path": "results/valid/reference/SSC/seed_123/COST_RESULTS.json",
+          "sha256": "ee65f3b8abdcb8e17f51889f980bca37fef36579117add355e07703150e82d8d"
+        },
+        "training_config": {
+          "path": "results/valid/reference/SSC/seed_123/.hydra/config.yaml",
+          "sha256": "4fab2fb29bc36e7a9ae6aa5f8c94d8c2ccd38e5e3ed78e33cdc7733e18fb1409"
+        },
+        "metrics": {
+          "path": "results/valid/reference/SSC/seed_123/logs/mlp_snn/version_0/metrics.csv",
+          "sha256": "53fd137b99ddfcadfd96e7988e0a8d1375d2885523e874bcc43e5a936035d532"
+        },
+        "selected_checkpoint": {
+          "path": "results/valid/reference/SSC/seed_123/ckpt/epoch=13-step=4116.ckpt",
+          "sha256": "bdaa0eba88ea2915b63e10a11a142941a1005072f8afb3fd11c76485aef5c2d2"
+        },
+        "matched_mt_config_for_review": {
+          "path": "results/valid/MT_SE_adLIF/SSC/seed_123/FULL_RUN_CONFIG.json",
+          "sha256": "e69c56a7719c0c92b52e2c009d2e4abb7c2946e08ba95c2f6cb099500d226503"
+        }
+      }
+    },
+    {
+      "dataset": "SSC",
+      "seed": 456,
+      "status": "matched_settings",
+      "dataset_test_sha256": "cfadbed2d9e118c2c1a86441605f889171afa4d76e5ff35b6859f57afe6c808c",
+      "selected_epoch": 27,
+      "training_epoch_budget": 40,
+      "completed_epochs": 40,
+      "early_stopping": false,
+      "validation_accuracy": 0.8199579119682312,
+      "validation_ce": 0.6331207752227783,
+      "test_accuracy": 0.8037974834442139,
+      "test_ce": 0.704943835735321,
+      "cost_record_version": "runner_test_costs_v1",
+      "measurement": {
+        "total_parameters": 1689910,
+        "trainable_parameters": 1688435,
+        "spikes_total_per_sample": 46960.870768324996,
+        "firing_l1_percent": 9.10033817057171,
+        "firing_l2_percent": 12.640805703652823,
+        "synops_per_sample": 54949586.94240016,
+        "arithmetic_gflops_test_padded": 1.0195844278834265,
+        "forward_ms_per_sample": 1.4356538318130871
+      },
+      "cost_environment": {
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "matmul_precision": "high",
+        "torch": "2.6.0+cu124",
+        "cuda": "12.4"
+      },
+      "protocol_differences_from_stage8_mt": {},
+      "sources": {
+        "reference_record": {
+          "path": "results/valid/reference/SSC/seed_456/REFERENCE_RESULT.json",
+          "sha256": "7ff70af0e36c5ee404e423a9847ca5c297654330a4692b083cd66c3638080d56"
+        },
+        "cost": {
+          "path": "results/valid/reference/SSC/seed_456/COST_RESULTS.json",
+          "sha256": "89d7e7da3f679847aa0e6af7440cc999012479996ae575cbd617ed6d03ad80bc"
+        },
+        "training_config": {
+          "path": "results/valid/reference/SSC/seed_456/.hydra/config.yaml",
+          "sha256": "7f903497aa2cb665e71f77d67d169b23b1f3b357c6267f5f2c5911f35c1723f2"
+        },
+        "metrics": {
+          "path": "results/valid/reference/SSC/seed_456/logs/mlp_snn/version_0/metrics.csv",
+          "sha256": "66084e8f3c801f30166245108455e072cadb41fb0075852bbff7b0e6e99f357d"
+        },
+        "selected_checkpoint": {
+          "path": "results/valid/reference/SSC/seed_456/ckpt/epoch=27-step=8232.ckpt",
+          "sha256": "83d819678d155154742e124a3a5b8602addcad20d14d7ccf58005646ea0bad4d"
+        },
+        "matched_mt_config_for_review": {
+          "path": "results/valid/MT_SE_adLIF/SSC/seed_456/FULL_RUN_CONFIG.json",
+          "sha256": "ba2e4c8f9fbe89ed16c3479aeff1678712bb3b0375f8c575ede454f1af891e59"
+        }
+      }
+    },
+    {
+      "dataset": "ECG",
+      "seed": 42,
+      "status": "historical_unmatched",
+      "dataset_test_sha256": "ef9407704045ad4a6f05ea25e0ae214fd618c54b2e3c712e0a4ff83987872e15",
+      "selected_epoch": 267,
+      "training_epoch_budget": 383,
+      "completed_epochs": 383,
+      "early_stopping": false,
+      "validation_accuracy": 0.8634127378463745,
+      "validation_ce": 0.3617382049560547,
+      "test_accuracy": 0.8812915086746216,
+      "test_ce": 0.311869353055954,
+      "cost_record_version": "reference_test_costs_v1",
+      "measurement": {
+        "total_parameters": 4692,
+        "trainable_parameters": 4614,
+        "spikes_total_per_sample": 28303.524822695035,
+        "firing_l1_percent": 25.036402864015013,
+        "firing_l2_percent": 35.39472879260604,
+        "synops_per_sample": 1539726.5531914893,
+        "arithmetic_gflops_test_padded": 0.013454650085106384,
+        "forward_ms_per_sample": 38.64036217500042
+      },
+      "cost_environment": {
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "matmul_precision": "high",
+        "torch": "2.6.0+cu124",
+        "cuda": "12.4"
+      },
+      "protocol_differences_from_stage8_mt": {
+        "scheduler": [
+          null,
+          "plateau"
+        ],
+        "scheduler_min_lr": [
+          null,
+          0.0
+        ],
+        "gradient_clip_val": [
+          null,
+          1.5
+        ],
+        "training_epoch_budget_from_hydra": [
+          383,
+          400
+        ],
+        "completed_epochs": [
+          383,
+          400
+        ]
+      },
+      "sources": {
+        "reference_record": {
+          "path": "results/valid/reference/ECG/seed_42/REFERENCE_RESULT.json",
+          "sha256": "b55d5a384faee7d186edd8557792cb16003db4d1561e92f513b706f0b52a298c"
+        },
+        "cost": {
+          "path": "results/valid/reference/ECG/seed_42/COST_RESULTS.json",
+          "sha256": "0e417d7e1cd1c966c5c5daade8981dbba186249cee18f19e01b5be38481b4ac2"
+        },
+        "training_config": {
+          "path": "results/valid/reference/ECG/seed_42/.hydra/config.yaml",
+          "sha256": "ad6b0259cc2d004f2642e96527af56f2794cfbb1ffe928eb3bd6f2b1623e2c8e"
+        },
+        "metrics": {
+          "path": "results/valid/reference/ECG/seed_42/logs/mlp_snn/version_0/metrics.csv",
+          "sha256": "923faf0a259bec58aa5e7e5864e1d466d187c2206b6c9b62cb176adb9d2baa6b"
+        },
+        "selected_checkpoint": {
+          "path": "results/valid/reference/ECG/seed_42/ckpt/epoch=267-step=2412.ckpt",
+          "sha256": "2cf8f11209ff1429b4548a324610417342ee4350e1ec26848bd4f17be2dd89f9"
+        },
+        "matched_mt_config_for_review": {
+          "path": "results/valid/MT_SE_adLIF/ECG/seed_42/FULL_RUN_CONFIG.json",
+          "sha256": "becb186622f6f2cae6a72b993079e464471e0b6abe0351e9ccf1b43f520384bf"
+        }
+      }
+    },
+    {
+      "dataset": "ECG",
+      "seed": 123,
+      "status": "historical_unmatched",
+      "dataset_test_sha256": "ef9407704045ad4a6f05ea25e0ae214fd618c54b2e3c712e0a4ff83987872e15",
+      "selected_epoch": 232,
+      "training_epoch_budget": 400,
+      "completed_epochs": 283,
+      "early_stopping": true,
+      "validation_accuracy": 0.861849844455719,
+      "validation_ce": 0.3764840364456177,
+      "test_accuracy": 0.8872498273849487,
+      "test_ce": 0.3044610321521759,
+      "cost_record_version": "reference_test_costs_v1",
+      "measurement": {
+        "total_parameters": 4692,
+        "trainable_parameters": 4614,
+        "spikes_total_per_sample": 25118.602836879432,
+        "firing_l1_percent": 20.455032771663188,
+        "firing_l2_percent": 33.175940917122006,
+        "synops_per_sample": 1341730.6382978724,
+        "arithmetic_gflops_test_padded": 0.013454650085106384,
+        "forward_ms_per_sample": 33.38031749408659
+      },
+      "cost_environment": {
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "matmul_precision": "high",
+        "torch": "2.6.0+cu124",
+        "cuda": "12.4"
+      },
+      "protocol_differences_from_stage8_mt": {
+        "early_stopping": [
+          true,
+          false
+        ],
+        "scheduler": [
+          null,
+          "plateau"
+        ],
+        "scheduler_min_lr": [
+          null,
+          0.0
+        ],
+        "gradient_clip_val": [
+          null,
+          1.5
+        ],
+        "completed_epochs": [
+          283,
+          400
+        ]
+      },
+      "sources": {
+        "reference_record": {
+          "path": "results/valid/reference/ECG/seed_123/REFERENCE_RESULT.json",
+          "sha256": "ba871af35b713246cd589c902a347a01c1c9f130d29a65557035e1a556f042b5"
+        },
+        "cost": {
+          "path": "results/valid/reference/ECG/seed_123/COST_RESULTS.json",
+          "sha256": "5a00a157b70780afe69f15e060a28d2dd148374532119f5156b0e7e37d916c2a"
+        },
+        "training_config": {
+          "path": "results/valid/reference/ECG/seed_123/.hydra/config.yaml",
+          "sha256": "f3dc8b199a370a459bd683466139adc5366d63b095ba3d690c0ad6a9cf60ca2f"
+        },
+        "metrics": {
+          "path": "results/valid/reference/ECG/seed_123/logs/mlp_snn/version_0/metrics.csv",
+          "sha256": "8f0e6a8745bf99893a02d7f5c91d8bc50e2e55b145fb92a948bef9e3c72477b0"
+        },
+        "selected_checkpoint": {
+          "path": "results/valid/reference/ECG/seed_123/ckpt/epoch=232-step=2097.ckpt",
+          "sha256": "9754f6d6bf749eadd7a48d0ae4499b7e6c1b1089e10cbcd87aa8c6fb4638f416"
+        },
+        "matched_mt_config_for_review": {
+          "path": "results/valid/MT_SE_adLIF/ECG/seed_123/FULL_RUN_CONFIG.json",
+          "sha256": "39d7a03c460e9991ffc62c6b0b6bf7907b9139a4910d252b214c990fa5c5c7bf"
+        }
+      }
+    },
+    {
+      "dataset": "ECG",
+      "seed": 456,
+      "status": "historical_unmatched",
+      "dataset_test_sha256": "ef9407704045ad4a6f05ea25e0ae214fd618c54b2e3c712e0a4ff83987872e15",
+      "selected_epoch": 168,
+      "training_epoch_budget": 400,
+      "completed_epochs": 185,
+      "early_stopping": true,
+      "validation_accuracy": 0.8477069139480591,
+      "validation_ce": 0.400339812040329,
+      "test_accuracy": 0.8811280131340027,
+      "test_ce": 0.3186487555503845,
+      "cost_record_version": "reference_test_costs_v1",
+      "measurement": {
+        "total_parameters": 4692,
+        "trainable_parameters": 4614,
+        "spikes_total_per_sample": 24579.198581560282,
+        "firing_l1_percent": 19.614768660102037,
+        "firing_l2_percent": 32.86451774685049,
+        "synops_per_sample": 1307312.9361702127,
+        "arithmetic_gflops_test_padded": 0.013454650085106384,
+        "forward_ms_per_sample": 29.601724113595846
+      },
+      "cost_environment": {
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "matmul_precision": "high",
+        "torch": "2.6.0+cu124",
+        "cuda": "12.4"
+      },
+      "protocol_differences_from_stage8_mt": {
+        "early_stopping": [
+          true,
+          false
+        ],
+        "scheduler": [
+          null,
+          "plateau"
+        ],
+        "scheduler_min_lr": [
+          null,
+          0.0
+        ],
+        "gradient_clip_val": [
+          null,
+          1.5
+        ],
+        "completed_epochs": [
+          185,
+          400
+        ]
+      },
+      "sources": {
+        "reference_record": {
+          "path": "results/valid/reference/ECG/seed_456/REFERENCE_RESULT.json",
+          "sha256": "07d804d09a0a02356b3dc6636a7167ee85f92d2fd5a9d01efed51248e9ac1067"
+        },
+        "cost": {
+          "path": "results/valid/reference/ECG/seed_456/COST_RESULTS.json",
+          "sha256": "1329d8c402e5ce0fba1c5a5f01517254ebd4e3a0738d195b04a2830cc7b1dcf3"
+        },
+        "training_config": {
+          "path": "results/valid/reference/ECG/seed_456/.hydra/config.yaml",
+          "sha256": "da8720c1a473cd4a4ace180959586d05d414bcaa331cc3f988ddf5494d709765"
+        },
+        "metrics": {
+          "path": "results/valid/reference/ECG/seed_456/logs/mlp_snn/version_0/metrics.csv",
+          "sha256": "0140bca2eb280ba10cd7538da550b601ad4af9a755422f714f554c6211fc0934"
+        },
+        "selected_checkpoint": {
+          "path": "results/valid/reference/ECG/seed_456/ckpt/epoch=168-step=1521.ckpt",
+          "sha256": "d21db24cf39387e04f93f5a78d65287f372f813e763163b7b5a8bc01d5ccd843"
+        },
+        "matched_mt_config_for_review": {
+          "path": "results/valid/MT_SE_adLIF/ECG/seed_456/FULL_RUN_CONFIG.json",
+          "sha256": "0844fd3e935b8a8a07945cda87a62c6790959d584e52022152a88992c99ca7c2"
+        }
+      }
+    }
+  ],
+  "saved_study_inputs": [
+    {
+      "path": "results/experiments/adaptation_stage8_synthesis_v1/COST_RECORDS.json",
+      "sha256": "46dc4229f324e0d6ba66c922fd1b79a9ed373e3e6d2ed8f7ee21455c12677962"
+    },
+    {
+      "path": "results/experiments/adaptation_stage8_synthesis_v1/VALIDATION_PER_SEED.csv",
+      "sha256": "b1fc1b3952ab41f819f1a80920ff1736b13d3598e2aa5fa8e82e0208a160f89e"
+    },
+    {
+      "path": "results/experiments/adaptation_stage8_synthesis_v1/ASSOCIATIONS.csv",
+      "sha256": "226cca0022f15f8d92fa96edfa0d1a684f031fe5b941a16c490f7d6c4ba33af3"
+    },
+    {
+      "path": "results/experiments/adaptation_stage8_synthesis_v1/FEATURE_DISTRIBUTIONS.csv",
+      "sha256": "6e95eadc38a18480e7462f28106aa725d15f5280e7140e69ed2d43305cd587c1"
+    }
+  ],
+  "draft_tables": [
+    {
+      "path": "manuscript/drafts/v03/reference-evidence.md",
+      "sha256": "68ebec58436c0dd34ac64ee84b6b76408a944cc47a00cefc5de7258fd581faea"
+    },
+    {
+      "path": "manuscript/drafts/v03/contribution-4-evidence.md",
+      "sha256": "24e51f8f5b646b04f21decc7bc2a7041854dbca4f08db4e08e80172655a670b2"
+    }
+  ],
+  "notes": [
+    "The six model training histories were used only to transcribe already-completed historical test metrics.",
+    "Display means, sample SDs, percentage points and directions are arithmetic from the saved evidence.",
+    "No experiment, inference, training, statistical fit or resampling ran."
+  ]
+}

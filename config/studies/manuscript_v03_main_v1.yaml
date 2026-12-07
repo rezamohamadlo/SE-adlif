@@ -1,0 +1,13 @@
+version: manuscript_v03_main_v1
+inherits: config/paper_baseline.yaml
+output_root: results/experiments/manuscript_v03_main_v1
+
+reference_model: SE_adLIF
+datasets: [SHD, SSC, ECG]
+experimental_pairs:
+  AMT_SE_adLIF: MT_SE_adLIF
+  MT_TC_SE_adLIF: MT_SE_adLIF
+  SA_MT_SE_adLIF: MT_SE_adLIF
+  LT_DTH_SE_adLIF: DTH_SE_adLIF
+reference_repair_datasets: [ECG]
+additional_seeds: [789, 1011]
