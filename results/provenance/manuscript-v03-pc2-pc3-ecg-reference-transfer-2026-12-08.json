@@ -1,0 +1,233 @@
+{
+    "schema_version":  1,
+    "study":  "manuscript_v03_main_v1",
+    "review_date":  "2026-12-08",
+    "status":  "copied_and_verified",
+    "originals_retained":  true,
+    "source_kind":  "external results transfer",
+    "verified_by":  "relative tree, file sizes, and SHA-256",
+    "runs":  [
+                 {
+                     "source_pc":  2,
+                     "dataset":  "ECG",
+                     "model":  "SE_adLIF",
+                     "seed":  123,
+                     "source_under_transferred_results":  "experiments/manuscript_v03_main_v1/SE_adLIF/ECG/seed_123",
+                     "destination":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/ECG/seed_123",
+                     "inventory":  [
+                                       {
+                                           "path":  ".hydra",
+                                           "type":  "directory"
+                                       },
+                                       {
+                                           "path":  ".hydra/config.yaml",
+                                           "type":  "file",
+                                           "size_bytes":  3464,
+                                           "sha256":  "e476df81805087aee7b00846742da4762d58fa3fd30039a93894e479a997f7c5"
+                                       },
+                                       {
+                                           "path":  ".hydra/hydra.yaml",
+                                           "type":  "file",
+                                           "size_bytes":  4101,
+                                           "sha256":  "8e818e4d879556f9cc73ade74e22f241d91ed4c48bfc06a23a4d16a71a0909d5"
+                                       },
+                                       {
+                                           "path":  ".hydra/overrides.yaml",
+                                           "type":  "file",
+                                           "size_bytes":  379,
+                                           "sha256":  "baaa6c0619b76e29f910f9dddfd6abec455f8532309b0f912f566e0e91dfc16b"
+                                       },
+                                       {
+                                           "path":  "ckpt",
+                                           "type":  "directory"
+                                       },
+                                       {
+                                           "path":  "ckpt/epoch=351-step=3168.ckpt",
+                                           "type":  "file",
+                                           "size_bytes":  111014,
+                                           "sha256":  "c5b3661752516d66c2325e16e4271881e6d69bab6126e0ea8ac527811203b177"
+                                       },
+                                       {
+                                           "path":  "ckpt/last.ckpt",
+                                           "type":  "file",
+                                           "size_bytes":  111014,
+                                           "sha256":  "74d2645ff694af61e152a91665e4a679cb0f264f0f08bc34afe418c3a32c62a2"
+                                       },
+                                       {
+                                           "path":  "completed.txt",
+                                           "type":  "file",
+                                           "size_bytes":  47,
+                                           "sha256":  "cf1703562174d900787a8f0ff56efdce4b6cd1d702cc6543e632df37f289ca25"
+                                       },
+                                       {
+                                           "path":  "COST_RESULTS.json",
+                                           "type":  "file",
+                                           "size_bytes":  15394,
+                                           "sha256":  "2af393ff8e5b623bf4fe4a341c3e81d028dae73a9966b095ba78327305354382"
+                                       },
+                                       {
+                                           "path":  "COST_RESULTS.md",
+                                           "type":  "file",
+                                           "size_bytes":  931,
+                                           "sha256":  "3079f399f920d1b785d61e214ac3a1cfc44b145231801a2bb541ce3e4a702635"
+                                       },
+                                       {
+                                           "path":  "FULL_RUN_CONFIG.json",
+                                           "type":  "file",
+                                           "size_bytes":  4607,
+                                           "sha256":  "a627aec090c10f682f4485ecdab1e1f89142419654826abface6c7ccaa3fa847"
+                                       },
+                                       {
+                                           "path":  "logs",
+                                           "type":  "directory"
+                                       },
+                                       {
+                                           "path":  "logs/mlp_snn",
+                                           "type":  "directory"
+                                       },
+                                       {
+                                           "path":  "logs/mlp_snn/version_0",
+                                           "type":  "directory"
+                                       },
+                                       {
+                                           "path":  "logs/mlp_snn/version_0/hparams.yaml",
+                                           "type":  "file",
+                                           "size_bytes":  3814,
+                                           "sha256":  "c118a0d370d47a571bc959a5dc346db47dc90bc8542e335d3128a7b553bfb3a5"
+                                       },
+                                       {
+                                           "path":  "logs/mlp_snn/version_0/metrics.csv",
+                                           "type":  "file",
+                                           "size_bytes":  51490,
+                                           "sha256":  "ed95d0f2e70c698e9ed7d9f4678aa53f570909efcd161115b19ff5977ce6cf8c"
+                                       },
+                                       {
+                                           "path":  "out.log",
+                                           "type":  "file",
+                                           "size_bytes":  121,
+                                           "sha256":  "307ebd6fdd825e39dddc85efc0aafb98caa3efcd13598a8f31a728b0febd1873"
+                                       },
+                                       {
+                                           "path":  "TRAINING_SUMMARY.md",
+                                           "type":  "file",
+                                           "size_bytes":  3888,
+                                           "sha256":  "431df8a8b273b2bc0684798cbbe381fbf05b270cf9524d293ecc06ba8c2235b5"
+                                       },
+                                       {
+                                           "path":  "TRANSFER_MANIFEST.json",
+                                           "type":  "file",
+                                           "size_bytes":  4383,
+                                           "sha256":  "49f0c7401452e38f3e2057ebe7074f535d63bc648609e95f94c447d2919b8b14"
+                                       }
+                                   ]
+                 },
+                 {
+                     "source_pc":  3,
+                     "dataset":  "ECG",
+                     "model":  "SE_adLIF",
+                     "seed":  456,
+                     "source_under_transferred_results":  "experiments/manuscript_v03_main_v1/SE_adLIF/ECG/seed_456",
+                     "destination":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/ECG/seed_456",
+                     "inventory":  [
+                                       {
+                                           "path":  ".hydra",
+                                           "type":  "directory"
+                                       },
+                                       {
+                                           "path":  ".hydra/config.yaml",
+                                           "type":  "file",
+                                           "size_bytes":  3464,
+                                           "sha256":  "7b392b59c89c5cc922df9a2ec453e332105fa839eddcc5a2564fb776ca4a0cb6"
+                                       },
+                                       {
+                                           "path":  ".hydra/hydra.yaml",
+                                           "type":  "file",
+                                           "size_bytes":  3936,
+                                           "sha256":  "80404476af56ae5b1a829889156eb87e08c720ea0dd2c3bd9c467be838c455a6"
+                                       },
+                                       {
+                                           "path":  ".hydra/overrides.yaml",
+                                           "type":  "file",
+                                           "size_bytes":  379,
+                                           "sha256":  "6cf07818a2e5bfc803361fb3ef64dae67a8e905e7d1ec344b64815d753200b0f"
+                                       },
+                                       {
+                                           "path":  "ckpt",
+                                           "type":  "directory"
+                                       },
+                                       {
+                                           "path":  "ckpt/epoch=270-step=2439.ckpt",
+                                           "type":  "file",
+                                           "size_bytes":  110950,
+                                           "sha256":  "e927c529f9021346e7e75d45e6327ab119fe57ba1d8ce9434872d5d24d120391"
+                                       },
+                                       {
+                                           "path":  "ckpt/last.ckpt",
+                                           "type":  "file",
+                                           "size_bytes":  110950,
+                                           "sha256":  "58fc83d029febb9c73ba168b23be1a9915843eb08709eaa14c09e32aabf107e6"
+                                       },
+                                       {
+                                           "path":  "completed.txt",
+                                           "type":  "file",
+                                           "size_bytes":  47,
+                                           "sha256":  "cf1703562174d900787a8f0ff56efdce4b6cd1d702cc6543e632df37f289ca25"
+                                       },
+                                       {
+                                           "path":  "COST_RESULTS.json",
+                                           "type":  "file",
+                                           "size_bytes":  15393,
+                                           "sha256":  "320c71ede36bed2e8b95ecd8d5bc3133c528c55f4de8d5fea8fe80ca8dd9433b"
+                                       },
+                                       {
+                                           "path":  "COST_RESULTS.md",
+                                           "type":  "file",
+                                           "size_bytes":  932,
+                                           "sha256":  "176303ab866ec6c7b656bdc91710dc4165f4edf7e04d5798666ade5161becf31"
+                                       },
+                                       {
+                                           "path":  "FULL_RUN_CONFIG.json",
+                                           "type":  "file",
+                                           "size_bytes":  4607,
+                                           "sha256":  "d0c229d6561a085bd3cdfc43352c6b2ff729b8248d3843fe11ab8b4b958a3918"
+                                       },
+                                       {
+                                           "path":  "logs",
+                                           "type":  "directory"
+                                       },
+                                       {
+                                           "path":  "logs/mlp_snn",
+                                           "type":  "directory"
+                                       },
+                                       {
+                                           "path":  "logs/mlp_snn/version_0",
+                                           "type":  "directory"
+                                       },
+                                       {
+                                           "path":  "logs/mlp_snn/version_0/hparams.yaml",
+                                           "type":  "file",
+                                           "size_bytes":  3814,
+                                           "sha256":  "be4aad4f3441353edad8d9fddf4cf503814175f416294c016cb7ecb14759c365"
+                                       },
+                                       {
+                                           "path":  "logs/mlp_snn/version_0/metrics.csv",
+                                           "type":  "file",
+                                           "size_bytes":  51538,
+                                           "sha256":  "b95dc7cb68a8694e14a9d208bf15beab9fd0a9dcde727f6611c92f6c67615c1e"
+                                       },
+                                       {
+                                           "path":  "out.log",
+                                           "type":  "file",
+                                           "size_bytes":  121,
+                                           "sha256":  "032fb9cf6e887d6d096d8738bbb53a48f65c461948d63531492269c94b74a97e"
+                                       },
+                                       {
+                                           "path":  "TRAINING_SUMMARY.md",
+                                           "type":  "file",
+                                           "size_bytes":  3889,
+                                           "sha256":  "2cb29804fac7b57b4b6919d52168aa48e341823a79a9217a826456708bb37024"
+                                       }
+                                   ]
+                 }
+             ]
+}

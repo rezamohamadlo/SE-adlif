@@ -128,3 +128,7 @@ manuscript/**/*.md -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,c
 manuscript/**/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 docs/audits/fourth-report-data-inventory-2026-11-28.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 docs/audits/local-preservation-supervisor-fourth-report-2026-11-28.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Preserve the byte identities in the manuscript v03 run and transfer records.
+results/experiments/manuscript_v03_main_v1/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+results/provenance/manuscript-v03-pc2-pc3-ecg-reference-transfer-2026-12-08.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

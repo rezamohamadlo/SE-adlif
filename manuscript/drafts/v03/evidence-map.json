@@ -1,12 +1,16 @@
 {
   "schema_version": 1,
   "version": "v03",
-  "date": "2026-12-07",
-  "status": "reference_artifact_audit_and_contribution_4_tables_prepared",
+  "date": "2026-12-08",
+  "status": "three_seed_reference_comparison_complete",
   "matched_reference_counts": {
     "SHD": 3,
     "SSC": 3,
-    "ECG": 0
+    "ECG": 3
+  },
+  "ecg_transfer": {
+    "path": "results/provenance/manuscript-v03-pc2-pc3-ecg-reference-transfer-2026-12-08.json",
+    "sha256": "97789cbf5bbeb6e3c6e5308b3debda057af47ddf3534af387ccf0ab45a3296da"
   },
   "historical_unmatched_ecg_reference_seeds": [
     42,
@@ -614,6 +618,180 @@
           "sha256": "0844fd3e935b8a8a07945cda87a62c6790959d584e52022152a88992c99ca7c2"
         }
       }
+    },
+    {
+      "dataset": "ECG",
+      "seed": 42,
+      "status": "matched_settings",
+      "dataset_test_sha256": "ef9407704045ad4a6f05ea25e0ae214fd618c54b2e3c712e0a4ff83987872e15",
+      "selected_epoch": 267,
+      "training_epoch_budget": 400,
+      "completed_epochs": 400,
+      "early_stopping": false,
+      "validation_accuracy": 0.8634127378463745,
+      "validation_ce": 0.3617382049560547,
+      "test_accuracy": 0.8812915086746216,
+      "test_ce": 0.311869353055954,
+      "cost_record_version": "runner_test_costs_v2_fir",
+      "measurement": {
+        "total_parameters": 4692,
+        "trainable_parameters": 4614,
+        "spikes_total_per_sample": 28303.524822695035,
+        "firing_l1_percent": 25.036402864015013,
+        "firing_l2_percent": 35.39472879260604,
+        "synops_per_sample": 1539726.5531914893,
+        "arithmetic_gflops_test_padded": 0.013454650085106384,
+        "forward_ms_per_sample": 28.18544184395059
+      },
+      "cost_environment": {
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "matmul_precision": "high",
+        "torch": "2.6.0+cu124",
+        "cuda": "12.4"
+      },
+      "protocol_differences_from_stage8_mt": {},
+      "sources": {
+        "completion": {
+          "path": "results/experiments/manuscript_v03_main_v1/SE_adLIF/ECG/seed_42/completed.txt",
+          "sha256": "cf1703562174d900787a8f0ff56efdce4b6cd1d702cc6543e632df37f289ca25"
+        },
+        "cost": {
+          "path": "results/experiments/manuscript_v03_main_v1/SE_adLIF/ECG/seed_42/COST_RESULTS.json",
+          "sha256": "52346edb761e56daad5d7ebc7c9ec37ebc98709f7913c4e0fd5ec63ad64b0d48"
+        },
+        "training_config": {
+          "path": "results/experiments/manuscript_v03_main_v1/SE_adLIF/ECG/seed_42/FULL_RUN_CONFIG.json",
+          "sha256": "e062c2ae6d3c64e698386ae2b91595833feab14779917ad95b7029ffd1d22a45"
+        },
+        "metrics": {
+          "path": "results/experiments/manuscript_v03_main_v1/SE_adLIF/ECG/seed_42/logs/mlp_snn/version_0/metrics.csv",
+          "sha256": "20fc6e83b48f7478a657edf6ec97eea301375dbbded7a92adf065d6c486739a9"
+        },
+        "selected_checkpoint": {
+          "path": "results/experiments/manuscript_v03_main_v1/SE_adLIF/ECG/seed_42/ckpt/epoch=267-step=2412.ckpt",
+          "sha256": "9fa63ab4bf9fd9ad27908aec53f2c17413481b2cd66934d79fc0b810e1ebe117"
+        },
+        "matched_mt_config_for_review": {
+          "path": "results/valid/MT_SE_adLIF/ECG/seed_42/FULL_RUN_CONFIG.json",
+          "sha256": "becb186622f6f2cae6a72b993079e464471e0b6abe0351e9ccf1b43f520384bf"
+        }
+      }
+    },
+    {
+      "dataset": "ECG",
+      "seed": 123,
+      "status": "matched_settings",
+      "dataset_test_sha256": "ef9407704045ad4a6f05ea25e0ae214fd618c54b2e3c712e0a4ff83987872e15",
+      "selected_epoch": 351,
+      "training_epoch_budget": 400,
+      "completed_epochs": 400,
+      "early_stopping": false,
+      "validation_accuracy": 0.8740456104278564,
+      "validation_ce": 0.34800857305526733,
+      "test_accuracy": 0.8800377249717712,
+      "test_ce": 0.3205857574939728,
+      "cost_record_version": "runner_test_costs_v2_fir",
+      "measurement": {
+        "total_parameters": 4692,
+        "trainable_parameters": 4614,
+        "spikes_total_per_sample": 25906.09929078014,
+        "firing_l1_percent": 20.613076320633517,
+        "firing_l2_percent": 34.69928872074521,
+        "synops_per_sample": 1376999.319148936,
+        "arithmetic_gflops_test_padded": 0.013454650085106384,
+        "forward_ms_per_sample": 30.162436643034457
+      },
+      "cost_environment": {
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "matmul_precision": "high",
+        "torch": "2.6.0+cu124",
+        "cuda": "12.4"
+      },
+      "protocol_differences_from_stage8_mt": {},
+      "sources": {
+        "completion": {
+          "path": "results/experiments/manuscript_v03_main_v1/SE_adLIF/ECG/seed_123/completed.txt",
+          "sha256": "cf1703562174d900787a8f0ff56efdce4b6cd1d702cc6543e632df37f289ca25"
+        },
+        "cost": {
+          "path": "results/experiments/manuscript_v03_main_v1/SE_adLIF/ECG/seed_123/COST_RESULTS.json",
+          "sha256": "2af393ff8e5b623bf4fe4a341c3e81d028dae73a9966b095ba78327305354382"
+        },
+        "training_config": {
+          "path": "results/experiments/manuscript_v03_main_v1/SE_adLIF/ECG/seed_123/FULL_RUN_CONFIG.json",
+          "sha256": "a627aec090c10f682f4485ecdab1e1f89142419654826abface6c7ccaa3fa847"
+        },
+        "metrics": {
+          "path": "results/experiments/manuscript_v03_main_v1/SE_adLIF/ECG/seed_123/logs/mlp_snn/version_0/metrics.csv",
+          "sha256": "ed95d0f2e70c698e9ed7d9f4678aa53f570909efcd161115b19ff5977ce6cf8c"
+        },
+        "selected_checkpoint": {
+          "path": "results/experiments/manuscript_v03_main_v1/SE_adLIF/ECG/seed_123/ckpt/epoch=351-step=3168.ckpt",
+          "sha256": "c5b3661752516d66c2325e16e4271881e6d69bab6126e0ea8ac527811203b177"
+        },
+        "matched_mt_config_for_review": {
+          "path": "results/valid/MT_SE_adLIF/ECG/seed_123/FULL_RUN_CONFIG.json",
+          "sha256": "39d7a03c460e9991ffc62c6b0b6bf7907b9139a4910d252b214c990fa5c5c7bf"
+        }
+      }
+    },
+    {
+      "dataset": "ECG",
+      "seed": 456,
+      "status": "matched_settings",
+      "dataset_test_sha256": "ef9407704045ad4a6f05ea25e0ae214fd618c54b2e3c712e0a4ff83987872e15",
+      "selected_epoch": 270,
+      "training_epoch_budget": 400,
+      "completed_epochs": 400,
+      "early_stopping": false,
+      "validation_accuracy": 0.8624647855758667,
+      "validation_ce": 0.3807731568813324,
+      "test_accuracy": 0.8844260573387146,
+      "test_ce": 0.3091605007648468,
+      "cost_record_version": "runner_test_costs_v2_fir",
+      "measurement": {
+        "total_parameters": 4692,
+        "trainable_parameters": 4614,
+        "spikes_total_per_sample": 26612.255319148935,
+        "firing_l1_percent": 21.536125148321986,
+        "firing_l2_percent": 35.28396051046386,
+        "synops_per_sample": 1419637.6595744682,
+        "arithmetic_gflops_test_padded": 0.013454650085106384,
+        "forward_ms_per_sample": 29.5577229314853
+      },
+      "cost_environment": {
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "matmul_precision": "high",
+        "torch": "2.6.0+cu124",
+        "cuda": "12.4"
+      },
+      "protocol_differences_from_stage8_mt": {},
+      "sources": {
+        "completion": {
+          "path": "results/experiments/manuscript_v03_main_v1/SE_adLIF/ECG/seed_456/completed.txt",
+          "sha256": "cf1703562174d900787a8f0ff56efdce4b6cd1d702cc6543e632df37f289ca25"
+        },
+        "cost": {
+          "path": "results/experiments/manuscript_v03_main_v1/SE_adLIF/ECG/seed_456/COST_RESULTS.json",
+          "sha256": "320c71ede36bed2e8b95ecd8d5bc3133c528c55f4de8d5fea8fe80ca8dd9433b"
+        },
+        "training_config": {
+          "path": "results/experiments/manuscript_v03_main_v1/SE_adLIF/ECG/seed_456/FULL_RUN_CONFIG.json",
+          "sha256": "d0c229d6561a085bd3cdfc43352c6b2ff729b8248d3843fe11ab8b4b958a3918"
+        },
+        "metrics": {
+          "path": "results/experiments/manuscript_v03_main_v1/SE_adLIF/ECG/seed_456/logs/mlp_snn/version_0/metrics.csv",
+          "sha256": "b95dc7cb68a8694e14a9d208bf15beab9fd0a9dcde727f6611c92f6c67615c1e"
+        },
+        "selected_checkpoint": {
+          "path": "results/experiments/manuscript_v03_main_v1/SE_adLIF/ECG/seed_456/ckpt/epoch=270-step=2439.ckpt",
+          "sha256": "e927c529f9021346e7e75d45e6327ab119fe57ba1d8ce9434872d5d24d120391"
+        },
+        "matched_mt_config_for_review": {
+          "path": "results/valid/MT_SE_adLIF/ECG/seed_456/FULL_RUN_CONFIG.json",
+          "sha256": "0844fd3e935b8a8a07945cda87a62c6790959d584e52022152a88992c99ca7c2"
+        }
+      }
     }
   ],
   "saved_study_inputs": [
@@ -637,7 +815,7 @@
   "draft_tables": [
     {
       "path": "manuscript/drafts/v03/reference-evidence.md",
-      "sha256": "68ebec58436c0dd34ac64ee84b6b76408a944cc47a00cefc5de7258fd581faea"
+      "sha256": "9e4ba3e2715f499fdb0db3ccead55eaa9bc0fc70a2aa369a3b296a0605528f49"
     },
     {
       "path": "manuscript/drafts/v03/contribution-4-evidence.md",

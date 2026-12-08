@@ -1,0 +1,471 @@
+{
+  "version": "runner_test_costs_v2_fir",
+  "status": "complete",
+  "dataset": "ECG",
+  "seed": 123,
+  "created_utc": "2026-12-07T16:36:01.625590+00:00",
+  "checkpoint": "results/experiments/manuscript_v03_main_v1/SE_adLIF/ECG/seed_123/ckpt/epoch=351-step=3168.ckpt",
+  "checkpoint_sha256": "c5b3661752516d66c2325e16e4271881e6d69bab6126e0ea8ac527811203b177",
+  "best_epoch": 351,
+  "saved_config": {
+    "random_seed": 123,
+    "logdir": "results/experiments/manuscript_v03_main_v1/SE_adLIF/ECG/seed_123",
+    "datadir": "data",
+    "cachedir": "data/cache",
+    "ckpt_path": null,
+    "init_ckpt_path": null,
+    "run_test": true,
+    "scheduler": "plateau",
+    "scheduler_min_lr": 0.0,
+    "gradient_clip_val": 1.5,
+    "device": "cuda:0",
+    "early_stopping": false,
+    "early_stopping_patience": 50,
+    "early_stopping_min_delta": 0.001,
+    "dataset": {
+      "_target_": "datasets.ecg.ECGLDM",
+      "data_path": "data",
+      "batch_size": 64,
+      "num_workers": 0,
+      "num_classes": 6,
+      "valid_fraction": 0.05,
+      "random_seed": 42
+    },
+    "exp_name": "ECG_SE_adLIF_2layer",
+    "two_layers": true,
+    "alpha": 5.0,
+    "c": 0.2,
+    "dt": 1.0,
+    "l1": {
+      "cell": "se_adlif",
+      "input_size": 4,
+      "n_neurons": 36,
+      "tau_u_range": [
+        5,
+        25
+      ],
+      "tau_w_range": [
+        60,
+        300
+      ],
+      "q": 120,
+      "alpha": 5.0,
+      "c": 0.2,
+      "dt": 1.0
+    },
+    "l2": {
+      "cell": "se_adlif",
+      "input_size": 36,
+      "n_neurons": 36,
+      "tau_u_range": [
+        5,
+        25
+      ],
+      "tau_w_range": [
+        60,
+        300
+      ],
+      "q": 120,
+      "alpha": 5.0,
+      "c": 0.2,
+      "dt": 1.0
+    },
+    "l_out": {
+      "input_size": 36,
+      "n_neurons": 6,
+      "tau_u_range": [
+        3,
+        3
+      ],
+      "dt": 1.0
+    },
+    "n_epochs": 400,
+    "dropout": 0.15,
+    "batch_size": 64,
+    "loss_agg": "summed_membrane_potentials",
+    "tracking_metric": "val_acc",
+    "tracking_mode": "max",
+    "lr": 0.01,
+    "factor": 0.9,
+    "patience": 9999,
+    "paper_baseline": {
+      "version": "paper_classification_v1",
+      "source": {
+        "doi": "10.1038/s41467-025-60878-z",
+        "document": "reference_paper.pdf",
+        "locations": "Table 7 (page 35); training/preprocessing methods (pages 28-29)"
+      },
+      "common": {
+        "lr_optimizer": "Adam",
+        "adam_betas": [
+          0.9,
+          0.999
+        ],
+        "adam_eps": 1e-08,
+        "dropout": 0.15,
+        "gradient_clip_val": 1.5,
+        "alpha": 5.0,
+        "dt": 1.0,
+        "tracking_metric": "val_acc",
+        "tracking_mode": "max"
+      },
+      "reproduction_policy": {
+        "training_seeds": [
+          42,
+          123,
+          456
+        ],
+        "split_seed": 42,
+        "num_workers": 0,
+        "early_stopping": false,
+        "scheduler": "plateau",
+        "patience": 9999,
+        "factor": 0.9,
+        "cache_namespace": "controlled_v2"
+      },
+      "datasets": {
+        "SHD": {
+          "report_label": "SHD*",
+          "lr": 0.01,
+          "batch_size": 256,
+          "n_epochs": 300,
+          "validate_on": 0.2,
+          "spatial_factor": 0.2,
+          "time_factor": 0.001,
+          "window_size": 4,
+          "pad_to_min_size": 250,
+          "ignore_first_timesteps": 10,
+          "reference_architecture": {
+            "layers": 2,
+            "neurons_per_layer": 360,
+            "q": 120,
+            "c": 0.4,
+            "tau_u_range": [
+              5,
+              25
+            ],
+            "tau_w_range": [
+              60,
+              300
+            ],
+            "output_tau": 15
+          }
+        },
+        "SSC": {
+          "lr": 0.006,
+          "batch_size": 256,
+          "n_epochs": 40,
+          "validation": "official",
+          "spatial_factor": 0.2,
+          "time_factor": 0.001,
+          "window_size": 4,
+          "pad_to_min_size": 300,
+          "ignore_first_timesteps": 10,
+          "reference_architecture": {
+            "layers": 2,
+            "neurons_per_layer": 720,
+            "q": 120,
+            "c": 0.4,
+            "tau_u_range": [
+              5,
+              25
+            ],
+            "tau_w_range": [
+              60,
+              300
+            ],
+            "output_tau": 15
+          }
+        },
+        "ECG": {
+          "lr": 0.01,
+          "batch_size": 64,
+          "n_epochs": 400,
+          "valid_fraction": 0.05,
+          "reference_architecture": {
+            "layers": 2,
+            "neurons_per_layer": 36,
+            "q": 120,
+            "c": 0.2,
+            "tau_u_range": [
+              5,
+              25
+            ],
+            "tau_w_range": [
+              60,
+              300
+            ],
+            "output_tau": 3
+          }
+        }
+      }
+    },
+    "paper_baseline_version": "paper_classification_v1",
+    "paper_baseline_deviations": [],
+    "paper_baseline_dataset": "ECG",
+    "launcher_script": "runner.py",
+    "model_variant": "SE_adLIF",
+    "run_mode": "reference",
+    "launcher_logdir": "results/experiments/manuscript_v03_main_v1",
+    "evaluation_protocol": "paper_classification_v1"
+  },
+  "data_sha256": "ef9407704045ad4a6f05ea25e0ae214fd618c54b2e3c712e0a4ff83987872e15",
+  "environment": {
+    "python": "3.11.0",
+    "torch": "2.6.0+cu124",
+    "cuda": "12.4",
+    "packages": {
+      "torch": "2.6.0+cu124",
+      "tonic": "1.6.0",
+      "numpy": "1.26.4",
+      "h5py": "3.16.0",
+      "pytorch-lightning": "2.2.1",
+      "hydra-core": "1.3.2",
+      "omegaconf": "2.3.1"
+    },
+    "device": "cuda:0",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "matmul_precision": "high",
+    "timing_repeats": 3,
+    "warmup": 2,
+    "source_sha256": {
+      "measure_run_costs.py": "d52e95fab22e817d502b623e9c314045752d03e547f40353cd10a43e4501eab5",
+      "cost_records.py": "a237e749d1de5c91b3dfcd5f72f8d89a817f60a4953ac1b6ea0167fa0ccc3a49",
+      "measure_shd_costs.py": "dd688c712e418137aa58377df2853ee1820597141dc77442153fc2d54ba313f3",
+      "measure_reference_costs.py": "776fd8aadf7df8a6eaeb739ec46a51504e9eead72e17b3581fb6db2ea94e72bf",
+      "functional/count_thinning.py": "77062b9177e9026bf7fa860767917334fb16e875529b1a7336b62276ca916c6e",
+      "datasets/ecg.py": "395582be70868579d260590f04acbf59f520e4ed12a3762a27efc6fddd1af632",
+      "datasets/utils/pad_tensors.py": "8e3a9e6f1670ccf995ee4c391bb922d7ca5eac5dfe73595806f0baaf0f6f4893",
+      "datasets/utils/transforms.py": "35b8abbb84af2c91e0726abefe42bf6afdb99fb2ff9ae8e66684eec0d560b531",
+      "models/alif.py": "a07e84b2a6238a67585b9f927be4c5f4f514fb28234d24acecfc6c2608aa480d",
+      "models/helpers.py": "d50e6d7f16a75b4c793ce16e8c6629469ffe60ca0ec4c792b30409fec606fadd",
+      "models/li.py": "8a299b75f580f419616b7b345e857b01c62d96f5fbd1e769d67675b0c2fc7826",
+      "models/lif.py": "2160d78d952f94cd222cf18def1277cc69b0447620d1e4d03a50fba737bf8500",
+      "models/ours/__init__.py": "1faa70f74752d4b3322495efae107f96ed979fdabfe33a22df921cb55c8a1b38",
+      "models/ours/amt_adlif.py": "3d347519cf69d1fde7dda1d9dcff1dea77e42b5d1abab9b21bb693310a12e9e5",
+      "models/ours/count_thinning.py": "0c42aef59da699500a134ff491ad26f846724e048abd38da4a2ff72eed12e10b",
+      "models/ours/current_norm_adlif.py": "0299007131e83377e520f66bdf0502f61462d8e8524e0ce32940df95ccc2e2f6",
+      "models/ours/da_adlif.py": "2ec0386304ad2baea2be7c9712e2ba84d4b7f16da7d75c1145c5a763725cd3c7",
+      "models/ours/dropout_consistency.py": "d9c5cde432b3b7a39bacfa8c38f17a283af7038dbc68c413e53ecf4ffdbd1d2c",
+      "models/ours/dth_adlif.py": "0c0cd22c46b84581f188191c706f60a85501182ed18370d8e4032b7cd7e6f835",
+      "models/ours/fp_adlif.py": "fbdb51b844808fc1a713188a282fed1109043dd6c7293e6fdb7614648441572f",
+      "models/ours/input_fir.py": "12d6758f33065930c3f0c802b02fd82e9950e403c37416218fc50a782009282b",
+      "models/ours/label_smoothing.py": "882e3bf2d50b207bc42a3ee90dc0ec54fba3d13febc529855130d009eb045798",
+      "models/ours/lg_dth_adlif.py": "1d1fdbfd34d374ebbeeb90a6ca74533a6ff41c2eaab56aa15c3a3bb56c310e7d",
+      "models/ours/lt_dth_adlif.py": "78848748b567429940be0771326442c44c0f6d148dac04a4a2c756f5037cd07c",
+      "models/ours/mr_adlif.py": "f0525868bb8bfd0265b837bf5ab5b60add8cd043c7524233b567cab00b20d8ed",
+      "models/ours/mt_adlif.py": "772c504f595cb28f170642870243d344c4fea749b94bcecc73486ad7ade4068a",
+      "models/ours/mt_consistency.py": "31b86ef93883ecb3b259f5ee5d6babd0f7ac5b0433204df0d2975e6806c7739a",
+      "models/ours/mt_dth_adlif.py": "45c3fb6298e636b4fb09c11c93ec3f02bb333ecb0ff88b7032fca3b74c50986b",
+      "models/ours/sa_mt_adlif.py": "20b6b462d3872cf959dd03eda4e9f0d686963542d949b0e406b56813571cf840",
+      "models/ours/static_threshold_adlif.py": "152e071065a4f382bd1c4adf1b94ee6a547762e7b66cd4071f1ebcb5456d7812",
+      "models/ours/vs_mt_adlif.py": "087d6fcba2fd938e8d26a0e656f9d1df96f5ac5a2066dbf2f5131a9c3eade713",
+      "models/pl_module.py": "4ccaf3dd0b9062e44e0ff86bd6ca4c5babfee08e8ab37a436ebcc51718cac115",
+      "models/pl_module_compress.py": "9e39ba081c9ddcfea67a2ac436d6dc527736b72371369ee965b4d8e55a756ed2",
+      "models/rnn.py": "a53c1a31c36a999e3417ce6dd156693683a0b88411bb88375403fa55389379ab"
+    }
+  },
+  "scopes": {
+    "activity": "Stored sequence extent before batch padding, including configured minimum padding and burn-in",
+    "compute": "Executed batch-padded timesteps; registered model forward including optional input FIR",
+    "timing": "Synchronized forward wall time; excludes transfer/loading/loss/temporal aggregation",
+    "synops": "Dense fan-out event estimate; ECG analog input projection excluded and stored as dense MACs",
+    "arithmetic": "Matrix MAC=2 FLOPs; selected scalar arithmetic; nonlinearities/comparisons excluded",
+    "logical": "Matrix operations plus scalar operations, nonlinearities/comparisons each counted as one; not hardware FLOPs"
+  },
+  "measurements": {
+    "totals": {
+      "correct": 161435,
+      "targets": 183441,
+      "samples": 141,
+      "padded_sample_timesteps": 183441,
+      "sequence_sample_timesteps": 183441,
+      "synops_padded": 194156904.0,
+      "synops_sequence": 194156904.0,
+      "l1_spikes_padded": 1361262.0,
+      "l1_spikes_sequence": 1361262.0,
+      "l2_spikes_padded": 2291498.0,
+      "l2_spikes_sequence": 2291498.0
+    },
+    "operation_profiles": {
+      "l1": {
+        "period": 1,
+        "steps": [
+          {
+            "per_sample": {
+              "exp": 36,
+              "add": 216,
+              "bias_add": 36,
+              "sub": 108,
+              "rsub": 36,
+              "heaviside": 36,
+              "mul": 432,
+              "abs": 36,
+              "reciprocal": 36
+            },
+            "per_batch": {
+              "exp": 72,
+              "add": 72,
+              "bias_add": 0,
+              "sub": 0,
+              "rsub": 144,
+              "heaviside": 0,
+              "mul": 252,
+              "abs": 0,
+              "reciprocal": 72
+            }
+          },
+          {
+            "per_sample": {
+              "exp": 36,
+              "add": 216,
+              "bias_add": 36,
+              "sub": 108,
+              "rsub": 36,
+              "heaviside": 36,
+              "mul": 468,
+              "abs": 36,
+              "reciprocal": 36
+            },
+            "per_batch": {
+              "exp": 72,
+              "add": 72,
+              "bias_add": 0,
+              "sub": 0,
+              "rsub": 144,
+              "heaviside": 0,
+              "mul": 216,
+              "abs": 0,
+              "reciprocal": 72
+            }
+          }
+        ]
+      },
+      "l2": {
+        "period": 1,
+        "steps": [
+          {
+            "per_sample": {
+              "exp": 36,
+              "add": 216,
+              "bias_add": 36,
+              "sub": 108,
+              "rsub": 36,
+              "heaviside": 36,
+              "mul": 432,
+              "abs": 36,
+              "reciprocal": 36
+            },
+            "per_batch": {
+              "exp": 72,
+              "add": 72,
+              "bias_add": 0,
+              "sub": 0,
+              "rsub": 144,
+              "heaviside": 0,
+              "mul": 252,
+              "abs": 0,
+              "reciprocal": 72
+            }
+          },
+          {
+            "per_sample": {
+              "exp": 36,
+              "add": 216,
+              "bias_add": 36,
+              "sub": 108,
+              "rsub": 36,
+              "heaviside": 36,
+              "mul": 468,
+              "abs": 36,
+              "reciprocal": 36
+            },
+            "per_batch": {
+              "exp": 72,
+              "add": 72,
+              "bias_add": 0,
+              "sub": 0,
+              "rsub": 144,
+              "heaviside": 0,
+              "mul": 216,
+              "abs": 0,
+              "reciprocal": 72
+            }
+          }
+        ]
+      },
+      "out_layer": {
+        "period": 1,
+        "steps": [
+          {
+            "per_sample": {
+              "exp": 0,
+              "add": 6,
+              "bias_add": 6,
+              "rsub": 0,
+              "mul": 12,
+              "reciprocal": 0
+            },
+            "per_batch": {
+              "exp": 6,
+              "add": 0,
+              "bias_add": 0,
+              "rsub": 6,
+              "mul": 6,
+              "reciprocal": 6
+            }
+          },
+          {
+            "per_sample": {
+              "exp": 0,
+              "add": 6,
+              "bias_add": 6,
+              "rsub": 0,
+              "mul": 12,
+              "reciprocal": 0
+            },
+            "per_batch": {
+              "exp": 6,
+              "add": 0,
+              "bias_add": 0,
+              "rsub": 6,
+              "mul": 6,
+              "reciprocal": 6
+            }
+          }
+        ]
+      }
+    },
+    "nonmatrix_scalar_operations_by_kind": {
+      "exp": 13793202,
+      "add": 80909190,
+      "bias_add": 14308398,
+      "sub": 39623256,
+      "rsub": 14355234,
+      "heaviside": 13207752,
+      "mul": 175601646,
+      "abs": 13207752,
+      "reciprocal": 13793202
+    },
+    "total_parameters": 4692,
+    "trainable_parameters": 4614,
+    "spikes_total_per_sample": 25906.09929078014,
+    "spikes_l1_per_sample": 9654.340425531915,
+    "spikes_l2_per_sample": 16251.758865248226,
+    "firing_l1_percent": 20.613076320633517,
+    "firing_l2_percent": 34.69928872074521,
+    "synops_per_sample": 1376999.319148936,
+    "nonmatrix_ops_per_sample": 2686522.212765957,
+    "dense_gflops_test_padded": 0.011053296,
+    "arithmetic_gflops_test_padded": 0.013454650085106384,
+    "logical_gops_test_padded": 0.013739818212765958,
+    "analog_input_dense_macs_per_sample": 187344.0,
+    "forward_ms_per_sample": 30.162436643034457,
+    "timing_repeat_ms_per_sample": [
+      30.084463120559942,
+      30.153162411355467,
+      30.249684397187966
+    ],
+    "reproduced_test_acc": 0.8800377233006798
+  }
+}
