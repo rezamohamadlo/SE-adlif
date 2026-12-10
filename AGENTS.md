@@ -374,6 +374,16 @@ statistical analysis are also user-launched under the execution rule below.
   Keep shared result packages self-contained with portable paths and verifiable
   hashes. Preserve historical identities when relocating evidence and provide
   an explicit path index rather than rewriting completed manifests.
+- For new experiment workflows, record actual process timing beside the
+  run's results for later analysis. Save machine-readable start and end
+  timestamps with time-zone offsets, elapsed seconds, and completion status
+  for each execution attempt, with its dataset, model, seed and hardware
+  provenance. Record queue-level timing in the queue's results directory.
+  When available, record training, evaluation and cost measurement separately
+  so total queue time is distinguishable from time spent in each phase.
+  Preserve interrupted and resumed attempts; exclude idle gaps between
+  attempts when totaling their elapsed seconds. Label timing estimates and
+  missing measurements explicitly rather than treating them as actuals.
 - Before starting expensive work, inspect existing processes, output paths and
   launcher locks. Never run two launchers writing the same results directory.
   The OS-managed `.search.lock` may exist without being held; do not delete it
