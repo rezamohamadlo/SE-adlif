@@ -16,7 +16,7 @@
 |---|---|---|
 | v01 | چارچوب و روش‌ها، بازبینی‌شده توسط استاد | [نسخهٔ Word مقاله](drafts/v01/manuscript-draft.docx) · [راهنمای استاد برای این نسخه](drafts/v01/manuscript_guideline.docx) · [متن](drafts/v01/manuscript-draft.md) · [برنامهٔ نگارش](drafts/v01/authoring-plan.md) · [شواهد](drafts/v01/evidence-map.json) |
 | v02 | پیش‌نویس دوم، بازبینی‌شده توسط استاد | [نسخهٔ Word مقاله](drafts/v02/manuscript-draft.docx) · [راهنمای Word استاد](drafts/v02/manuscript_guideline.docx) · [بازخورد ورودی این نسخه](drafts/v02/supervisor-feedback.md) · [پاسخ به این نسخه](guidance/v02-supervisor-feedback.docx) · [متن](drafts/v02/manuscript-draft.md) · [برنامهٔ نگارش](drafts/v02/authoring-plan.md) · [شواهد](drafts/v02/evidence-map.json) |
-| v03 | مقایسهٔ سه‌بذری مرجع و جدول سهم چهارم آماده‌اند. اجرای تکمیلی در انتظار شروع کاربر است. | [نقشهٔ راه](drafts/v03/roadmap.md) · [جدول‌های مرجع و اصلی](drafts/v03/reference-evidence.md) · [جدول سهم چهارم](drafts/v03/contribution-4-evidence.md) · [نقشهٔ شواهد](drafts/v03/evidence-map.json) · [راهنمای Word استاد](drafts/v03/manuscript_guideline.docx) · [بازخورد مبنای این نسخه](drafts/v03/supervisor-feedback.docx) |
+| v03 | هشت گام آماده‌سازی کامل است. فایل Word با متن انگلیسی تطبیق داده شد و آمادهٔ بازبینی استاد است. | [نسخهٔ Word مقاله](drafts/v03/manuscript-draft.docx) · [متن انگلیسی نسخهٔ سوم](drafts/v03/manuscript-draft.md) · [نقشهٔ راه](drafts/v03/roadmap.md) · [جدول‌های اصلی پنج‌بذری](drafts/v03/five-seed-results.md) · [شواهد سه‌بذری مرجع](drafts/v03/reference-evidence.md) · [جدول سهم چهارم](drafts/v03/contribution-4-evidence.md) · [نقشهٔ شواهد](drafts/v03/evidence-map.json) · [راهنمای Word استاد](drafts/v03/manuscript_guideline.docx) · [بازخورد مبنای این نسخه](drafts/v03/supervisor-feedback.docx) |
 
 ## روند نگارش و بازبینی
 
@@ -25,6 +25,6 @@
 3. فایل نهایی Word را در پوشهٔ همان نسخه ذخیره کنید و معادلات، جدول‌ها، لینک‌ها و تطابق فایل با متن را بررسی کنید.
 4. وضعیت نسخه و نتیجهٔ بازبینی را در این فهرست ثبت کنید. برای بازبینی بعد از اصلاحات محتوایی، پوشهٔ شماره‌دار بعدی را بسازید و نسخهٔ قبلی را حفظ کنید.
 
-نتایج مرجع همسان `ECG` در جدول اصلی ثبت شده‌اند. گام جاری ادامهٔ [برنامهٔ تکمیلی سه رایانه](../results/experiments/manuscript_v03_main_v1/PLAN.md) است.
+جدول‌های اصلی از شواهد ذخیره‌شدهٔ پنج بذر تهیه و تطبیق داده شدند. [جدول‌های پنج‌بذری](drafts/v03/five-seed-results.md) · [رسید پشتیبان سه رایانه](../results/provenance/manuscript-v03-three-pc-export-2026-12-13.json)
 
 [خروجی PDF قبلی](archive/v01-pdf/manuscript-draft.pdf) برای سابقه در آرشیو نگهداری می‌شود.
