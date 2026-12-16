@@ -1,0 +1,64 @@
+{
+  "study": "cifar10dvs_pilot_v1",
+  "status": "complete",
+  "dataset": "CIFAR10DVS",
+  "training_seed": 42,
+  "data_manifest_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+  "runs": [
+    {
+      "model": "SE_adLIF",
+      "seed": 42,
+      "dataset": "CIFAR10DVS",
+      "status": "complete",
+      "checkpoint": "results/experiments/cifar10dvs_pilot_v1/SE_adLIF/CIFAR10DVS/seed_42/ckpt/epoch=34-step=1995.ckpt",
+      "checkpoint_sha256": "4c5d0847393a0e89155e19eb3963df60c55bcc6a60f5e2d75233b33d01bcf482",
+      "best_epoch": 34,
+      "val_acc": 0.3888888955116272,
+      "metrics": {
+        "test_acc": 0.3499999940395355,
+        "test_loss": 4.28930139541626
+      },
+      "manifest_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+      "metrics_sha256": "63e64ed9548c023c3b7e4a0e79d87e10b3d53343531eeb6d4f042324d562a53d",
+      "config_sha256": "9e7afd44acb3ef33bfaa3422c63afe6d6114bc30d766b0dad431d1f9a00e931b"
+    },
+    {
+      "model": "MT_SE_adLIF",
+      "seed": 42,
+      "dataset": "CIFAR10DVS",
+      "status": "complete",
+      "checkpoint": "results/experiments/cifar10dvs_pilot_v1/MT_SE_adLIF/CIFAR10DVS/seed_42/ckpt/epoch=35-step=2052.ckpt",
+      "checkpoint_sha256": "3b1c8e2c22431185f64589d8039cac80163325ce1e6b88c2426fb5385e65ea3d",
+      "best_epoch": 35,
+      "val_acc": 0.35055556893348694,
+      "metrics": {
+        "test_acc": 0.32899999618530273,
+        "test_loss": 4.642075538635254
+      },
+      "manifest_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+      "metrics_sha256": "067aa7291ab33c28c74087d66e47e766dc67a2fa4db3911c7c64bddf7dc77714",
+      "config_sha256": "4612c5ab4f3782f3a19dab9a621c98f207f45e0f8ab80c25c94ba5ea2567ef24"
+    },
+    {
+      "model": "DTH_SE_adLIF",
+      "seed": 42,
+      "dataset": "CIFAR10DVS",
+      "status": "complete",
+      "checkpoint": "results/experiments/cifar10dvs_pilot_v1/DTH_SE_adLIF/CIFAR10DVS/seed_42/ckpt/epoch=28-step=1653.ckpt",
+      "checkpoint_sha256": "4ea2876f3677931f2b3fc86843678e25121541bfce3e304987a188ed89e07782",
+      "best_epoch": 28,
+      "val_acc": 0.37444445490837097,
+      "metrics": {
+        "test_acc": 0.3499999940395355,
+        "test_loss": 4.284197807312012
+      },
+      "manifest_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+      "metrics_sha256": "75319f3383643a7a54e30a1b0b64302cdb05c0b4216f96e67cba20860ae136cf",
+      "config_sha256": "43a9d5a19301d090a880e7875b35bc1ef8300fd5a84de61236b6fa9f68ae4a86"
+    }
+  ],
+  "test_accuracy_range_across_models": [
+    0.32899999618530273,
+    0.3499999940395355
+  ]
+}

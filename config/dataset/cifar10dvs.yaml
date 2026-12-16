@@ -1,0 +1,10 @@
+_target_: datasets.cifar10dvs.CIFAR10DVSLDM
+data_path: ${datadir}/CIFAR10DVS
+num_classes: 10
+batch_size: ${batch_size}
+num_workers: ${paper_baseline.reproduction_policy.num_workers}
+split_seed: ${paper_baseline.reproduction_policy.split_seed}
+spatial_size: ${paper_baseline.datasets.CIFAR10DVS.spatial_size}
+frames: ${paper_baseline.datasets.CIFAR10DVS.frames}
+duration_us: ${paper_baseline.datasets.CIFAR10DVS.duration_us}
+manifest_sha256: null
