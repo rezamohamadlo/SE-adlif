@@ -1,0 +1,11 @@
+# @package _global_
+defaults:
+  - CIFAR10DVS_SE_adLIF
+  - _self_
+
+exp_name: CIFAR10DVS_MT_SE_adLIF
+l1: &mt_layer
+  cell: mt_se_adlif
+  tau_w_slow_range: [300, 600]
+l2:
+  <<: *mt_layer

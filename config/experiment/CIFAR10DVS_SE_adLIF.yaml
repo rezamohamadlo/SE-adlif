@@ -1,0 +1,27 @@
+# @package _global_
+defaults:
+  - /dataset: cifar10dvs
+  - _self_
+
+exp_name: CIFAR10DVS_SE_adLIF
+two_layers: true
+l1: &reference_layer
+  cell: se_adlif
+  input_size: ${paper_baseline.datasets.CIFAR10DVS.input_size}
+  n_neurons: ${paper_baseline.datasets.CIFAR10DVS.reference_architecture.neurons_per_layer}
+  tau_u_range: ${paper_baseline.datasets.CIFAR10DVS.reference_architecture.tau_u_range}
+  tau_w_range: ${paper_baseline.datasets.CIFAR10DVS.reference_architecture.tau_w_range}
+  q: ${paper_baseline.datasets.CIFAR10DVS.reference_architecture.q}
+  alpha: ${alpha}
+  c: ${c}
+  dt: ${dt}
+l2:
+  <<: *reference_layer
+  input_size: ${l1.n_neurons}
+l_out:
+  input_size: ${l2.n_neurons}
+  n_neurons: ${dataset.num_classes}
+  tau_u_range:
+    - ${paper_baseline.datasets.CIFAR10DVS.reference_architecture.output_tau}
+    - ${paper_baseline.datasets.CIFAR10DVS.reference_architecture.output_tau}
+  dt: ${dt}

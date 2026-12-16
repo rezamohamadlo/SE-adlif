@@ -43,7 +43,8 @@ in `results/provenance/`.
   `manuscript/guidance/`.
 - Work through the writing steps defined by the supervisor. For each step,
   record what changed, the supporting evidence, and any pending review in
-  the manuscript index or the version's authoring notes.
+  the version's roadmap or authoring notes. After each step, update the
+  version roadmap and the manuscript index with its status and the next step.
 - Keep each review version in its own numbered directory, starting with
   `manuscript/drafts/v01/`. Save a copy of the supervisor's guideline used
   for that version and the completed Word manuscript (`.docx`) together.

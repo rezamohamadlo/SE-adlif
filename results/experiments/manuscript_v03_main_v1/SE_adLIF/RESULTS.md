@@ -13,7 +13,7 @@ Training settings: SHD: LR=0.01, early stopping=False, patience=50, delta=0.001,
 |---|---:|---:|---:|---:|---:|---:|---:|
 | SHD* | pending | pending | pending | pending | pending | 0 | pending |
 | SSC | pending | pending | pending | pending | pending | 0 | pending |
-| ECG | 88.13% | 88.00% | 88.44% | pending | pending | 3 | 88.19% ± 0.23% |
+| ECG | 88.13% | 88.00% | 88.44% | 87.91% | 87.55% | 5 | 88.01% ± 0.32% |
 
 <!-- runner-costs:start -->
 ## Automatically saved test-set activity and cost
@@ -24,13 +24,14 @@ Mean ± sample SD across measured completed training seeds. n=1 has no sample SD
 |---|---:|---:|---:|---:|---|---|
 | SHD* | 0 | pending | pending | pending | pending | pending |
 | SSC | 0 | pending | pending | pending | pending | pending |
-| ECG | 3 | 4,692 ± 0 | 4,614 ± 0 | 26,941 ± 1,232 | 10,489 ± 1,093 / 16,452 ± 175 | 22.40 ± 2.33 / 35.13 ± 0.37 |
+| ECG | 5 | 4,692 ± 0 | 4,614 ± 0 | 26,710 ± 1,168 | 10,039 ± 989 / 16,671 ± 765 | 21.43 ± 2.11 / 35.59 ± 1.63 |
 
 | Dataset | n | SynOps/sample (M) | Dense matrix GFLOPs/sample | Matrix + scalar arithmetic GFLOPs/sample | Logical GOp/sample | Forward ms/sample |
 |---|---:|---:|---:|---:|---:|---:|
 | SHD* | 0 | pending | pending | pending | pending | pending |
 | SSC | 0 | pending | pending | pending | pending | pending |
-| ECG | 3 | 1.45 ± 0.08 | 0.011053 ± 0.000000 | 0.013455 ± 0.000000 | 0.013740 ± 0.000000 | 29.302 ± 1.013 |
+| ECG | 5 | 1.42 ± 0.07 | 0.011053 ± 0.000000 | 0.013455 ± 0.000000 | 0.013740 ± 0.000000 | 31.497 ± 5.632 |
 
 Per-seed evidence: `<dataset>/seed_<seed>/COST_RESULTS.json` and `COST_RESULTS.md`. Spikes use stored sequence lengths including minimum padding/burn-in; compute/runtime includes batch padding. ECG SynOps exclude analog input, whose dense MACs are stored separately. Arithmetic excludes nonlinearities/comparisons; logical GOp is not hardware GFLOPs or energy. Runtime covers uninstrumented forward only, excluding transfer/loading/loss/temporal aggregation. Future measurement does not change training settings or validate baseline compatibility.
 <!-- runner-costs:end -->
+

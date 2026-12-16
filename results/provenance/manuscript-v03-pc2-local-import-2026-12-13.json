@@ -1,0 +1,1669 @@
+{
+    "schema_version":  1,
+    "study":  "manuscript_v03_main_v1",
+    "review_date":  "2026-12-13",
+    "local_verified_at":  "2026-12-13T07:13:13.811434+03:30",
+    "status":  "moved_and_verified",
+    "source_pc":  2,
+    "source_manifest":  "results/provenance/manuscript-v03-pc2-results-transfer-2026-12-13.json",
+    "verification":  "supplier SHA-256 manifest, local file hashes, and saved run, test, and cost identities",
+    "archived_report_directory":  "results/experiments/manuscript_v03_main_v1/transfer_history/pc2-2026-12-13",
+    "runs":  [
+                 {
+                     "model":  "SE_adLIF",
+                     "dataset":  "SHD",
+                     "seed":  789,
+                     "destination":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SHD/seed_789",
+                     "validation_epochs":  300,
+                     "checkpoint_sha256":  "ddffd6ede922d94a08e5e33d3ef79447a1ff1cd3f87440d24afc5976190878c2"
+                 },
+                 {
+                     "model":  "SE_adLIF",
+                     "dataset":  "SSC",
+                     "seed":  789,
+                     "destination":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SSC/seed_789",
+                     "validation_epochs":  40,
+                     "checkpoint_sha256":  "c4d3c9ea92ce749c2690d56075850dcdf7d426257cad947a3777b85378bfe130"
+                 },
+                 {
+                     "model":  "MT_SE_adLIF",
+                     "dataset":  "SHD",
+                     "seed":  789,
+                     "destination":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SHD/seed_789",
+                     "validation_epochs":  300,
+                     "checkpoint_sha256":  "049caa6684154bf3448d81b29bc287986dc955753c71c434ab25087be59cb162"
+                 },
+                 {
+                     "model":  "MT_SE_adLIF",
+                     "dataset":  "SSC",
+                     "seed":  789,
+                     "destination":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SSC/seed_789",
+                     "validation_epochs":  40,
+                     "checkpoint_sha256":  "0c6ad049bc9f6f47d0cfaf375ee167365b14a5bf631d4aba38bc64f237e12e49"
+                 },
+                 {
+                     "model":  "DTH_SE_adLIF",
+                     "dataset":  "SHD",
+                     "seed":  789,
+                     "destination":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SHD/seed_789",
+                     "validation_epochs":  300,
+                     "checkpoint_sha256":  "2dde29df0610b8d5db0df013c3daf95debf6950544d127b9398c998e56c26c2a"
+                 },
+                 {
+                     "model":  "DTH_SE_adLIF",
+                     "dataset":  "SSC",
+                     "seed":  789,
+                     "destination":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SSC/seed_789",
+                     "validation_epochs":  40,
+                     "checkpoint_sha256":  "586690751d2d8cb460acacbfbb5cbda6dd113c1fa6200c0061c96b7dd1c6425e"
+                 },
+                 {
+                     "model":  "AMT_SE_adLIF",
+                     "dataset":  "SHD",
+                     "seed":  789,
+                     "destination":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SHD/seed_789",
+                     "validation_epochs":  300,
+                     "checkpoint_sha256":  "dfa39ff0a7175378f66cdd745e31fd6ec800de4fccbb11fc6015a060c48af51b"
+                 },
+                 {
+                     "model":  "AMT_SE_adLIF",
+                     "dataset":  "SSC",
+                     "seed":  789,
+                     "destination":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SSC/seed_789",
+                     "validation_epochs":  40,
+                     "checkpoint_sha256":  "d460e749a09cef18638cd195d2a795e6c0eb5150ae3b1c923a8c1762b06423f2"
+                 },
+                 {
+                     "model":  "MT_TC_SE_adLIF",
+                     "dataset":  "SHD",
+                     "seed":  789,
+                     "destination":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SHD/seed_789",
+                     "validation_epochs":  300,
+                     "checkpoint_sha256":  "099c99d7be65bd0255279f2b702bc5d7c927bf939c23c1a43d2301bffde4e60f"
+                 },
+                 {
+                     "model":  "MT_TC_SE_adLIF",
+                     "dataset":  "SSC",
+                     "seed":  789,
+                     "destination":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SSC/seed_789",
+                     "validation_epochs":  40,
+                     "checkpoint_sha256":  "25de2bf73ddc8b2e5a2b1d1ef9471eb353b0b14ba8b8ecb54f67700502ef2ddc"
+                 },
+                 {
+                     "model":  "SA_MT_SE_adLIF",
+                     "dataset":  "SHD",
+                     "seed":  789,
+                     "destination":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SHD/seed_789",
+                     "validation_epochs":  300,
+                     "checkpoint_sha256":  "a539104be5b19653898d144769785e4531ecfd3f8beabf8ba7b4204570ad5fff"
+                 },
+                 {
+                     "model":  "SA_MT_SE_adLIF",
+                     "dataset":  "SSC",
+                     "seed":  789,
+                     "destination":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SSC/seed_789",
+                     "validation_epochs":  40,
+                     "checkpoint_sha256":  "bada8ade46fc9a924cdb85571bf30ebfb5e52570576d0f7123d267afd0a12ade"
+                 },
+                 {
+                     "model":  "LT_DTH_SE_adLIF",
+                     "dataset":  "SHD",
+                     "seed":  789,
+                     "destination":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SHD/seed_789",
+                     "validation_epochs":  300,
+                     "checkpoint_sha256":  "24482a7f7c598266775ceb35999ea393b4b5d4d016e67b9ae6a29d6766d6b535"
+                 },
+                 {
+                     "model":  "LT_DTH_SE_adLIF",
+                     "dataset":  "SSC",
+                     "seed":  789,
+                     "destination":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SSC/seed_789",
+                     "validation_epochs":  40,
+                     "checkpoint_sha256":  "319df7f0d2d7f4f2f6d70a5597470f773407ad2adceed2aaa1ed0b85881f89e0"
+                 }
+             ],
+    "verified_supplemental_grid":  {
+                                       "run_count":  42,
+                                       "runs":  [
+                                                    {
+                                                        "model":  "SE_adLIF",
+                                                        "dataset":  "SHD",
+                                                        "seed":  789,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SHD/seed_789",
+                                                        "validation_epochs":  300,
+                                                        "checkpoint_sha256":  "ddffd6ede922d94a08e5e33d3ef79447a1ff1cd3f87440d24afc5976190878c2"
+                                                    },
+                                                    {
+                                                        "model":  "SE_adLIF",
+                                                        "dataset":  "SHD",
+                                                        "seed":  1011,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SHD/seed_1011",
+                                                        "validation_epochs":  300,
+                                                        "checkpoint_sha256":  "e5e930a68b3ddc698c4f40a555f0eb7aac0c3bc06a21a2b40c825b1ba5d73a8b"
+                                                    },
+                                                    {
+                                                        "model":  "SE_adLIF",
+                                                        "dataset":  "SSC",
+                                                        "seed":  789,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SSC/seed_789",
+                                                        "validation_epochs":  40,
+                                                        "checkpoint_sha256":  "c4d3c9ea92ce749c2690d56075850dcdf7d426257cad947a3777b85378bfe130"
+                                                    },
+                                                    {
+                                                        "model":  "SE_adLIF",
+                                                        "dataset":  "SSC",
+                                                        "seed":  1011,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SSC/seed_1011",
+                                                        "validation_epochs":  40,
+                                                        "checkpoint_sha256":  "7db669da624f2cea8b6aa4d7df24e637218f552410bd65d11dfff07ad2b9a31b"
+                                                    },
+                                                    {
+                                                        "model":  "SE_adLIF",
+                                                        "dataset":  "ECG",
+                                                        "seed":  789,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/ECG/seed_789",
+                                                        "validation_epochs":  400,
+                                                        "checkpoint_sha256":  "b0d6a1383a25b5fc63ecbf6580a7c6780668b739b29e70709f7c24b4a38b69ba"
+                                                    },
+                                                    {
+                                                        "model":  "SE_adLIF",
+                                                        "dataset":  "ECG",
+                                                        "seed":  1011,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/ECG/seed_1011",
+                                                        "validation_epochs":  400,
+                                                        "checkpoint_sha256":  "2d9ef6f3bda940cdbbdb7e3b29757b6d44d2bc934dbb02ec8106e330273d00de"
+                                                    },
+                                                    {
+                                                        "model":  "MT_SE_adLIF",
+                                                        "dataset":  "SHD",
+                                                        "seed":  789,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SHD/seed_789",
+                                                        "validation_epochs":  300,
+                                                        "checkpoint_sha256":  "049caa6684154bf3448d81b29bc287986dc955753c71c434ab25087be59cb162"
+                                                    },
+                                                    {
+                                                        "model":  "MT_SE_adLIF",
+                                                        "dataset":  "SHD",
+                                                        "seed":  1011,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SHD/seed_1011",
+                                                        "validation_epochs":  300,
+                                                        "checkpoint_sha256":  "c1171584bb5107d8781c2b797685a815e026c2de9d22b971664ed779d5bba72b"
+                                                    },
+                                                    {
+                                                        "model":  "MT_SE_adLIF",
+                                                        "dataset":  "SSC",
+                                                        "seed":  789,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SSC/seed_789",
+                                                        "validation_epochs":  40,
+                                                        "checkpoint_sha256":  "0c6ad049bc9f6f47d0cfaf375ee167365b14a5bf631d4aba38bc64f237e12e49"
+                                                    },
+                                                    {
+                                                        "model":  "MT_SE_adLIF",
+                                                        "dataset":  "SSC",
+                                                        "seed":  1011,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SSC/seed_1011",
+                                                        "validation_epochs":  40,
+                                                        "checkpoint_sha256":  "2518557ae2566ba3e3d63700a17df7597ecbf24a48a62fdbba72870357fbdee7"
+                                                    },
+                                                    {
+                                                        "model":  "MT_SE_adLIF",
+                                                        "dataset":  "ECG",
+                                                        "seed":  789,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/ECG/seed_789",
+                                                        "validation_epochs":  400,
+                                                        "checkpoint_sha256":  "29b3c3860ec121fc9bc19c3f06b7e5104b6c5e2c4200b01fec6c71c1bc39eb3c"
+                                                    },
+                                                    {
+                                                        "model":  "MT_SE_adLIF",
+                                                        "dataset":  "ECG",
+                                                        "seed":  1011,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/ECG/seed_1011",
+                                                        "validation_epochs":  400,
+                                                        "checkpoint_sha256":  "63820513e6ec525ea0728d5a73f1a8a456f0721eca8966f6bc1227eb573a4818"
+                                                    },
+                                                    {
+                                                        "model":  "DTH_SE_adLIF",
+                                                        "dataset":  "SHD",
+                                                        "seed":  789,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SHD/seed_789",
+                                                        "validation_epochs":  300,
+                                                        "checkpoint_sha256":  "2dde29df0610b8d5db0df013c3daf95debf6950544d127b9398c998e56c26c2a"
+                                                    },
+                                                    {
+                                                        "model":  "DTH_SE_adLIF",
+                                                        "dataset":  "SHD",
+                                                        "seed":  1011,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SHD/seed_1011",
+                                                        "validation_epochs":  300,
+                                                        "checkpoint_sha256":  "2bad6dacf81ac6d03ac31522b35885949b40afa0b486f14d9d4a824e9c17480b"
+                                                    },
+                                                    {
+                                                        "model":  "DTH_SE_adLIF",
+                                                        "dataset":  "SSC",
+                                                        "seed":  789,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SSC/seed_789",
+                                                        "validation_epochs":  40,
+                                                        "checkpoint_sha256":  "586690751d2d8cb460acacbfbb5cbda6dd113c1fa6200c0061c96b7dd1c6425e"
+                                                    },
+                                                    {
+                                                        "model":  "DTH_SE_adLIF",
+                                                        "dataset":  "SSC",
+                                                        "seed":  1011,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SSC/seed_1011",
+                                                        "validation_epochs":  40,
+                                                        "checkpoint_sha256":  "0f2e4c0ed008e6337515111a6c5b51677170878dafda5487868fd87ecd705b03"
+                                                    },
+                                                    {
+                                                        "model":  "DTH_SE_adLIF",
+                                                        "dataset":  "ECG",
+                                                        "seed":  789,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/ECG/seed_789",
+                                                        "validation_epochs":  400,
+                                                        "checkpoint_sha256":  "5666a51b67c8e5756d12b82d6911de836adf3566b0030ae9cc2c95fb386bd7c9"
+                                                    },
+                                                    {
+                                                        "model":  "DTH_SE_adLIF",
+                                                        "dataset":  "ECG",
+                                                        "seed":  1011,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/ECG/seed_1011",
+                                                        "validation_epochs":  400,
+                                                        "checkpoint_sha256":  "968e8286fee4fb12fc2721d4bad547797c28ffdbcf4f13f4464a6d29528dee86"
+                                                    },
+                                                    {
+                                                        "model":  "AMT_SE_adLIF",
+                                                        "dataset":  "SHD",
+                                                        "seed":  789,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SHD/seed_789",
+                                                        "validation_epochs":  300,
+                                                        "checkpoint_sha256":  "dfa39ff0a7175378f66cdd745e31fd6ec800de4fccbb11fc6015a060c48af51b"
+                                                    },
+                                                    {
+                                                        "model":  "AMT_SE_adLIF",
+                                                        "dataset":  "SHD",
+                                                        "seed":  1011,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SHD/seed_1011",
+                                                        "validation_epochs":  300,
+                                                        "checkpoint_sha256":  "f807c567f579fc2af1876433197578d460669d7daa504609160d7206fdcdc62b"
+                                                    },
+                                                    {
+                                                        "model":  "AMT_SE_adLIF",
+                                                        "dataset":  "SSC",
+                                                        "seed":  789,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SSC/seed_789",
+                                                        "validation_epochs":  40,
+                                                        "checkpoint_sha256":  "d460e749a09cef18638cd195d2a795e6c0eb5150ae3b1c923a8c1762b06423f2"
+                                                    },
+                                                    {
+                                                        "model":  "AMT_SE_adLIF",
+                                                        "dataset":  "SSC",
+                                                        "seed":  1011,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SSC/seed_1011",
+                                                        "validation_epochs":  40,
+                                                        "checkpoint_sha256":  "d374876689c898500674653022c421a800fd003354de457831c750d220ec074a"
+                                                    },
+                                                    {
+                                                        "model":  "AMT_SE_adLIF",
+                                                        "dataset":  "ECG",
+                                                        "seed":  789,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/ECG/seed_789",
+                                                        "validation_epochs":  400,
+                                                        "checkpoint_sha256":  "089c736e39e0034fb69fb08721c8e219210a49dae80fd55a8321680f3676b226"
+                                                    },
+                                                    {
+                                                        "model":  "AMT_SE_adLIF",
+                                                        "dataset":  "ECG",
+                                                        "seed":  1011,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/ECG/seed_1011",
+                                                        "validation_epochs":  400,
+                                                        "checkpoint_sha256":  "d086de31210ebbacebd48f7d3dc118748d6164a6023ef16225c69b45a8a4abbd"
+                                                    },
+                                                    {
+                                                        "model":  "MT_TC_SE_adLIF",
+                                                        "dataset":  "SHD",
+                                                        "seed":  789,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SHD/seed_789",
+                                                        "validation_epochs":  300,
+                                                        "checkpoint_sha256":  "099c99d7be65bd0255279f2b702bc5d7c927bf939c23c1a43d2301bffde4e60f"
+                                                    },
+                                                    {
+                                                        "model":  "MT_TC_SE_adLIF",
+                                                        "dataset":  "SHD",
+                                                        "seed":  1011,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SHD/seed_1011",
+                                                        "validation_epochs":  300,
+                                                        "checkpoint_sha256":  "fcb5ecbe13327f299ad9fa59a06b15e91728364a61b9bccbe9fc8c2f9310a9da"
+                                                    },
+                                                    {
+                                                        "model":  "MT_TC_SE_adLIF",
+                                                        "dataset":  "SSC",
+                                                        "seed":  789,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SSC/seed_789",
+                                                        "validation_epochs":  40,
+                                                        "checkpoint_sha256":  "25de2bf73ddc8b2e5a2b1d1ef9471eb353b0b14ba8b8ecb54f67700502ef2ddc"
+                                                    },
+                                                    {
+                                                        "model":  "MT_TC_SE_adLIF",
+                                                        "dataset":  "SSC",
+                                                        "seed":  1011,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SSC/seed_1011",
+                                                        "validation_epochs":  40,
+                                                        "checkpoint_sha256":  "38ec8c7ee4a5672d4c1dbb734a08464648467b32ba2c4817cf92cc349fbfe624"
+                                                    },
+                                                    {
+                                                        "model":  "MT_TC_SE_adLIF",
+                                                        "dataset":  "ECG",
+                                                        "seed":  789,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/ECG/seed_789",
+                                                        "validation_epochs":  400,
+                                                        "checkpoint_sha256":  "aaea63fe57cb6cf8d19dbc74b02a392a7c278685057947d1f998ab3ff7c799e4"
+                                                    },
+                                                    {
+                                                        "model":  "MT_TC_SE_adLIF",
+                                                        "dataset":  "ECG",
+                                                        "seed":  1011,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/ECG/seed_1011",
+                                                        "validation_epochs":  400,
+                                                        "checkpoint_sha256":  "16dc563f6c5cce6c77187dcdc49ebada2561c4bbcfece25046a42b0d854b45a8"
+                                                    },
+                                                    {
+                                                        "model":  "SA_MT_SE_adLIF",
+                                                        "dataset":  "SHD",
+                                                        "seed":  789,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SHD/seed_789",
+                                                        "validation_epochs":  300,
+                                                        "checkpoint_sha256":  "a539104be5b19653898d144769785e4531ecfd3f8beabf8ba7b4204570ad5fff"
+                                                    },
+                                                    {
+                                                        "model":  "SA_MT_SE_adLIF",
+                                                        "dataset":  "SHD",
+                                                        "seed":  1011,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SHD/seed_1011",
+                                                        "validation_epochs":  300,
+                                                        "checkpoint_sha256":  "be3529d8d8d2799760aad8a842d2cc32ff423b17ac1b56136e0004d88f1eb7f6"
+                                                    },
+                                                    {
+                                                        "model":  "SA_MT_SE_adLIF",
+                                                        "dataset":  "SSC",
+                                                        "seed":  789,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SSC/seed_789",
+                                                        "validation_epochs":  40,
+                                                        "checkpoint_sha256":  "bada8ade46fc9a924cdb85571bf30ebfb5e52570576d0f7123d267afd0a12ade"
+                                                    },
+                                                    {
+                                                        "model":  "SA_MT_SE_adLIF",
+                                                        "dataset":  "SSC",
+                                                        "seed":  1011,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SSC/seed_1011",
+                                                        "validation_epochs":  40,
+                                                        "checkpoint_sha256":  "833522b10de8af705a8e504e9b31205fa5ac9882607c2a4ba01cf949f425da9b"
+                                                    },
+                                                    {
+                                                        "model":  "SA_MT_SE_adLIF",
+                                                        "dataset":  "ECG",
+                                                        "seed":  789,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/ECG/seed_789",
+                                                        "validation_epochs":  400,
+                                                        "checkpoint_sha256":  "0cb60bf7a790512e7041bd2ae9e0700a16b13d3fc159a1053426e9fdd6b031a4"
+                                                    },
+                                                    {
+                                                        "model":  "SA_MT_SE_adLIF",
+                                                        "dataset":  "ECG",
+                                                        "seed":  1011,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/ECG/seed_1011",
+                                                        "validation_epochs":  400,
+                                                        "checkpoint_sha256":  "965d6bb79de1afa2abb7b8ad4a12007d75c7d0f524c55386bc6917ade506921e"
+                                                    },
+                                                    {
+                                                        "model":  "LT_DTH_SE_adLIF",
+                                                        "dataset":  "SHD",
+                                                        "seed":  789,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SHD/seed_789",
+                                                        "validation_epochs":  300,
+                                                        "checkpoint_sha256":  "24482a7f7c598266775ceb35999ea393b4b5d4d016e67b9ae6a29d6766d6b535"
+                                                    },
+                                                    {
+                                                        "model":  "LT_DTH_SE_adLIF",
+                                                        "dataset":  "SHD",
+                                                        "seed":  1011,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SHD/seed_1011",
+                                                        "validation_epochs":  300,
+                                                        "checkpoint_sha256":  "50dbb2ce7db6345847346e92bceb7b1ba1147907c2294a6bbb394fe850ddbe2e"
+                                                    },
+                                                    {
+                                                        "model":  "LT_DTH_SE_adLIF",
+                                                        "dataset":  "SSC",
+                                                        "seed":  789,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SSC/seed_789",
+                                                        "validation_epochs":  40,
+                                                        "checkpoint_sha256":  "319df7f0d2d7f4f2f6d70a5597470f773407ad2adceed2aaa1ed0b85881f89e0"
+                                                    },
+                                                    {
+                                                        "model":  "LT_DTH_SE_adLIF",
+                                                        "dataset":  "SSC",
+                                                        "seed":  1011,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SSC/seed_1011",
+                                                        "validation_epochs":  40,
+                                                        "checkpoint_sha256":  "d59134ddeaa6f9b7caba7343d8bb33be838f0b97f7d0fe1e15b7b07908f87e05"
+                                                    },
+                                                    {
+                                                        "model":  "LT_DTH_SE_adLIF",
+                                                        "dataset":  "ECG",
+                                                        "seed":  789,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/ECG/seed_789",
+                                                        "validation_epochs":  400,
+                                                        "checkpoint_sha256":  "f9c3483b9c3c65f1cc3deec133bec421cd8d1d83b57f55942d007638d87c3e1a"
+                                                    },
+                                                    {
+                                                        "model":  "LT_DTH_SE_adLIF",
+                                                        "dataset":  "ECG",
+                                                        "seed":  1011,
+                                                        "destination":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/ECG/seed_1011",
+                                                        "validation_epochs":  400,
+                                                        "checkpoint_sha256":  "abc623e8b9c36bc119dfb8aab476e692da1f86627761ce36abb4f15d7416ce7c"
+                                                    }
+                                                ]
+                                   },
+    "file_count":  190,
+    "size_bytes":  362983952,
+    "files":  [
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/RESULTS.md",
+                      "size_bytes":  3030,
+                      "sha256":  "87a62260fd7ac9e1296c2fe67d4973629ea91c05e25ff46d48b541e02ca1298b",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/transfer_history/pc2-2026-12-13/AMT_SE_adLIF/RESULTS.md"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SHD/seed_789/.hydra/config.yaml",
+                      "size_bytes":  3858,
+                      "sha256":  "580c34dc5a0e0f4323f3110642e1eacdb1f812a25e947dbca765b72dab70c10e",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SHD/seed_789/.hydra/config.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SHD/seed_789/.hydra/hydra.yaml",
+                      "size_bytes":  4166,
+                      "sha256":  "0f40881395ee5344e13cb4e8fd93badb82a94725d5cb752314e41db9e98e119f",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SHD/seed_789/.hydra/hydra.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SHD/seed_789/.hydra/overrides.yaml",
+                      "size_bytes":  407,
+                      "sha256":  "f93afceaa35d888a32652748330109f9ab06e5e407ac00e0446d47a8af5cc37d",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SHD/seed_789/.hydra/overrides.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SHD/seed_789/COST_RESULTS.json",
+                      "size_bytes":  16547,
+                      "sha256":  "d71c471084c92e26b67083ec028dae22169d73ce0a2109cde2213275f4deda9f",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SHD/seed_789/COST_RESULTS.json"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SHD/seed_789/COST_RESULTS.md",
+                      "size_bytes":  927,
+                      "sha256":  "cc0eb20ee64a28d468ed183d02003cccf692de62af29f4c2b2259343cdda26de",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SHD/seed_789/COST_RESULTS.md"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SHD/seed_789/FULL_RUN_CONFIG.json",
+                      "size_bytes":  5107,
+                      "sha256":  "e97fe7b431026789639ab46fb6bc7ae174573c6aed8122353d9c32b494da0543",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SHD/seed_789/FULL_RUN_CONFIG.json"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SHD/seed_789/TRAINING_SUMMARY.md",
+                      "size_bytes":  3880,
+                      "sha256":  "d58d927b17381b9d05eebb9ac62f5900d1f927e8a5cfffb7e36c85c3336ad7df",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SHD/seed_789/TRAINING_SUMMARY.md"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SHD/seed_789/ckpt/epoch=156-step=3925.ckpt",
+                      "size_bytes":  5494682,
+                      "sha256":  "dfa39ff0a7175378f66cdd745e31fd6ec800de4fccbb11fc6015a060c48af51b",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SHD/seed_789/ckpt/epoch=156-step=3925.ckpt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SHD/seed_789/ckpt/last.ckpt",
+                      "size_bytes":  5494682,
+                      "sha256":  "fe5c07faa7c789d48cb2deb5c27fe5c4112eaf2aa2ac4ee25ddff9e36fb94d25",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SHD/seed_789/ckpt/last.ckpt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SHD/seed_789/completed.txt",
+                      "size_bytes":  47,
+                      "sha256":  "cf1703562174d900787a8f0ff56efdce4b6cd1d702cc6543e632df37f289ca25",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SHD/seed_789/completed.txt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SHD/seed_789/logs/mlp_snn/version_0/hparams.yaml",
+                      "size_bytes":  4244,
+                      "sha256":  "cb62bd42ac0fde99512d0c6382dfab4f37903c25a1d43f8cf9ed9f5b6dffb58f",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SHD/seed_789/logs/mlp_snn/version_0/hparams.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SHD/seed_789/logs/mlp_snn/version_0/metrics.csv",
+                      "size_bytes":  44564,
+                      "sha256":  "63ab86cc5ac349e0b3e350b18c14e00ee96f197cec1f3cecdea5cea5263b8ca3",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SHD/seed_789/logs/mlp_snn/version_0/metrics.csv"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SHD/seed_789/out.log",
+                      "size_bytes":  118,
+                      "sha256":  "e1ac3af79bbc64dc9c0413d9360b114c6d5e2564252ad3cd9e6ca5b90d332b7c",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SHD/seed_789/out.log"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SSC/seed_789/.hydra/config.yaml",
+                      "size_bytes":  3886,
+                      "sha256":  "235e72b6af81e743e23e42634f974c4ce187dfe3a99b7d13404ec30a49f555c5",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SSC/seed_789/.hydra/config.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SSC/seed_789/.hydra/hydra.yaml",
+                      "size_bytes":  4703,
+                      "sha256":  "4c838b99f30eeb7d5449ba119944e34ce2bb7aa045519847a265b8cf7300b9e0",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SSC/seed_789/.hydra/hydra.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SSC/seed_789/.hydra/overrides.yaml",
+                      "size_bytes":  670,
+                      "sha256":  "e9ac5aeb179a5c6e012b13876d684141aa5ee7db38b8fd99a3eb155a95bc1efe",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SSC/seed_789/.hydra/overrides.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SSC/seed_789/COST_RESULTS.json",
+                      "size_bytes":  16495,
+                      "sha256":  "35b25691c71398e4ea60919d3bcec6d6778071232599063dfb0cd48b94a75143",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SSC/seed_789/COST_RESULTS.json"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SSC/seed_789/COST_RESULTS.md",
+                      "size_bytes":  932,
+                      "sha256":  "f433a5bc25a39a4603deb5b9c36ab3ddd61561579ec9759b868a978ff9d19139",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SSC/seed_789/COST_RESULTS.md"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SSC/seed_789/FULL_RUN_CONFIG.json",
+                      "size_bytes":  5039,
+                      "sha256":  "9703ab36641cad9a6ce002b0250a6750992e2d7768d26300a78d5c3462ade683",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SSC/seed_789/FULL_RUN_CONFIG.json"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SSC/seed_789/TRAINING_SUMMARY.md",
+                      "size_bytes":  3887,
+                      "sha256":  "c377f72efb0a820cf88dcb7452ab0e607489a83e025401f59db228e819c80315",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SSC/seed_789/TRAINING_SUMMARY.md"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SSC/seed_789/ckpt/epoch=24-step=7350.ckpt",
+                      "size_bytes":  20385498,
+                      "sha256":  "d460e749a09cef18638cd195d2a795e6c0eb5150ae3b1c923a8c1762b06423f2",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SSC/seed_789/ckpt/epoch=24-step=7350.ckpt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SSC/seed_789/ckpt/last.ckpt",
+                      "size_bytes":  20386138,
+                      "sha256":  "ebbe053f98827af915619ed7a5c558580fd49b9bf9c7000c94e51f22db5bbba6",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SSC/seed_789/ckpt/last.ckpt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SSC/seed_789/completed.txt",
+                      "size_bytes":  47,
+                      "sha256":  "cf1703562174d900787a8f0ff56efdce4b6cd1d702cc6543e632df37f289ca25",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SSC/seed_789/completed.txt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SSC/seed_789/logs/mlp_snn/version_0/hparams.yaml",
+                      "size_bytes":  4266,
+                      "sha256":  "2679dc9f997e7670a39829580245879da9238e115ebcb00b04eeabc175d62ff4",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SSC/seed_789/logs/mlp_snn/version_0/hparams.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SSC/seed_789/logs/mlp_snn/version_0/metrics.csv",
+                      "size_bytes":  25401,
+                      "sha256":  "82f70fb7b8483d0320d480e956d0014ab1d21973747466236fc7d6012765c325",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SSC/seed_789/logs/mlp_snn/version_0/metrics.csv"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SSC/seed_789/out.log",
+                      "size_bytes":  152,
+                      "sha256":  "da302d922037e81e7c8d6befea178647dfbee670fdde914784860399bcc78008",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/AMT_SE_adLIF/SSC/seed_789/out.log"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/RESULTS.md",
+                      "size_bytes":  3031,
+                      "sha256":  "8ee8c33d3e1839865d2b70f22df88f8316a0e479f8506e6e2897dc7b8bd51206",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/transfer_history/pc2-2026-12-13/DTH_SE_adLIF/RESULTS.md"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SHD/seed_789/.hydra/config.yaml",
+                      "size_bytes":  3878,
+                      "sha256":  "bd46912c5b873b8b6ecb239193d22d67679023ced26ecf6bc37b2ba383085a01",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SHD/seed_789/.hydra/config.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SHD/seed_789/.hydra/hydra.yaml",
+                      "size_bytes":  4166,
+                      "sha256":  "9312ad94453b4b85cbf51aa7ad2a7429b402a8c899470322ed7fe8903f288eae",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SHD/seed_789/.hydra/hydra.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SHD/seed_789/.hydra/overrides.yaml",
+                      "size_bytes":  407,
+                      "sha256":  "9f3b831eb341b6822b9980e70410a383b38f2fb557da43cb5db6a7bf1f583abd",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SHD/seed_789/.hydra/overrides.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SHD/seed_789/COST_RESULTS.json",
+                      "size_bytes":  16541,
+                      "sha256":  "b2102fd18550abaf8f9e193dcf854f0d5e862d23abf6b6a8b96c0bb96a7fe076",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SHD/seed_789/COST_RESULTS.json"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SHD/seed_789/COST_RESULTS.md",
+                      "size_bytes":  928,
+                      "sha256":  "c14e015c26fb10f59471b8b6bd79e9782eac6509ef7286c347bcc5d7df6db065",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SHD/seed_789/COST_RESULTS.md"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SHD/seed_789/FULL_RUN_CONFIG.json",
+                      "size_bytes":  5119,
+                      "sha256":  "0c8497847dc08ff7aa90ad97b925b5d1f660f8e00b532b558a22067c70d9bd75",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SHD/seed_789/FULL_RUN_CONFIG.json"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SHD/seed_789/TRAINING_SUMMARY.md",
+                      "size_bytes":  3880,
+                      "sha256":  "7a33a3bf8dffc46e4a69396f411291e97935bfa0a32e1835f933a4900f58bf04",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SHD/seed_789/TRAINING_SUMMARY.md"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SHD/seed_789/ckpt/epoch=224-step=5625.ckpt",
+                      "size_bytes":  5476322,
+                      "sha256":  "2dde29df0610b8d5db0df013c3daf95debf6950544d127b9398c998e56c26c2a",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SHD/seed_789/ckpt/epoch=224-step=5625.ckpt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SHD/seed_789/ckpt/last.ckpt",
+                      "size_bytes":  5476322,
+                      "sha256":  "506e6e4e4dc8d0e3352dcd7b06628a4e9c54eda84ed3cde1b6ae063be4229b73",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SHD/seed_789/ckpt/last.ckpt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SHD/seed_789/completed.txt",
+                      "size_bytes":  47,
+                      "sha256":  "cf1703562174d900787a8f0ff56efdce4b6cd1d702cc6543e632df37f289ca25",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SHD/seed_789/completed.txt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SHD/seed_789/logs/mlp_snn/version_0/hparams.yaml",
+                      "size_bytes":  4264,
+                      "sha256":  "dcde1ef024390770f68bc45f1f33434e9e2f272ae06798d492ec46195d846c9c",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SHD/seed_789/logs/mlp_snn/version_0/hparams.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SHD/seed_789/logs/mlp_snn/version_0/metrics.csv",
+                      "size_bytes":  46096,
+                      "sha256":  "fbf12faa91c6c465da8673581fecde8fb2bb5181699b6a0285b29ec249f5b7df",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SHD/seed_789/logs/mlp_snn/version_0/metrics.csv"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SHD/seed_789/out.log",
+                      "size_bytes":  117,
+                      "sha256":  "dfd6893638572901aea30e031623049d16a94e2e96f3bf86a7396b5ba09a1854",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SHD/seed_789/out.log"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SSC/seed_789/.hydra/config.yaml",
+                      "size_bytes":  3827,
+                      "sha256":  "4354c7e27890ab7ca2b2a9d4cda11905fe4e935f7284a5236e9ab821b9660640",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SSC/seed_789/.hydra/config.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SSC/seed_789/.hydra/hydra.yaml",
+                      "size_bytes":  4504,
+                      "sha256":  "9a3bdcc926c3b38deb570f3c3665ef56f4591de7d50190e464766ba4d3036aea",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SSC/seed_789/.hydra/hydra.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SSC/seed_789/.hydra/overrides.yaml",
+                      "size_bytes":  571,
+                      "sha256":  "10eb840f77c426ce231cb1507135999c329b8385031c863e3db3916d4332b658",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SSC/seed_789/.hydra/overrides.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SSC/seed_789/COST_RESULTS.json",
+                      "size_bytes":  16503,
+                      "sha256":  "ef279cc4e3415e2b295425f5275c41f91f1c45d72396d43a64846f9205b379d8",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SSC/seed_789/COST_RESULTS.json"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SSC/seed_789/COST_RESULTS.md",
+                      "size_bytes":  932,
+                      "sha256":  "3886b77900e2def9edbfec4b0b0974ca0e0e143d3445ae62a432eb976bdb1ea7",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SSC/seed_789/COST_RESULTS.md"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SSC/seed_789/FULL_RUN_CONFIG.json",
+                      "size_bytes":  5051,
+                      "sha256":  "c8b1b32f4abcd6ce3f67dc9286bfc90b86ff764675730a1bc7e7801ba2f4106c",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SSC/seed_789/FULL_RUN_CONFIG.json"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SSC/seed_789/TRAINING_SUMMARY.md",
+                      "size_bytes":  3887,
+                      "sha256":  "3aa450884f281942e942116979f8c72d5b5fbb5c7e43118357e7b5c79ccc1e09",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SSC/seed_789/TRAINING_SUMMARY.md"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SSC/seed_789/ckpt/epoch=18-step=5586.ckpt",
+                      "size_bytes":  20349410,
+                      "sha256":  "586690751d2d8cb460acacbfbb5cbda6dd113c1fa6200c0061c96b7dd1c6425e",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SSC/seed_789/ckpt/epoch=18-step=5586.ckpt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SSC/seed_789/ckpt/last.ckpt",
+                      "size_bytes":  20349410,
+                      "sha256":  "3bf00955f7579ebea44f253d35db625d7812eafd5d5952e4a3a89c89bf3336ac",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SSC/seed_789/ckpt/last.ckpt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SSC/seed_789/completed.txt",
+                      "size_bytes":  47,
+                      "sha256":  "cf1703562174d900787a8f0ff56efdce4b6cd1d702cc6543e632df37f289ca25",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SSC/seed_789/completed.txt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SSC/seed_789/logs/mlp_snn/version_0/hparams.yaml",
+                      "size_bytes":  4207,
+                      "sha256":  "8f6e394ccc75ad6ecb5f688c0c9357fe4ab7fe00a2868b58ebc42680b8ce279a",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SSC/seed_789/logs/mlp_snn/version_0/hparams.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SSC/seed_789/logs/mlp_snn/version_0/metrics.csv",
+                      "size_bytes":  24941,
+                      "sha256":  "41072fbbfa3bddbda14728698c695cb48bd38ea47e8cd4e539f3faf6438beea2",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SSC/seed_789/logs/mlp_snn/version_0/metrics.csv"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SSC/seed_789/out.log",
+                      "size_bytes":  118,
+                      "sha256":  "ab4b399d04f7a124f74c05cd84af12ab28d7e177bb97dcb4e47ee1db76414fc1",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/DTH_SE_adLIF/SSC/seed_789/out.log"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/RESULTS.md",
+                      "size_bytes":  3034,
+                      "sha256":  "cb4c2a56c6ad788745f43cad100afd15afde70db9808d82e495ec5226ee4c973",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/transfer_history/pc2-2026-12-13/LT_DTH_SE_adLIF/RESULTS.md"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SHD/seed_789/.hydra/config.yaml",
+                      "size_bytes":  4080,
+                      "sha256":  "6ddd15203dc140f93ed8f17a230503169df7a277626341deb97445941c0f03e4",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SHD/seed_789/.hydra/config.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SHD/seed_789/.hydra/hydra.yaml",
+                      "size_bytes":  4202,
+                      "sha256":  "476f2418a5dca1573f9f22733c6192b9bf1d2fe739f5dd166b94b27251d501c4",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SHD/seed_789/.hydra/hydra.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SHD/seed_789/.hydra/overrides.yaml",
+                      "size_bytes":  419,
+                      "sha256":  "6ccef541c45e7ed8bc8bb08efe2033f6ffcdde594fe3d619a3ada9db6f03fd35",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SHD/seed_789/.hydra/overrides.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SHD/seed_789/COST_RESULTS.json",
+                      "size_bytes":  16856,
+                      "sha256":  "ccf2946322974fe13042d19efcf44144dde9281258c67284d1079d2e4249e3d9",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SHD/seed_789/COST_RESULTS.json"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SHD/seed_789/COST_RESULTS.md",
+                      "size_bytes":  928,
+                      "sha256":  "bfa65143bcbcf5f30cf64fba8c5f5f801dd9059c0638850e0288ec168ccb7214",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SHD/seed_789/COST_RESULTS.md"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SHD/seed_789/FULL_RUN_CONFIG.json",
+                      "size_bytes":  5397,
+                      "sha256":  "a3e512ac28a4a7c5b56165a45537a654b1e94850840f9ed0884fefb01c44360b",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SHD/seed_789/FULL_RUN_CONFIG.json"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SHD/seed_789/TRAINING_SUMMARY.md",
+                      "size_bytes":  3889,
+                      "sha256":  "a7eb8e9888efb3d47e3c4038c53bdd62c9b5151281f553c308fdce58650a92f9",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SHD/seed_789/TRAINING_SUMMARY.md"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SHD/seed_789/ckpt/epoch=161-step=4050.ckpt",
+                      "size_bytes":  5482690,
+                      "sha256":  "24482a7f7c598266775ceb35999ea393b4b5d4d016e67b9ae6a29d6766d6b535",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SHD/seed_789/ckpt/epoch=161-step=4050.ckpt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SHD/seed_789/ckpt/last.ckpt",
+                      "size_bytes":  5482690,
+                      "sha256":  "a3c4a9568972ae7841184459019b5a57d225121bcae456b6278c20aed4ca8c72",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SHD/seed_789/ckpt/last.ckpt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SHD/seed_789/completed.txt",
+                      "size_bytes":  47,
+                      "sha256":  "cf1703562174d900787a8f0ff56efdce4b6cd1d702cc6543e632df37f289ca25",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SHD/seed_789/completed.txt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SHD/seed_789/logs/mlp_snn/version_0/hparams.yaml",
+                      "size_bytes":  4490,
+                      "sha256":  "b70eeec37f78d6628162e967bb04101fe30b37a9528901051451541d5bc9793e",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SHD/seed_789/logs/mlp_snn/version_0/hparams.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SHD/seed_789/logs/mlp_snn/version_0/metrics.csv",
+                      "size_bytes":  46022,
+                      "sha256":  "130c962001a49478f729c4f65b77814b5ae87fc6885f925b43d604cfd3a656c9",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SHD/seed_789/logs/mlp_snn/version_0/metrics.csv"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SHD/seed_789/out.log",
+                      "size_bytes":  121,
+                      "sha256":  "f116807a6270963980870b17ce5b0fbb4c8fd9cab48cc681ab734cd4ccc07058",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SHD/seed_789/out.log"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SSC/seed_789/.hydra/config.yaml",
+                      "size_bytes":  4111,
+                      "sha256":  "7c972c327640724312e9aa0ccbd7aa76fbfdea3e1530e0791d1ac773e301f293",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SSC/seed_789/.hydra/config.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SSC/seed_789/.hydra/hydra.yaml",
+                      "size_bytes":  4751,
+                      "sha256":  "8f03e84fc450f3b27cd589b6c591947e53f078985f6faa14ad8668a8f04ecd24",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SSC/seed_789/.hydra/hydra.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SSC/seed_789/.hydra/overrides.yaml",
+                      "size_bytes":  688,
+                      "sha256":  "3d6c06e15dc85eaf5a6d60087452aa0dba3421e30d30d222eea33b4f17c18fa0",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SSC/seed_789/.hydra/overrides.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SSC/seed_789/COST_RESULTS.json",
+                      "size_bytes":  16816,
+                      "sha256":  "f35d651c43ae9f108fb46bf7d98e060ef1b7eb342ec2c52e56e68ab361493f7f",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SSC/seed_789/COST_RESULTS.json"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SSC/seed_789/COST_RESULTS.md",
+                      "size_bytes":  932,
+                      "sha256":  "fc4661ec4d82e945788258b2138761ec7a871af68048ea8f2af63ee6d6832cc0",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SSC/seed_789/COST_RESULTS.md"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SSC/seed_789/FULL_RUN_CONFIG.json",
+                      "size_bytes":  5329,
+                      "sha256":  "676a64473f2f4fc20661aa989de779e957418375af3db1b5016f5b7671abfbd5",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SSC/seed_789/FULL_RUN_CONFIG.json"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SSC/seed_789/TRAINING_SUMMARY.md",
+                      "size_bytes":  3896,
+                      "sha256":  "a11bbfb49113d59c1db0026568196fbb2a437c078f0886fb890a89822d25d9b3",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SSC/seed_789/TRAINING_SUMMARY.md"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SSC/seed_789/ckpt/epoch=18-step=5586.ckpt",
+                      "size_bytes":  20355778,
+                      "sha256":  "319df7f0d2d7f4f2f6d70a5597470f773407ad2adceed2aaa1ed0b85881f89e0",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SSC/seed_789/ckpt/epoch=18-step=5586.ckpt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SSC/seed_789/ckpt/last.ckpt",
+                      "size_bytes":  20356482,
+                      "sha256":  "746d409ed665c5876036cdc6d0f28bf0a879b0053ea5418bd68137ce06ea5daa",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SSC/seed_789/ckpt/last.ckpt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SSC/seed_789/completed.txt",
+                      "size_bytes":  47,
+                      "sha256":  "cf1703562174d900787a8f0ff56efdce4b6cd1d702cc6543e632df37f289ca25",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SSC/seed_789/completed.txt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SSC/seed_789/logs/mlp_snn/version_0/hparams.yaml",
+                      "size_bytes":  4515,
+                      "sha256":  "dfc13b20d0d602e24734fc869553fc63829ac33ae379a26ba9d3af311aac9308",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SSC/seed_789/logs/mlp_snn/version_0/hparams.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SSC/seed_789/logs/mlp_snn/version_0/metrics.csv",
+                      "size_bytes":  24987,
+                      "sha256":  "932031ebdf021fd3d055daf165f74a200886bf69efae755ab3d51381af3f421a",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SSC/seed_789/logs/mlp_snn/version_0/metrics.csv"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SSC/seed_789/out.log",
+                      "size_bytes":  159,
+                      "sha256":  "6a6c53af8908f4aea2658661ab31fe6b6ecd2b9a05ba6b47779a6c3aa3d1a335",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/LT_DTH_SE_adLIF/SSC/seed_789/out.log"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/RESULTS.md",
+                      "size_bytes":  3030,
+                      "sha256":  "bb1b0b30d5b51f4f5432d403a9ffe281b58c0c33286852df9b56e00c7f8b8f83",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/transfer_history/pc2-2026-12-13/MT_SE_adLIF/RESULTS.md"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SHD/seed_789/.hydra/config.yaml",
+                      "size_bytes":  3766,
+                      "sha256":  "1a7ab1fe16fed5e0598138fef514ba55a659d8e1d51ee480b22913fa7854936b",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SHD/seed_789/.hydra/config.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SHD/seed_789/.hydra/hydra.yaml",
+                      "size_bytes":  4154,
+                      "sha256":  "75976c6c27406719c068cdcb13948cef52174f48ba6b4d29c3cbdd962bee7b0e",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SHD/seed_789/.hydra/hydra.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SHD/seed_789/.hydra/overrides.yaml",
+                      "size_bytes":  403,
+                      "sha256":  "cd4c87bb115cac0696ccbe095a5f4f7d46d690ae3720aa40c8e97512416b2ae9",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SHD/seed_789/.hydra/overrides.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SHD/seed_789/COST_RESULTS.json",
+                      "size_bytes":  16183,
+                      "sha256":  "f5ff1b8199f4f4be171372e7aa53e709b240253c383d185e08b5f216cc2638a9",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SHD/seed_789/COST_RESULTS.json"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SHD/seed_789/COST_RESULTS.md",
+                      "size_bytes":  928,
+                      "sha256":  "7f3615bd4106a3df234db0f4f75dcfc3c376c797fa75a5e6912a52dc5e60cc06",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SHD/seed_789/COST_RESULTS.md"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SHD/seed_789/FULL_RUN_CONFIG.json",
+                      "size_bytes":  4995,
+                      "sha256":  "c1a6724018800cfbf6c2e63257642cc32028c05eb1108d72158d6f40e2c90afe",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SHD/seed_789/FULL_RUN_CONFIG.json"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SHD/seed_789/TRAINING_SUMMARY.md",
+                      "size_bytes":  3877,
+                      "sha256":  "4c482d8b724e797ef079f027bb2db6653c4506e04211b473350a4dadacc7b913",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SHD/seed_789/TRAINING_SUMMARY.md"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SHD/seed_789/ckpt/epoch=275-step=6900.ckpt",
+                      "size_bytes":  5483242,
+                      "sha256":  "049caa6684154bf3448d81b29bc287986dc955753c71c434ab25087be59cb162",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SHD/seed_789/ckpt/epoch=275-step=6900.ckpt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SHD/seed_789/ckpt/last.ckpt",
+                      "size_bytes":  5483242,
+                      "sha256":  "6dd816f64cf664ec4598e01de68cb99be847b4d2bb5ff8abd27013c1c9b8ede2",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SHD/seed_789/ckpt/last.ckpt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SHD/seed_789/completed.txt",
+                      "size_bytes":  47,
+                      "sha256":  "cf1703562174d900787a8f0ff56efdce4b6cd1d702cc6543e632df37f289ca25",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SHD/seed_789/completed.txt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SHD/seed_789/logs/mlp_snn/version_0/hparams.yaml",
+                      "size_bytes":  4144,
+                      "sha256":  "5077fdca0d4d5f0d56540d450deadfd395d6ebb8c727de6fa0500d39d7eede01",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SHD/seed_789/logs/mlp_snn/version_0/hparams.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SHD/seed_789/logs/mlp_snn/version_0/metrics.csv",
+                      "size_bytes":  46358,
+                      "sha256":  "b06c142ce8fc100c04aba31f729140fee8a01e5891ae83660ddd0159cb3e9bef",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SHD/seed_789/logs/mlp_snn/version_0/metrics.csv"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SHD/seed_789/out.log",
+                      "size_bytes":  117,
+                      "sha256":  "79f39c74668f0748db890b7c46c74f977be60de61e188159202a0a23333d470b",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SHD/seed_789/out.log"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SSC/seed_789/.hydra/config.yaml",
+                      "size_bytes":  3715,
+                      "sha256":  "dad2e4ace5cfdaaa382ae605d8bd51ff7980224eccb8b0d96a35f4dc7879a895",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SSC/seed_789/.hydra/config.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SSC/seed_789/.hydra/hydra.yaml",
+                      "size_bytes":  4490,
+                      "sha256":  "294486b0b9ca6095ff7f304173166b45e2adc59acbc0c332d746b2304f4f91f5",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SSC/seed_789/.hydra/hydra.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SSC/seed_789/.hydra/overrides.yaml",
+                      "size_bytes":  566,
+                      "sha256":  "4f858a42e4218b93171a109ed14bc7b21eb1ece4ce0733a3129c61a1f896ed89",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SSC/seed_789/.hydra/overrides.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SSC/seed_789/COST_RESULTS.json",
+                      "size_bytes":  16126,
+                      "sha256":  "4252e8289032ed0adf5e163a5d8f5f380c6a8d9bf043b5227fbecc273994c04c",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SSC/seed_789/COST_RESULTS.json"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SSC/seed_789/COST_RESULTS.md",
+                      "size_bytes":  932,
+                      "sha256":  "ae937f13263b3a90d1d261b8e8ec85434994d63280f1b08cf2b024e98d9df840",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SSC/seed_789/COST_RESULTS.md"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SSC/seed_789/FULL_RUN_CONFIG.json",
+                      "size_bytes":  4927,
+                      "sha256":  "4828a05367046ba51f50b22d1341d20223755b26d5d9867509918312d8401b0a",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SSC/seed_789/FULL_RUN_CONFIG.json"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SSC/seed_789/TRAINING_SUMMARY.md",
+                      "size_bytes":  3884,
+                      "sha256":  "a957ff057e69b17c9958dc6a7d997c694958a71ca017201f8b324cf52bc68dbd",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SSC/seed_789/TRAINING_SUMMARY.md"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SSC/seed_789/ckpt/epoch=16-step=4998.ckpt",
+                      "size_bytes":  20365290,
+                      "sha256":  "0c6ad049bc9f6f47d0cfaf375ee167365b14a5bf631d4aba38bc64f237e12e49",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SSC/seed_789/ckpt/epoch=16-step=4998.ckpt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SSC/seed_789/ckpt/last.ckpt",
+                      "size_bytes":  20365290,
+                      "sha256":  "82393182bdd9b9703c2e222f11b22ca4551c27ecdcb1df826ca3a6bab1a4895d",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SSC/seed_789/ckpt/last.ckpt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SSC/seed_789/completed.txt",
+                      "size_bytes":  47,
+                      "sha256":  "cf1703562174d900787a8f0ff56efdce4b6cd1d702cc6543e632df37f289ca25",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SSC/seed_789/completed.txt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SSC/seed_789/logs/mlp_snn/version_0/hparams.yaml",
+                      "size_bytes":  4087,
+                      "sha256":  "944aba460c01a727a1c8da2eaf7d1468ec2b1b41ad887c384ea5ad2521c42f5b",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SSC/seed_789/logs/mlp_snn/version_0/hparams.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SSC/seed_789/logs/mlp_snn/version_0/metrics.csv",
+                      "size_bytes":  24897,
+                      "sha256":  "bd5d20ec8f8049bce5312507d1e06af4e6426dab966868ccada24fe33216e7a8",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SSC/seed_789/logs/mlp_snn/version_0/metrics.csv"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SSC/seed_789/out.log",
+                      "size_bytes":  117,
+                      "sha256":  "eeee3edbc3e046192b3d6d9cc8c7f4256529a1b51faee8dbf32bd85741d0bf3a",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_SE_adLIF/SSC/seed_789/out.log"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/RESULTS.md",
+                      "size_bytes":  3031,
+                      "sha256":  "5f69edee060f61de3317c32eb7ec4a2c8840502595cbffb6eb763414a69adef0",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/transfer_history/pc2-2026-12-13/MT_TC_SE_adLIF/RESULTS.md"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SHD/seed_789/.hydra/config.yaml",
+                      "size_bytes":  4021,
+                      "sha256":  "865e70ec0dbb7f5c10b24710520aab43627c7e646955921ec66ee0f2eedcd6a2",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SHD/seed_789/.hydra/config.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SHD/seed_789/.hydra/hydra.yaml",
+                      "size_bytes":  4727,
+                      "sha256":  "19dbb0111a094e1b6fd4b2f237bcc3562fcccfdc223bda695ea8f0a875981beb",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SHD/seed_789/.hydra/hydra.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SHD/seed_789/.hydra/overrides.yaml",
+                      "size_bytes":  675,
+                      "sha256":  "4347b5662d9232d4ba6ccea058b601038c0aa1423644d6b64bc58ea13eae3d40",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SHD/seed_789/.hydra/overrides.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SHD/seed_789/COST_RESULTS.json",
+                      "size_bytes":  16490,
+                      "sha256":  "08b220527766acd507be5a393afba5f1b783409532543587cc9f11f819bf1464",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SHD/seed_789/COST_RESULTS.json"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SHD/seed_789/COST_RESULTS.md",
+                      "size_bytes":  926,
+                      "sha256":  "4bdfa04ded14e4a8b607cc14c95773c1f3d8bfb0e049817edaea26a05e4e83b8",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SHD/seed_789/COST_RESULTS.md"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SHD/seed_789/FULL_RUN_CONFIG.json",
+                      "size_bytes":  5293,
+                      "sha256":  "ce8272e4dc651d789c08ed5290df6a0a9202728ae1311bba9090f1b8210d57bc",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SHD/seed_789/FULL_RUN_CONFIG.json"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SHD/seed_789/TRAINING_SUMMARY.md",
+                      "size_bytes":  3876,
+                      "sha256":  "f5e4c2dbe7a49ed78fe3a3188866f02cafa51e61359c8cbe6a943b7a9b0c502f",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SHD/seed_789/TRAINING_SUMMARY.md"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SHD/seed_789/ckpt/epoch=89-step=2250.ckpt",
+                      "size_bytes":  5484586,
+                      "sha256":  "099c99d7be65bd0255279f2b702bc5d7c927bf939c23c1a43d2301bffde4e60f",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SHD/seed_789/ckpt/epoch=89-step=2250.ckpt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SHD/seed_789/ckpt/last.ckpt",
+                      "size_bytes":  5484586,
+                      "sha256":  "5b25da009222a8a1accfbb06634c2be46fa72088e9982f2f7e3cfb06eca5b006",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SHD/seed_789/ckpt/last.ckpt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SHD/seed_789/completed.txt",
+                      "size_bytes":  47,
+                      "sha256":  "cf1703562174d900787a8f0ff56efdce4b6cd1d702cc6543e632df37f289ca25",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SHD/seed_789/completed.txt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SHD/seed_789/logs/mlp_snn/version_0/hparams.yaml",
+                      "size_bytes":  4413,
+                      "sha256":  "aab405220b32ee67069996a8b17e992d570d91eed9265f3974679c37ee5b1044",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SHD/seed_789/logs/mlp_snn/version_0/hparams.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SHD/seed_789/logs/mlp_snn/version_0/metrics.csv",
+                      "size_bytes":  67415,
+                      "sha256":  "08fc46ca521ed851060b55b032ec4f69312539ed12519e8b1aaeeb85cf093c0d",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SHD/seed_789/logs/mlp_snn/version_0/metrics.csv"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SHD/seed_789/out.log",
+                      "size_bytes":  121,
+                      "sha256":  "72583b45cbe12a92f86b6634e6f98877db60379e699f7926c0c4b164ebabc4ca",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SHD/seed_789/out.log"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SSC/seed_789/.hydra/config.yaml",
+                      "size_bytes":  3970,
+                      "sha256":  "80a26d5256187fd471d87f95045c14e4048aa5fe99a957754a2d1a22a823bfef",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SSC/seed_789/.hydra/config.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SSC/seed_789/.hydra/hydra.yaml",
+                      "size_bytes":  5196,
+                      "sha256":  "5e3219f5f3d68cff52ec7cd2c2326935c835c0be6ad15d166dc17470f78e06ca",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SSC/seed_789/.hydra/hydra.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SSC/seed_789/.hydra/overrides.yaml",
+                      "size_bytes":  904,
+                      "sha256":  "540ddc199d1a2e788d52de4046d438bf91a57eedc5e70f66d63b9869e47755a5",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SSC/seed_789/.hydra/overrides.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SSC/seed_789/COST_RESULTS.json",
+                      "size_bytes":  16439,
+                      "sha256":  "5965965b695558ee47793f46f927c172ec9dc64adc4f3f5d5cea88aeab112e24",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SSC/seed_789/COST_RESULTS.json"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SSC/seed_789/COST_RESULTS.md",
+                      "size_bytes":  932,
+                      "sha256":  "095b81210bab39bcea4800290e926f9bc0798d25b60784a38a507ab0cf90c0ea",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SSC/seed_789/COST_RESULTS.md"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SSC/seed_789/FULL_RUN_CONFIG.json",
+                      "size_bytes":  5225,
+                      "sha256":  "b39b4bf42e72fdc2232f6d11e0803e952269e8f16cf24d1daf320f84fe903051",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SSC/seed_789/FULL_RUN_CONFIG.json"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SSC/seed_789/TRAINING_SUMMARY.md",
+                      "size_bytes":  3893,
+                      "sha256":  "564a46fca8b4f768bae878dc028fb88ffdff5eed37b45000c8dfe55540082ed9",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SSC/seed_789/TRAINING_SUMMARY.md"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SSC/seed_789/ckpt/epoch=25-step=7644.ckpt",
+                      "size_bytes":  20366570,
+                      "sha256":  "25de2bf73ddc8b2e5a2b1d1ef9471eb353b0b14ba8b8ecb54f67700502ef2ddc",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SSC/seed_789/ckpt/epoch=25-step=7644.ckpt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SSC/seed_789/ckpt/last.ckpt",
+                      "size_bytes":  20366570,
+                      "sha256":  "bbc8473026e6bb1efabbd102ffc759f202f1318058adea37a88669835d949f87",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SSC/seed_789/ckpt/last.ckpt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SSC/seed_789/completed.txt",
+                      "size_bytes":  47,
+                      "sha256":  "cf1703562174d900787a8f0ff56efdce4b6cd1d702cc6543e632df37f289ca25",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SSC/seed_789/completed.txt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SSC/seed_789/logs/mlp_snn/version_0/hparams.yaml",
+                      "size_bytes":  4356,
+                      "sha256":  "2b47987ab3f039156a1a051259308b7c9ff74eb70143868affeacd5ee2c0a40f",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SSC/seed_789/logs/mlp_snn/version_0/hparams.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SSC/seed_789/logs/mlp_snn/version_0/metrics.csv",
+                      "size_bytes":  37931,
+                      "sha256":  "adc9d81d24500a82d0a62556cba54f9ddd0e9c2d4576f1394ff40e1313f5b09d",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SSC/seed_789/logs/mlp_snn/version_0/metrics.csv"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SSC/seed_789/out.log",
+                      "size_bytes":  120,
+                      "sha256":  "23aec165722c5cec05d2bd76058ea69a36197bb3eddb0f92ac84fd5d31b8f688",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/MT_TC_SE_adLIF/SSC/seed_789/out.log"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/RESULTS.md",
+                      "size_bytes":  3033,
+                      "sha256":  "206c95d5e3dbb06dccb86db58df265ffdfaa48628c756ac1525cc7de3f7e822f",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/transfer_history/pc2-2026-12-13/SA_MT_SE_adLIF/RESULTS.md"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SHD/seed_789/.hydra/config.yaml",
+                      "size_bytes":  3784,
+                      "sha256":  "21350fe188b5854bbe7bb8a7e033f87423682f31b4c663e2655bbcaaa45dcbdc",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SHD/seed_789/.hydra/config.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SHD/seed_789/.hydra/hydra.yaml",
+                      "size_bytes":  4190,
+                      "sha256":  "7827a0a045b43332ad57ce354e80034b5a18d09a2e3e9e9d5792959b00072d3a",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SHD/seed_789/.hydra/hydra.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SHD/seed_789/.hydra/overrides.yaml",
+                      "size_bytes":  415,
+                      "sha256":  "ec5d0f7de64f00bc154b3268ec504c29cbd06a26fddd5b812e2d89c95b014788",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SHD/seed_789/.hydra/overrides.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SHD/seed_789/COST_RESULTS.json",
+                      "size_bytes":  16203,
+                      "sha256":  "8d5f4a7170efb5c3114c465d8c979454b009b4fa592dc548c0a6651d9a1f9a71",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SHD/seed_789/COST_RESULTS.json"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SHD/seed_789/COST_RESULTS.md",
+                      "size_bytes":  928,
+                      "sha256":  "ce3495507d89cc36e089c6b37baccbeedd29e368c89abd73f140eb79936d5bc4",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SHD/seed_789/COST_RESULTS.md"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SHD/seed_789/FULL_RUN_CONFIG.json",
+                      "size_bytes":  5013,
+                      "sha256":  "1873e19e6e1c0cb06c42597cc9a9baa3630189a57ec62eca09da0b1657927049",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SHD/seed_789/FULL_RUN_CONFIG.json"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SHD/seed_789/TRAINING_SUMMARY.md",
+                      "size_bytes":  3887,
+                      "sha256":  "eddfcf2bad024a55a9cc38835c079d5fa67126c14706123bc5c426a91829eb8d",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SHD/seed_789/TRAINING_SUMMARY.md"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SHD/seed_789/ckpt/epoch=260-step=6525.ckpt",
+                      "size_bytes":  5493978,
+                      "sha256":  "a539104be5b19653898d144769785e4531ecfd3f8beabf8ba7b4204570ad5fff",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SHD/seed_789/ckpt/epoch=260-step=6525.ckpt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SHD/seed_789/ckpt/last.ckpt",
+                      "size_bytes":  5493978,
+                      "sha256":  "a86de090d4e283b708313495348a3fe130f849b1475910f70b1fbbdd009ccae1",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SHD/seed_789/ckpt/last.ckpt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SHD/seed_789/completed.txt",
+                      "size_bytes":  47,
+                      "sha256":  "cf1703562174d900787a8f0ff56efdce4b6cd1d702cc6543e632df37f289ca25",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SHD/seed_789/completed.txt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SHD/seed_789/logs/mlp_snn/version_0/hparams.yaml",
+                      "size_bytes":  4162,
+                      "sha256":  "55755eb39c5272b6e78aaee0fc33ffe97fc00d77f36f650125084b8aff2dc0f9",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SHD/seed_789/logs/mlp_snn/version_0/hparams.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SHD/seed_789/logs/mlp_snn/version_0/metrics.csv",
+                      "size_bytes":  45056,
+                      "sha256":  "0a4554665f4f0b384e0d6b346872aef58f2f3bf5051ca971272800d30b55e1d2",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SHD/seed_789/logs/mlp_snn/version_0/metrics.csv"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SHD/seed_789/out.log",
+                      "size_bytes":  119,
+                      "sha256":  "8cab1564fad53829b0f3aa69489e9f1aaf321a577f6b32693415715394c6a1ff",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SHD/seed_789/out.log"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SSC/seed_789/.hydra/config.yaml",
+                      "size_bytes":  3733,
+                      "sha256":  "23e4113080bcf176fd3429dab43e26133057434fcc5c4ef154b8c4141c954a87",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SSC/seed_789/.hydra/config.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SSC/seed_789/.hydra/hydra.yaml",
+                      "size_bytes":  4532,
+                      "sha256":  "a51b164f176c80d99aed82dffb034f64d42fc55853afd7161f3bc2e62edaaa9b",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SSC/seed_789/.hydra/hydra.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SSC/seed_789/.hydra/overrides.yaml",
+                      "size_bytes":  581,
+                      "sha256":  "2e9b142526c4cca5bb7fe58f862933d389fa178501904db816782789a9332af4",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SSC/seed_789/.hydra/overrides.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SSC/seed_789/COST_RESULTS.json",
+                      "size_bytes":  16146,
+                      "sha256":  "63c99822c89765ff00aa08e61ed297e106a4e02edd97690101d75ec95e48cceb",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SSC/seed_789/COST_RESULTS.json"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SSC/seed_789/COST_RESULTS.md",
+                      "size_bytes":  932,
+                      "sha256":  "bf8e662775beb2fb4cce6c9bfdd55154b3ab9d5b343664ecfefe72352b91e018",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SSC/seed_789/COST_RESULTS.md"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SSC/seed_789/FULL_RUN_CONFIG.json",
+                      "size_bytes":  4945,
+                      "sha256":  "8b9ae4d8eb8377674c4d49a38185ad3a0b36fb823f297fd4ef99d8cb1e17128e",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SSC/seed_789/FULL_RUN_CONFIG.json"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SSC/seed_789/TRAINING_SUMMARY.md",
+                      "size_bytes":  3893,
+                      "sha256":  "dc7dd2ee9cae60ff317345c0dba0f76302852ce0513f6010ae58794eba71926b",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SSC/seed_789/TRAINING_SUMMARY.md"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SSC/seed_789/ckpt/epoch=24-step=7350.ckpt",
+                      "size_bytes":  20384794,
+                      "sha256":  "bada8ade46fc9a924cdb85571bf30ebfb5e52570576d0f7123d267afd0a12ade",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SSC/seed_789/ckpt/epoch=24-step=7350.ckpt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SSC/seed_789/ckpt/last.ckpt",
+                      "size_bytes":  20384794,
+                      "sha256":  "13abdbf6fe358fe0e9304502e69ec73257a030b6902dc821c5ed05de6f7173b0",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SSC/seed_789/ckpt/last.ckpt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SSC/seed_789/completed.txt",
+                      "size_bytes":  47,
+                      "sha256":  "cf1703562174d900787a8f0ff56efdce4b6cd1d702cc6543e632df37f289ca25",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SSC/seed_789/completed.txt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SSC/seed_789/logs/mlp_snn/version_0/hparams.yaml",
+                      "size_bytes":  4105,
+                      "sha256":  "8fc9763cc74e19362183e753efdf5bfa646883b69d5789dfa8f9f306ae24394d",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SSC/seed_789/logs/mlp_snn/version_0/hparams.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SSC/seed_789/logs/mlp_snn/version_0/metrics.csv",
+                      "size_bytes":  24967,
+                      "sha256":  "8bcbf2951036784fdbb79bc6281d469668bd5b6f636772b9059ccf553d718776",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SSC/seed_789/logs/mlp_snn/version_0/metrics.csv"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SSC/seed_789/out.log",
+                      "size_bytes":  120,
+                      "sha256":  "48989ec585c66f161bd40aed75450b8b89021cb5ced9f189322c9db2289ee0a9",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SA_MT_SE_adLIF/SSC/seed_789/out.log"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/RESULTS.md",
+                      "size_bytes":  3126,
+                      "sha256":  "9c75e9826331c92b07626cf0fd3b297950634fb2e410ba2d6da8e68db868402b",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/transfer_history/pc2-2026-12-13/SE_adLIF/RESULTS.md"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SHD/seed_789/.hydra/config.yaml",
+                      "size_bytes":  3652,
+                      "sha256":  "a24de98a5f7f7a3f2be2a6d1ccb8549cee3b5fbe2e9e604baad532fa4c160ff6",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SHD/seed_789/.hydra/config.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SHD/seed_789/.hydra/hydra.yaml",
+                      "size_bytes":  4080,
+                      "sha256":  "f87731fc44c4c622a451fb0e14fe95cce721cebbcbed95dd26d9679686d5315c",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SHD/seed_789/.hydra/hydra.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SHD/seed_789/.hydra/overrides.yaml",
+                      "size_bytes":  372,
+                      "sha256":  "cee459129fe7898364cef21b5fcfe651730699a8e17110073d5a12dda91efbd0",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SHD/seed_789/.hydra/overrides.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SHD/seed_789/COST_RESULTS.json",
+                      "size_bytes":  15719,
+                      "sha256":  "c4f6c076d2e4af99267160a0f28885e31278c2d0d4f69512fc9e1a646b1199a6",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SHD/seed_789/COST_RESULTS.json"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SHD/seed_789/COST_RESULTS.md",
+                      "size_bytes":  928,
+                      "sha256":  "9bcb88d3c9ee07e83d707009f80ae8813dd39b77ca3b14d5e7caed182bf9c725",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SHD/seed_789/COST_RESULTS.md"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SHD/seed_789/FULL_RUN_CONFIG.json",
+                      "size_bytes":  4832,
+                      "sha256":  "6d7b230da678d675a92109dda908264e04636c39cc0bb006b22db0c5174a005e",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SHD/seed_789/FULL_RUN_CONFIG.json"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SHD/seed_789/TRAINING_SUMMARY.md",
+                      "size_bytes":  3869,
+                      "sha256":  "2fccb6ab221dfbe3a1f53ce847ea5ab176dcfef6219f9b6a6ddcd95a28958897",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SHD/seed_789/TRAINING_SUMMARY.md"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SHD/seed_789/ckpt/epoch=226-step=5675.ckpt",
+                      "size_bytes":  5459430,
+                      "sha256":  "ddffd6ede922d94a08e5e33d3ef79447a1ff1cd3f87440d24afc5976190878c2",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SHD/seed_789/ckpt/epoch=226-step=5675.ckpt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SHD/seed_789/ckpt/last.ckpt",
+                      "size_bytes":  5459494,
+                      "sha256":  "f6b69531c858e1671e3574052e6b39d4bb905f12448f502c12283a12f93d6475",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SHD/seed_789/ckpt/last.ckpt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SHD/seed_789/completed.txt",
+                      "size_bytes":  47,
+                      "sha256":  "cf1703562174d900787a8f0ff56efdce4b6cd1d702cc6543e632df37f289ca25",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SHD/seed_789/completed.txt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SHD/seed_789/logs/mlp_snn/version_0/hparams.yaml",
+                      "size_bytes":  4016,
+                      "sha256":  "69e8499b3b6354505a6a16c6ecbc7acc3f52902e07e067b693f5ffa5b7f071d7",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SHD/seed_789/logs/mlp_snn/version_0/hparams.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SHD/seed_789/logs/mlp_snn/version_0/metrics.csv",
+                      "size_bytes":  46467,
+                      "sha256":  "983307e6a58974d1127d2e1c8495f01b1a88e3d3a8e997b0c5e4a1bed3970717",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SHD/seed_789/logs/mlp_snn/version_0/metrics.csv"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SHD/seed_789/out.log",
+                      "size_bytes":  114,
+                      "sha256":  "71cc4f0f18099b6629eb62c891471fd8e7bf2b05fefd768952d5519c049e9315",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SHD/seed_789/out.log"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SSC/seed_789/.hydra/config.yaml",
+                      "size_bytes":  3598,
+                      "sha256":  "2b451baa2af90eb641c174dee5520e2c2b4e696fd35d0e77ce6ce630a1da301f",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SSC/seed_789/.hydra/config.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SSC/seed_789/.hydra/hydra.yaml",
+                      "size_bytes":  4358,
+                      "sha256":  "fcaac5d0865d73ba4c845a1bd67621e8227c18f41a990cbc372843950764fd6e",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SSC/seed_789/.hydra/hydra.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SSC/seed_789/.hydra/overrides.yaml",
+                      "size_bytes":  503,
+                      "sha256":  "59273f361c130e321d2daf00bc46e0d4e438e00ca24a7ff9660cfcc58be55b0b",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SSC/seed_789/.hydra/overrides.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SSC/seed_789/COST_RESULTS.json",
+                      "size_bytes":  15673,
+                      "sha256":  "6300794f78e926436972040e9fd5b4df7de1a90b0ff99b0a0329ec0db1845b54",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SSC/seed_789/COST_RESULTS.json"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SSC/seed_789/COST_RESULTS.md",
+                      "size_bytes":  932,
+                      "sha256":  "d2c3d9857dc3ab9e30f3a1994499ba7e4deccfdcb6636611a53cc3d147ac8f8e",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SSC/seed_789/COST_RESULTS.md"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SSC/seed_789/FULL_RUN_CONFIG.json",
+                      "size_bytes":  4767,
+                      "sha256":  "aaaefbdbc8608b7d4706c56835f1645533ab9c4c9b77b790371dc048c2a42246",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SSC/seed_789/FULL_RUN_CONFIG.json"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SSC/seed_789/TRAINING_SUMMARY.md",
+                      "size_bytes":  3875,
+                      "sha256":  "a1a1a909fcd5bc9681341b0cd15ea95c955c6943c50319b455b8845eb25baa26",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SSC/seed_789/TRAINING_SUMMARY.md"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SSC/seed_789/ckpt/epoch=28-step=8526.ckpt",
+                      "size_bytes":  20323814,
+                      "sha256":  "c4d3c9ea92ce749c2690d56075850dcdf7d426257cad947a3777b85378bfe130",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SSC/seed_789/ckpt/epoch=28-step=8526.ckpt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SSC/seed_789/ckpt/last.ckpt",
+                      "size_bytes":  20323814,
+                      "sha256":  "ad3f67b51121f403275211a4273cf2915752920983b5648c260f080e77563ae4",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SSC/seed_789/ckpt/last.ckpt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SSC/seed_789/completed.txt",
+                      "size_bytes":  47,
+                      "sha256":  "cf1703562174d900787a8f0ff56efdce4b6cd1d702cc6543e632df37f289ca25",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SSC/seed_789/completed.txt"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SSC/seed_789/logs/mlp_snn/version_0/hparams.yaml",
+                      "size_bytes":  3956,
+                      "sha256":  "779caeedc493f56ab7c0b6bab15e4bd2506087c13e6c3115f8a41b4e072c6317",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SSC/seed_789/logs/mlp_snn/version_0/hparams.yaml"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SSC/seed_789/logs/mlp_snn/version_0/metrics.csv",
+                      "size_bytes":  24943,
+                      "sha256":  "3f1870ac7287dfdffcf6040d49036844f0c05410bc1d064521581771f49fcca5",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SSC/seed_789/logs/mlp_snn/version_0/metrics.csv"
+                  },
+                  {
+                      "source":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SSC/seed_789/out.log",
+                      "size_bytes":  114,
+                      "sha256":  "8379e2fac621161cf3a7b11044ec036041f2a598195687b5b891c5e40cf5f9f8",
+                      "destination":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/SSC/seed_789/out.log"
+                  },
+                  {
+                      "source":  "results/provenance/manuscript-v03-pc2-results-transfer-2026-12-13.json",
+                      "destination":  "results/provenance/manuscript-v03-pc2-results-transfer-2026-12-13.json",
+                      "size_bytes":  66561,
+                      "sha256":  "548b2ab207c0ffc3589e6aa90ae0c4ac47cba06523495fa50157f10493e86a25"
+                  }
+              ],
+    "left_at_source":  [
+                           {
+                               "path":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/ECG/seed_123/.hydra/config.yaml",
+                               "reason":  "verified identical to existing local reference"
+                           },
+                           {
+                               "path":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/ECG/seed_123/.hydra/hydra.yaml",
+                               "reason":  "verified identical to existing local reference"
+                           },
+                           {
+                               "path":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/ECG/seed_123/.hydra/overrides.yaml",
+                               "reason":  "verified identical to existing local reference"
+                           },
+                           {
+                               "path":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/ECG/seed_123/COST_RESULTS.json",
+                               "reason":  "verified identical to existing local reference"
+                           },
+                           {
+                               "path":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/ECG/seed_123/COST_RESULTS.md",
+                               "reason":  "verified identical to existing local reference"
+                           },
+                           {
+                               "path":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/ECG/seed_123/FULL_RUN_CONFIG.json",
+                               "reason":  "verified identical to existing local reference"
+                           },
+                           {
+                               "path":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/ECG/seed_123/TRAINING_SUMMARY.md",
+                               "reason":  "verified identical to existing local reference"
+                           },
+                           {
+                               "path":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/ECG/seed_123/TRANSFER_MANIFEST.json",
+                               "reason":  "verified identical to existing local reference"
+                           },
+                           {
+                               "path":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/ECG/seed_123/ckpt/epoch=351-step=3168.ckpt",
+                               "reason":  "verified identical to existing local reference"
+                           },
+                           {
+                               "path":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/ECG/seed_123/ckpt/last.ckpt",
+                               "reason":  "verified identical to existing local reference"
+                           },
+                           {
+                               "path":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/ECG/seed_123/completed.txt",
+                               "reason":  "verified identical to existing local reference"
+                           },
+                           {
+                               "path":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/ECG/seed_123/logs/mlp_snn/version_0/hparams.yaml",
+                               "reason":  "verified identical to existing local reference"
+                           },
+                           {
+                               "path":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/ECG/seed_123/logs/mlp_snn/version_0/metrics.csv",
+                               "reason":  "verified identical to existing local reference"
+                           },
+                           {
+                               "path":  "results/experiments/manuscript_v03_main_v1/SE_adLIF/ECG/seed_123/out.log",
+                               "reason":  "verified identical to existing local reference"
+                           }
+                       ],
+    "source_removal_verified_at":  "2026-12-13T07:13:38.4789630+03:30"
+}

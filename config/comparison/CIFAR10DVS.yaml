@@ -1,0 +1,26 @@
+# @package _global_
+defaults:
+  - common
+  - _self_
+
+paper_baseline_dataset: CIFAR10DVS
+loss_agg: mean_membrane_potentials
+c: ${paper_baseline.datasets.CIFAR10DVS.reference_architecture.c}
+paper_baseline:
+  datasets:
+    # Local pilot choices for this new domain, with common settings inherited.
+    CIFAR10DVS:
+      lr: 0.003
+      batch_size: 128
+      n_epochs: 40
+      spatial_size: 32
+      frames: 48
+      duration_us: 1300000
+      input_size: 2048
+      reference_architecture:
+        neurons_per_layer: 360
+        q: 120
+        c: 0.4
+        tau_u_range: [5, 25]
+        tau_w_range: [60, 300]
+        output_tau: 15
