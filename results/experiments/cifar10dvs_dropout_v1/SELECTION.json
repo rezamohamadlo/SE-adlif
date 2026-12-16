@@ -1,0 +1,186 @@
+{
+  "manifest_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+  "ranking": [
+    {
+      "dropout": 0.35,
+      "mean_gain_pp": 0.5740741888682047,
+      "mean_validation_ce": 3.999124050140381
+    },
+    {
+      "dropout": 0.25,
+      "mean_gain_pp": 0.46296318372090656,
+      "mean_validation_ce": 4.147016525268555
+    },
+    {
+      "dropout": 0.45,
+      "mean_gain_pp": -0.12962917486826578,
+      "mean_validation_ce": 3.4559195836385093
+    }
+  ],
+  "records": [
+    {
+      "best_checkpoint": "results/experiments/cifar10dvs_dropout_v1/screen/dropout_25/SE_adLIF/CIFAR10DVS/seed_42/ckpt/epoch=32-step=1881.ckpt",
+      "dropout": 0.25,
+      "hashes": {
+        "FULL_RUN_CONFIG.json": "104ad76ee28bdcac831c2a875f327e36ae3602364ff8958f8aacd3778de1c5f0",
+        "LAUNCH_ENVIRONMENTS.json": "a6d9ffdc09d742ff4d44bce56838b0fc4915c7fb09aaf7eefe093c5d03b9b169",
+        "best_checkpoint": "6bec361081b4380b47a0b5f9a24c5b4cf64471dd9480951718a582afc37fef0f",
+        "last_checkpoint": "303e9c2dc7eac6bccbc866734d96ab18a940dca99b845095b5811fd25cd78264",
+        "logs/mlp_snn/version_0/metrics.csv": "49bcd86c8e9c9a66ae5fdade38a1c38f5759614162f17ed00ca4f69abe39389c"
+      },
+      "manifest_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+      "phase": "screen",
+      "seed": 42,
+      "selected_epoch": 32,
+      "source_files_sha256": "0938acf9e249f26d7db77217da8b0b23ad287ac7ad3b4e9e7553755f4f1d6083",
+      "validation_accuracy": 0.3766666650772095,
+      "validation_ce": 4.198884963989258
+    },
+    {
+      "best_checkpoint": "results/experiments/cifar10dvs_dropout_v1/screen/dropout_25/SE_adLIF/CIFAR10DVS/seed_123/ckpt/epoch=29-step=1710.ckpt",
+      "dropout": 0.25,
+      "hashes": {
+        "FULL_RUN_CONFIG.json": "1564ec698944cd194fc2aa7e5e986c0685bfec00f18f006b58bbf916c6a655f5",
+        "LAUNCH_ENVIRONMENTS.json": "f9e19f238633d4b41d186733b6e386ca3df8308e61da803df805140a1ded08f6",
+        "best_checkpoint": "23eae5dff55066ef7634a7c0f5c2e29b55a81d0f73f03de296b448f591db9405",
+        "last_checkpoint": "0793c510195cb53bde5de825aff7f2c9b96e32ab501e0e6a12ca18daa5ea06b6",
+        "logs/mlp_snn/version_0/metrics.csv": "0409fec234ad82b418e2faab03076fbd602ec8a6d99766d0bf0e8ece8239d76b"
+      },
+      "manifest_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+      "phase": "screen",
+      "seed": 123,
+      "selected_epoch": 29,
+      "source_files_sha256": "0938acf9e249f26d7db77217da8b0b23ad287ac7ad3b4e9e7553755f4f1d6083",
+      "validation_accuracy": 0.36722221970558167,
+      "validation_ce": 4.233445167541504
+    },
+    {
+      "best_checkpoint": "results/experiments/cifar10dvs_dropout_v1/screen/dropout_25/SE_adLIF/CIFAR10DVS/seed_456/ckpt/epoch=31-step=1824.ckpt",
+      "dropout": 0.25,
+      "hashes": {
+        "FULL_RUN_CONFIG.json": "860b18bf039101f1b1e090633525ab0cb08bb184f8c2fd69b48db0568a639ab2",
+        "LAUNCH_ENVIRONMENTS.json": "f9e19f238633d4b41d186733b6e386ca3df8308e61da803df805140a1ded08f6",
+        "best_checkpoint": "1c47dc176a21b1262ee8cfcc0e17398a61eb7461a72549dc1334d1e99aad2e21",
+        "last_checkpoint": "f3fe08f5574ac6f8e436561f2a7bc8d843ef8bba2b7a181f32032eb79a7644f1",
+        "logs/mlp_snn/version_0/metrics.csv": "0ba6123e33d07980ec8561f36e6a29808242d81a137f07f6b1bde00594acfb5d"
+      },
+      "manifest_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+      "phase": "screen",
+      "seed": 456,
+      "selected_epoch": 31,
+      "source_files_sha256": "0938acf9e249f26d7db77217da8b0b23ad287ac7ad3b4e9e7553755f4f1d6083",
+      "validation_accuracy": 0.37166666984558105,
+      "validation_ce": 4.008719444274902
+    },
+    {
+      "best_checkpoint": "results/experiments/cifar10dvs_dropout_v1/screen/dropout_35/SE_adLIF/CIFAR10DVS/seed_42/ckpt/epoch=29-step=1710.ckpt",
+      "dropout": 0.35,
+      "hashes": {
+        "FULL_RUN_CONFIG.json": "46d208668adea45f25d2b78a502bf2548862cddc9d5c40c1699565302a55bd53",
+        "LAUNCH_ENVIRONMENTS.json": "a6d9ffdc09d742ff4d44bce56838b0fc4915c7fb09aaf7eefe093c5d03b9b169",
+        "best_checkpoint": "1792e8310ad05ff2d2199d27c9e0b0bb922a143bc0c118788d9c43eaa4a286a8",
+        "last_checkpoint": "9158e36996bee4abb49ffb2a61664faf7c7abab1ed1bd7b45f96ee23224223d3",
+        "logs/mlp_snn/version_0/metrics.csv": "c17ad8c14cfa262ec6b28cdf033fb6d61945d25a9b2c0309c2d0908675092abd"
+      },
+      "manifest_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+      "phase": "screen",
+      "seed": 42,
+      "selected_epoch": 29,
+      "source_files_sha256": "0938acf9e249f26d7db77217da8b0b23ad287ac7ad3b4e9e7553755f4f1d6083",
+      "validation_accuracy": 0.3627777695655823,
+      "validation_ce": 4.138956069946289
+    },
+    {
+      "best_checkpoint": "results/experiments/cifar10dvs_dropout_v1/screen/dropout_35/SE_adLIF/CIFAR10DVS/seed_123/ckpt/epoch=33-step=1938.ckpt",
+      "dropout": 0.35,
+      "hashes": {
+        "FULL_RUN_CONFIG.json": "b8b8fef178e9e6a76f637978bf8ef210552578137d7b1122cd5159c61de2b98f",
+        "LAUNCH_ENVIRONMENTS.json": "f9e19f238633d4b41d186733b6e386ca3df8308e61da803df805140a1ded08f6",
+        "best_checkpoint": "079582199e63f60384bba910aeb66ad64ee9e1d196316362d7531f0bb4790929",
+        "last_checkpoint": "5cccbdefd7b9e59583dd1e27e53244e814449fd729721fab56666fe1df117d6a",
+        "logs/mlp_snn/version_0/metrics.csv": "bb02bb48f32b82ac3b3f7c5901fbf4d2215ebb6e71b3e21b82bc752b8b013fae"
+      },
+      "manifest_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+      "phase": "screen",
+      "seed": 123,
+      "selected_epoch": 33,
+      "source_files_sha256": "0938acf9e249f26d7db77217da8b0b23ad287ac7ad3b4e9e7553755f4f1d6083",
+      "validation_accuracy": 0.37166666984558105,
+      "validation_ce": 4.457369804382324
+    },
+    {
+      "best_checkpoint": "results/experiments/cifar10dvs_dropout_v1/screen/dropout_35/SE_adLIF/CIFAR10DVS/seed_456/ckpt/epoch=21-step=1254.ckpt",
+      "dropout": 0.35,
+      "hashes": {
+        "FULL_RUN_CONFIG.json": "6e2b2c4b3956ede5463118d901953b810e542f132babf855d507281d1bab93e2",
+        "LAUNCH_ENVIRONMENTS.json": "f9e19f238633d4b41d186733b6e386ca3df8308e61da803df805140a1ded08f6",
+        "best_checkpoint": "66fbebaaed82541a542dc93169c2172deab930e6d280e6584d2657176360d21c",
+        "last_checkpoint": "8702e7328367a5d9b302730a88a84a5a6cbd57aa0ceabb19c318644d791b0f5c",
+        "logs/mlp_snn/version_0/metrics.csv": "e0f4488a1106049a9c63a5400f248df3a2863fedfebd4606b5bb0b55a0bac4a8"
+      },
+      "manifest_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+      "phase": "screen",
+      "seed": 456,
+      "selected_epoch": 21,
+      "source_files_sha256": "0938acf9e249f26d7db77217da8b0b23ad287ac7ad3b4e9e7553755f4f1d6083",
+      "validation_accuracy": 0.3844444453716278,
+      "validation_ce": 3.4010462760925293
+    },
+    {
+      "best_checkpoint": "results/experiments/cifar10dvs_dropout_v1/screen/dropout_45/SE_adLIF/CIFAR10DVS/seed_42/ckpt/epoch=37-step=2166.ckpt",
+      "dropout": 0.45,
+      "hashes": {
+        "FULL_RUN_CONFIG.json": "78f30b7b6509a005bea4bec5162adad2312759523f148de594c3d7e87267d5c9",
+        "LAUNCH_ENVIRONMENTS.json": "a6d9ffdc09d742ff4d44bce56838b0fc4915c7fb09aaf7eefe093c5d03b9b169",
+        "best_checkpoint": "c3f5cb2381a07a88b6513cdf52352c7597bc2db5bc2a21b9f5758bf32a3b3d97",
+        "last_checkpoint": "e9f5f2335dece33df580adce09231c57511f372a609346dfd45221ef3f8b0ed9",
+        "logs/mlp_snn/version_0/metrics.csv": "2ae1e503ce194845db2bcb427c429c376732f3af7f39f80361418bc04871c691"
+      },
+      "manifest_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+      "phase": "screen",
+      "seed": 42,
+      "selected_epoch": 37,
+      "source_files_sha256": "0938acf9e249f26d7db77217da8b0b23ad287ac7ad3b4e9e7553755f4f1d6083",
+      "validation_accuracy": 0.36722221970558167,
+      "validation_ce": 4.507737636566162
+    },
+    {
+      "best_checkpoint": "results/experiments/cifar10dvs_dropout_v1/screen/dropout_45/SE_adLIF/CIFAR10DVS/seed_123/ckpt/epoch=13-step=798.ckpt",
+      "dropout": 0.45,
+      "hashes": {
+        "FULL_RUN_CONFIG.json": "4c60b532da5c63f008844182b9e81871c3ee685b98021efa78ce2789334cb5b2",
+        "LAUNCH_ENVIRONMENTS.json": "f9e19f238633d4b41d186733b6e386ca3df8308e61da803df805140a1ded08f6",
+        "best_checkpoint": "408f297d7e043a04fd55b5a8b211c1749b2633ab6e5e6aa6a97dec2deac5b568",
+        "last_checkpoint": "9b4341bad6a4ed0cb5918d2a4445a1e1c1e8d95fc92d362430a40a2aaa42ff6c",
+        "logs/mlp_snn/version_0/metrics.csv": "cda22bdd3ff0e50c020f85674c4b579e3b6c948726b85c4c93125a7cfed9d745"
+      },
+      "manifest_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+      "phase": "screen",
+      "seed": 123,
+      "selected_epoch": 13,
+      "source_files_sha256": "0938acf9e249f26d7db77217da8b0b23ad287ac7ad3b4e9e7553755f4f1d6083",
+      "validation_accuracy": 0.3633333444595337,
+      "validation_ce": 2.3008859157562256
+    },
+    {
+      "best_checkpoint": "results/experiments/cifar10dvs_dropout_v1/screen/dropout_45/SE_adLIF/CIFAR10DVS/seed_456/ckpt/epoch=24-step=1425.ckpt",
+      "dropout": 0.45,
+      "hashes": {
+        "FULL_RUN_CONFIG.json": "de8040c57947eeb6bd425837169b6ed1555a3f32c89e5ec1d8c8a6de5567b4f3",
+        "LAUNCH_ENVIRONMENTS.json": "f9e19f238633d4b41d186733b6e386ca3df8308e61da803df805140a1ded08f6",
+        "best_checkpoint": "a9a9fc8251701c242671061fa26c3838d809d6fe3052168337b5483980858454",
+        "last_checkpoint": "618bceebaba4727bff0494df5c31b2db8f46854223deb3ec72f1935bc23d10fc",
+        "logs/mlp_snn/version_0/metrics.csv": "1e58261e2717171d35a644612a3492ed5e8021c6c50477f12eaaf34d444e6b1a"
+      },
+      "manifest_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+      "phase": "screen",
+      "seed": 456,
+      "selected_epoch": 24,
+      "source_files_sha256": "0938acf9e249f26d7db77217da8b0b23ad287ac7ad3b4e9e7553755f4f1d6083",
+      "validation_accuracy": 0.36722221970558167,
+      "validation_ce": 3.5591351985931396
+    }
+  ],
+  "study": "cifar10dvs_dropout_v1",
+  "winner": 0.35
+}
