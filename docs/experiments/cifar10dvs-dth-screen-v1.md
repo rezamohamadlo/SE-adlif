@@ -10,7 +10,13 @@
 | ۲ | دو کانولوشن با گام ۲ | هموارسازی برچسب |
 | ۳ | دو کانولوشن و تجمیع بیشینه | کاهش کسینوسی و هموارسازی برچسب |
 
-رایانه‌ها هم‌زمان می‌توانند کار کنند و هر رایانه دو اجرا را به‌ترتیب انجام می‌دهد. خط مربوط به هر رایانه در `command.txt` آمده است. رایانهٔ ۱ از `.venv` و رایانه‌های ۲ و ۳ از `.ven` استفاده می‌کنند. برای پیش‌بررسی، گزینهٔ `--check-only` را به فرمان همان رایانه اضافه کنید. یک ساعت برای اجرای دو کار پیاپی در هر رایانه در نظر بگیرید. زمان اجرا به هزینهٔ کانولوشن و سخت‌افزار وابسته است. [فرمان‌ها](../../command.txt)
+رایانه‌ها هم‌زمان می‌توانند کار کنند و هر رایانه دو اجرا را به‌ترتیب انجام می‌دهد. رایانهٔ ۱ از `.venv` و رایانه‌های ۲ و ۳ از `.ven` استفاده می‌کنند. برای پیش‌بررسی، گزینهٔ `--check-only` را به فرمان همان رایانه اضافه کنید.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.run_cifar10dvs_dth_screen --pc 1
+.\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_dth_screen --pc 2
+.\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_dth_screen --pc 3
+```
 
 سه ورودی کانولوشنی با کرنل ۳ در ۳ و فعال‌ساز `ReLU` روی هر فریم جداگانه اعمال می‌شوند. ساختار تک‌لایه هشت کانال ۱۶ در ۱۶ می‌دهد. دو ساختار دیگر ۳۲ کانال ۸ در ۸ می‌دهند. هر سه، ۲۰۴۸ ویژگی در هر گام به لایهٔ اول `DTH` تحویل می‌دهند. کاهش کسینوسی از همان نرخ یادگیری آغازین `0.003` تا `0.0003` است. هموارسازی برچسب `0.1` فقط در زیان آموزش اعمال می‌شود.
 
@@ -28,4 +34,36 @@ results/experiments/cifar10dvs_dth_screen_v1/<configuration>/DTH_SE_adLIF/CIFAR1
 
 ```powershell
 .\.venv\Scripts\python.exe -m scripts.run_cifar10dvs_dth_screen --report-only
+```
+
+## تکرار تنظیم تجمیع بیشینه روی بذر ۴۲
+
+تکرار از مقداردهی اولیهٔ تازه آغاز می‌شود. معماری کانولوشنی با تجمیع بیشینه، ورودی دودویی، جابه‌جایی دوپیکسلی، تقسیم داده و بودجهٔ ۴۰ دوره از اجرای منتخب بذر `123` به ارث می‌رسند. معیار مقایسه بهترین دقت اعتبارسنجی در برابر مرجع هم‌بذر ۴۸٫۲۸٪ است. اجرای منتخب بذر `123` به ۵۷٫۳۹٪ رسیده بود. ارزیابی به اعتبارسنجی محدود است. [نتیجهٔ بذر ۱۲۳](../../results/experiments/cifar10dvs_dth_screen_v1/pooled/DTH_SE_adLIF/CIFAR10DVS/seed_123/SPATIAL_SHIFT_RESULT.json) · [مرجع بذر ۴۲](../../results/experiments/cifar10dvs_spatial_shift_models_v1/DTH_SE_adLIF/CIFAR10DVS/seed_42/SPATIAL_SHIFT_RESULT.json)
+
+فرمان تکرار از ریشهٔ مخزن روی رایانهٔ ۱ اجرا می‌شود. گزینهٔ `--check-only` تطابق پیکربندی و داده را بررسی می‌کند. خروجی در `results/experiments/cifar10dvs_dth_pooled_confirmation_v1/DTH_SE_adLIF/CIFAR10DVS/seed_42/` قرار می‌گیرد.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.run_cifar10dvs_dth_pooled_confirmation
+```
+
+آزمون جداگانهٔ هر دو چک‌پوینت منتخب اعتبارسنجی روی همان ۱۰۰۰ ضبط قبلی با استنتاج معمول انجام می‌شود. نتایج آزمون اکتشافی‌اند. فرمان آزمون روی رایانهٔ ۱ اجرا می‌شود و جدول دقت آموزش، اعتبارسنجی و آزمون را در `results/experiments/cifar10dvs_dth_pooled_test_v1/SUMMARY.md` ذخیره می‌کند.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.test_cifar10dvs_dth_pooled
+```
+
+## پایلوت حذف تصادفی کانال در ورودی کانولوشنی
+
+پایلوت محلی برای `DTH` با تجمیع بیشینه و بذر `123` از مقداردهی اولیهٔ تازه آغاز می‌شود. در آموزش، پس از کانولوشن اول و فعال‌ساز `ReLU`، هر کانال با احتمال `0.1` حذف می‌شود. ماسک هر ضبط در همهٔ فریم‌ها و موقعیت‌های مکانی مشترک است. بهترین دقت اعتبارسنجی در بودجهٔ ۴۰ دوره با مقدار ۵۷٫۳۹٪ از اجرای مرجع هم‌بذر مقایسه می‌شود. [نتیجهٔ مرجع](../../results/experiments/cifar10dvs_dth_screen_v1/pooled/DTH_SE_adLIF/CIFAR10DVS/seed_123/SPATIAL_SHIFT_RESULT.json)
+
+فرمان پایلوت از ریشهٔ مخزن روی رایانهٔ ۱ اجرا می‌شود. گزینهٔ `--check-only` پیکربندی و کش را بررسی می‌کند. خروجی در `results/experiments/cifar10dvs_dth_channel_dropout_v1/DTH_SE_adLIF/CIFAR10DVS/seed_123/` قرار می‌گیرد.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.run_cifar10dvs_dth_channel_dropout
+```
+
+تکرار بذر `42` همان تنظیم حذف تصادفی کانال را از مقداردهی اولیهٔ تازه در ۴۰ دوره اجرا کرد. بهترین دقت اعتبارسنجی ۵۵٫۵۶٪ بود، ۱٫۷۸ واحد درصد کمتر از مرجع هم‌بذر. [نتیجهٔ تکرار روی بذر ۴۲](../../results/experiments/cifar10dvs_dth_channel_dropout_confirmation_v1/DTH_SE_adLIF/CIFAR10DVS/seed_42/SPATIAL_SHIFT_RESULT.json) · [شاهد مرجع بذر ۴۲](../../results/experiments/cifar10dvs_dth_pooled_confirmation_v1/DTH_SE_adLIF/CIFAR10DVS/seed_42/SPATIAL_SHIFT_RESULT.json)
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.run_cifar10dvs_dth_channel_dropout_confirmation
 ```
