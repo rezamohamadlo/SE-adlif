@@ -1,0 +1,30 @@
+{
+  "baseline_validation_accuracy": 0.36944442987442017,
+  "best_checkpoint": "results/experiments/cifar10dvs_weight_decay_v1/SE_adLIF/CIFAR10DVS/seed_123/ckpt/epoch=0-step=57.ckpt",
+  "hashes": {
+    "FULL_RUN_CONFIG.json": "cdf8b731dd4e7bcac64cf8c4e8251a70350dbb650c6f6e2e136dd49305f54fb1",
+    "LAUNCH_ENVIRONMENTS.json": "ed04977eef1a09b8ae2d76dcde9f04930bf0cba0339fe7e2eb10ffa58df58b30",
+    "best_checkpoint": "d46395fc1df03a024602e38147d8a284e136bd43481c71b9261bed6407ea26f2",
+    "last_checkpoint": "6aa6666b12436966510a82d320da62a4bf85a2a487e1fc2570c0971f42abc59c",
+    "logs/mlp_snn/version_0/metrics.csv": "b5e9b03c17dda195b7310826980a1d20aed7e788f0fd6860f635135ad42a5d7d"
+  },
+  "manifest_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+  "max_shift": 2,
+  "seed": 123,
+  "selected_epoch": 0,
+  "spatial_reference": {
+    "path": "results/experiments/cifar10dvs_spatial_shift_v1/SE_adLIF/CIFAR10DVS/seed_123/SPATIAL_SHIFT_RESULT.json",
+    "sha256": "857f37da5ac5160151745f0cb87cc1fb69491ffcbdaa1abf5f81c4a8347eea93",
+    "validation_accuracy": 0.47777777910232544
+  },
+  "study": "cifar10dvs_weight_decay_v1",
+  "validation_accuracy": 0.10000000149011612,
+  "validation_ce": 2.302598237991333,
+  "weight_decay": 0.0001,
+  "weight_decay_parameters": [
+    "l1.weight",
+    "l1.recurrent",
+    "l2.weight",
+    "l2.recurrent"
+  ]
+}
