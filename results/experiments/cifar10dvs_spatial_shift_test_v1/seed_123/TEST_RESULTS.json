@@ -1,0 +1,31 @@
+{
+  "frozen_run": {
+    "baseline_checkpoint_sha256": "7df7cbf09a77d287d157d640021da752d578c734cc7535786a5584b4c8500be2",
+    "baseline_test_accuracy": 0.3440000116825104,
+    "checkpoint": "results/experiments/cifar10dvs_spatial_shift_v1/SE_adLIF/CIFAR10DVS/seed_123/ckpt/epoch=39-step=2280.ckpt",
+    "checkpoint_sha256": "1fc3dcf02862d4e0c5c3ebe87528db37a95b46ced9c2a3d8758db0f55ba5375e",
+    "seed": 123,
+    "selected_epoch": 39,
+    "test_dataset": {
+      "_target_": "datasets.cifar10dvs.CIFAR10DVSLDM",
+      "batch_size": 128,
+      "data_path": "data/CIFAR10DVS",
+      "duration_us": 1300000,
+      "frames": 48,
+      "manifest_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+      "num_classes": 10,
+      "num_workers": 0,
+      "spatial_size": 32,
+      "split_seed": 42
+    },
+    "training_accuracy": 0.597777783870697,
+    "validation_accuracy": 0.47777777910232544,
+    "validation_record": "results/experiments/cifar10dvs_spatial_shift_v1/SE_adLIF/CIFAR10DVS/seed_123/SPATIAL_SHIFT_RESULT.json",
+    "validation_record_sha256": "857f37da5ac5160151745f0cb87cc1fb69491ffcbdaa1abf5f81c4a8347eea93"
+  },
+  "metrics": {
+    "test_acc": 0.4480000138282776,
+    "test_loss": 1.643755316734314
+  },
+  "plan_sha256": "364baaf31262258c4ba85378c2fb4bba81092b3c7de6c94dda832a63567db25a"
+}
