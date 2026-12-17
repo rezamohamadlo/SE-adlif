@@ -498,6 +498,13 @@ actually verified and any material limitations.
   underlying metrics. Keep best checkpoints needed for evaluation and last
   checkpoints needed for resume. Large weights and raw metrics may remain local
   or in external storage; retain enough provenance to audit reported results.
+- Use Git as the default for transferring every project file suitable for
+  version control between PCs, including launchers, `command.txt`, configs,
+  documentation, reports and small result or provenance records. Include those
+  files in the requested push so the other PCs can pull the same commit.
+  Use manual transfers only for required files kept outside Git, such as
+  checkpoints, datasets, caches and raw logs. Preserve their repository-relative
+  paths and verify hashes where recorded.
 - Keep `.venv`, datasets, preprocessing caches, verbose logs, weights, locks and
   generated launcher configs out of Git according to `.gitignore`. Generated
   `trial.yaml` is rebuilt from the manifest; ignoring it does not untrack an
