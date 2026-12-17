@@ -1,0 +1,243 @@
+{
+  "alpha": 5.0,
+  "batch_size": 128,
+  "c": 0.4,
+  "cachedir": "data/cache",
+  "cifar10dvs_pilot_source_sha256": "f5b5310eff96c55e7e1a99494d45fe9333ccac677fca41b720360d9a8989dbf9",
+  "ckpt_path": null,
+  "datadir": "data",
+  "dataset": {
+    "_target_": "datasets.cifar10dvs_spatial_shift.SpatialShiftCIFAR10DVS",
+    "augmentation_seed": 42,
+    "batch_size": 128,
+    "data_path": "data/CIFAR10DVS",
+    "duration_us": 1300000,
+    "frames": 48,
+    "manifest_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+    "max_shift": 2,
+    "num_classes": 10,
+    "num_workers": 0,
+    "spatial_size": 32,
+    "split_seed": 42
+  },
+  "device": "cuda:0",
+  "dropout": 0.15,
+  "dt": 1.0,
+  "early_stopping": false,
+  "early_stopping_min_delta": 0.001,
+  "early_stopping_patience": 50,
+  "evaluation_protocol": "cifar10dvs_spatial_shift_models_v1",
+  "exp_name": "CIFAR10DVS_MT_SE_adLIF",
+  "factor": 0.9,
+  "gradient_clip_val": 1.5,
+  "init_ckpt_path": null,
+  "l1": {
+    "alpha": 5.0,
+    "c": 0.4,
+    "cell": "mt_se_adlif",
+    "dt": 1.0,
+    "input_size": 2048,
+    "n_neurons": 360,
+    "q": 120,
+    "tau_u_range": [
+      5,
+      25
+    ],
+    "tau_w_range": [
+      60,
+      300
+    ],
+    "tau_w_slow_range": [
+      300,
+      600
+    ]
+  },
+  "l2": {
+    "alpha": 5.0,
+    "c": 0.4,
+    "cell": "mt_se_adlif",
+    "dt": 1.0,
+    "input_size": 360,
+    "n_neurons": 360,
+    "q": 120,
+    "tau_u_range": [
+      5,
+      25
+    ],
+    "tau_w_range": [
+      60,
+      300
+    ],
+    "tau_w_slow_range": [
+      300,
+      600
+    ]
+  },
+  "l_out": {
+    "dt": 1.0,
+    "input_size": 360,
+    "n_neurons": 10,
+    "tau_u_range": [
+      15,
+      15
+    ]
+  },
+  "launcher_logdir": "results/experiments/cifar10dvs_spatial_shift_models_v1",
+  "launcher_script": "scripts/run_cifar10dvs_spatial_shift_models.py",
+  "logdir": "results/experiments/cifar10dvs_spatial_shift_models_v1/MT_SE_adLIF/CIFAR10DVS/seed_42",
+  "loss_agg": "mean_membrane_potentials",
+  "lr": 0.003,
+  "model_variant": "MT_SE_adLIF",
+  "n_epochs": 40,
+  "paper_baseline": {
+    "common": {
+      "adam_betas": [
+        0.9,
+        0.999
+      ],
+      "adam_eps": 1e-08,
+      "alpha": 5.0,
+      "dropout": 0.15,
+      "dt": 1.0,
+      "gradient_clip_val": 1.5,
+      "lr_optimizer": "Adam",
+      "tracking_metric": "val_acc",
+      "tracking_mode": "max"
+    },
+    "datasets": {
+      "CIFAR10DVS": {
+        "batch_size": 128,
+        "duration_us": 1300000,
+        "frames": 48,
+        "input_size": 2048,
+        "lr": 0.003,
+        "n_epochs": 40,
+        "reference_architecture": {
+          "c": 0.4,
+          "neurons_per_layer": 360,
+          "output_tau": 15,
+          "q": 120,
+          "tau_u_range": [
+            5,
+            25
+          ],
+          "tau_w_range": [
+            60,
+            300
+          ]
+        },
+        "spatial_size": 32
+      },
+      "ECG": {
+        "batch_size": 64,
+        "lr": 0.01,
+        "n_epochs": 400,
+        "reference_architecture": {
+          "c": 0.2,
+          "layers": 2,
+          "neurons_per_layer": 36,
+          "output_tau": 3,
+          "q": 120,
+          "tau_u_range": [
+            5,
+            25
+          ],
+          "tau_w_range": [
+            60,
+            300
+          ]
+        },
+        "valid_fraction": 0.05
+      },
+      "SHD": {
+        "batch_size": 256,
+        "ignore_first_timesteps": 10,
+        "lr": 0.01,
+        "n_epochs": 300,
+        "pad_to_min_size": 250,
+        "reference_architecture": {
+          "c": 0.4,
+          "layers": 2,
+          "neurons_per_layer": 360,
+          "output_tau": 15,
+          "q": 120,
+          "tau_u_range": [
+            5,
+            25
+          ],
+          "tau_w_range": [
+            60,
+            300
+          ]
+        },
+        "report_label": "SHD*",
+        "spatial_factor": 0.2,
+        "time_factor": 0.001,
+        "validate_on": 0.2,
+        "window_size": 4
+      },
+      "SSC": {
+        "batch_size": 256,
+        "ignore_first_timesteps": 10,
+        "lr": 0.006,
+        "n_epochs": 40,
+        "pad_to_min_size": 300,
+        "reference_architecture": {
+          "c": 0.4,
+          "layers": 2,
+          "neurons_per_layer": 720,
+          "output_tau": 15,
+          "q": 120,
+          "tau_u_range": [
+            5,
+            25
+          ],
+          "tau_w_range": [
+            60,
+            300
+          ]
+        },
+        "spatial_factor": 0.2,
+        "time_factor": 0.001,
+        "validation": "official",
+        "window_size": 4
+      }
+    },
+    "reproduction_policy": {
+      "cache_namespace": "controlled_v2",
+      "early_stopping": false,
+      "factor": 0.9,
+      "num_workers": 0,
+      "patience": 9999,
+      "scheduler": "plateau",
+      "split_seed": 42,
+      "training_seeds": [
+        42,
+        123,
+        456
+      ]
+    },
+    "source": {
+      "document": "reference_paper.pdf",
+      "doi": "10.1038/s41467-025-60878-z",
+      "locations": "Table 7 (page 35); training/preprocessing methods (pages 28-29)"
+    },
+    "version": "paper_classification_v1"
+  },
+  "paper_baseline_dataset": "CIFAR10DVS",
+  "paper_baseline_deviations": [
+    "model_variant=MT_SE_adLIF",
+    "train-only spatial shifts up to two pixels with zero fill",
+    "test disabled"
+  ],
+  "paper_baseline_version": "paper_classification_v1",
+  "patience": 9999,
+  "random_seed": 42,
+  "run_mode": "ours",
+  "run_test": false,
+  "scheduler": "plateau",
+  "scheduler_min_lr": 0.0,
+  "tracking_metric": "val_acc",
+  "tracking_mode": "max",
+  "two_layers": true
+}
