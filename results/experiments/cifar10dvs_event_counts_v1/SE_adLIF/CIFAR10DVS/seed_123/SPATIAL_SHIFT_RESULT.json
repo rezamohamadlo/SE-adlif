@@ -1,0 +1,25 @@
+{
+  "baseline_validation_accuracy": 0.36944442987442017,
+  "best_checkpoint": "results/experiments/cifar10dvs_event_counts_v1/SE_adLIF/CIFAR10DVS/seed_123/ckpt/epoch=39-step=2280.ckpt",
+  "binary_reference": {
+    "path": "results/experiments/cifar10dvs_spatial_shift_v1/SE_adLIF/CIFAR10DVS/seed_123/SPATIAL_SHIFT_RESULT.json",
+    "sha256": "857f37da5ac5160151745f0cb87cc1fb69491ffcbdaa1abf5f81c4a8347eea93",
+    "validation_accuracy": 0.47777777910232544
+  },
+  "count_manifest_sha256": "dd9613c4d765546212a0b6a489870385efbfe200114cb8a59b8114821c0dc0ac",
+  "hashes": {
+    "FULL_RUN_CONFIG.json": "fc3774568f8927311b4e3bead1ede2a235bf7163d6e4af5555b7955713429c9f",
+    "LAUNCH_ENVIRONMENTS.json": "6543134b604b16c24574f987da0fbc33992938f96e8c59a1bdbf0be7496f0771",
+    "best_checkpoint": "c48a6f7dcbbbd2c938f2eb8bcb74790917043e96c30823ac1658e32ec4f72c64",
+    "last_checkpoint": "c48a6f7dcbbbd2c938f2eb8bcb74790917043e96c30823ac1658e32ec4f72c64",
+    "logs/mlp_snn/version_0/metrics.csv": "2536535283774407ac74fa4a4c056e364fa8142549c763a56543831d3d0b5514"
+  },
+  "input_encoding": "log2_one_plus_event_count_v1",
+  "manifest_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+  "max_shift": 2,
+  "seed": 123,
+  "selected_epoch": 39,
+  "study": "cifar10dvs_event_counts_v1",
+  "validation_accuracy": 0.48944443464279175,
+  "validation_ce": 1.492917537689209
+}
