@@ -47,5 +47,14 @@
     "deviation": "Train-only label smoothing epsilon 0.05 on the constant-LR AdamW stem decay 0.02 recipe; ordinary hard-label CE and accuracy on validation; 40 epochs",
     "rationale": "The fixed-LR 0.02 recipe beat both the lighter and stronger decay and the late LR drop. Test a small target-softening intervention because late validation CE fluctuated around and sometimes above its earlier minimum. Earlier epsilon 0.1 smoothing used the stem-free model, with or without cosine decay; this is a distinct interaction on the leading pooled recipe.",
     "estimate_minutes": 13
+  },
+  "adamw_stem_002_ls0075": {
+    "optimization": {
+      "stem_weight_decay": 0.02
+    },
+    "label_smoothing": 0.075,
+    "deviation": "Train-only label smoothing epsilon 0.075 on the constant-LR AdamW stem decay 0.02 recipe; ordinary hard-label CE and accuracy on validation; 40 epochs",
+    "rationale": "Epsilon 0.05 improved peak accuracy by one validation recording and lowered selected-epoch hard-label validation CE from 1.2675 to 1.2252. Its best accuracy was at epoch 40. Try a modestly stronger smoothing dose on otherwise identical settings.",
+    "estimate_minutes": 13
   }
 }
