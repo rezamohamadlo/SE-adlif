@@ -40,7 +40,7 @@ AFFINE_VARIANTS = {
     'rotate_scale10': (10.0, 0.1),
 }
 SURFACE_VARIANTS = {'surface50': 0.5}
-MIXUP_VARIANTS = {'mixup02': 0.2}
+MIXUP_VARIANTS = {'mixup02': 0.2, 'mixup01': 0.1}
 VARIANTS = {**AFFINE_VARIANTS, **SURFACE_VARIANTS, **MIXUP_VARIANTS}
 METADATA = {'logdir', 'launcher_logdir', 'launcher_script', 'evaluation_protocol',
             'paper_baseline_deviations', 'cifar10dvs_pilot_source_sha256',
