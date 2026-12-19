@@ -14,7 +14,8 @@
 | Candidate | Status | Scientific configuration | Validation accuracy | Rationale |
 |---|---|---|---:|---|
 | rotate10 | Completed and verified | [Full resolved config](rotate10/DTH_SE_adLIF/CIFAR10DVS/seed_123/FULL_RUN_CONFIG.json), `c01815f345b1f0073762a7d4afbb8061e36c3b32d71281743c78cfa7c15e1cd0` | 57.50% (−1.28 pp) | Uniform ±10° rotation about image center, shared across recording, nearest sampling, zero-fill, matched two-pixel shift draws. |
-| scale10 | Preflight passed; pending execution | [Full resolved config](scale10/DTH_SE_adLIF/CIFAR10DVS/seed_123/FULL_RUN_CONFIG.json), `51b01ba307bfd1e09babd30c2ff2bfbd6a82088bd20c3baada97f56d46b2caf6` | Pending | Modest size variation distinct from flip/Cutout; test independently after rotate10 weakened accuracy. |
+| scale10 | Completed and verified | [Full resolved config](scale10/DTH_SE_adLIF/CIFAR10DVS/seed_123/FULL_RUN_CONFIG.json), `51b01ba307bfd1e09babd30c2ff2bfbd6a82088bd20c3baada97f56d46b2caf6` | **59.00% (+0.22 pp)** | Modest size variation distinct from flip/Cutout; test independently after rotate10 weakened accuracy. |
+| scale20 | Preflight passed; pending execution | [Full resolved config](scale20/DTH_SE_adLIF/CIFAR10DVS/seed_123/FULL_RUN_CONFIG.json), `56a19000475bf93305bef7bb99e278e5d0da919ae38f460315c025dc83c5b563` | Pending | Double scale range to 0.8–1.2 with original translation, without rotation. Test dose after scale10 improved both validation accuracy and CE. |
 | rotate_scale10 | Deferred | Both affine transforms, original shift | Pending | Rotation alone reduced accuracy; reconsider only if further evidence supports an interaction. |
 | causal temporal occupancy | Pending hypothesis | Preserve 48 steps and polarity; candidate recipe to be registered from outcomes | Pending | Explore temporal representation without raw events. |
 
@@ -26,6 +27,12 @@ The first candidate's zero-rotation/unit-scale translation parity and temporal c
 
 Fetched PC2's published plans/results at `cb6210ce`: Adam LR 0.002, AdamW stem-only decay 0.02 and planned decay 0.04, all using original two-pixel spatial shifts. No duplicate preprocessing recipe. PC1's branch was still absent at this fetch. PC2's 59.72% result is available for PC1's independently coordinated combination, with the PC3 optimizer still fixed at the common reference. Proceed with `scale10`, estimated 17 minutes, to isolate scale variation from rotation.
 
+## Round 2 evidence (2026-12-19)
+
+`scale10` completed 40/40 epochs in 1008.13 seconds (16.80 min). Best checkpoint selected at epoch index 39 (40th epoch), validation accuracy 59.00%, CE 1.239325, augmented training accuracy 72.763890%, CE 0.758716, 1,139,640 parameters. Difference from the common control is +0.222218 pp and from the best prior 60-epoch LR refinement +0.111109 pp. [Verified receipt](scale10/DTH_SE_adLIF/CIFAR10DVS/seed_123/SPATIAL_SHIFT_RESULT.json) includes raw history and checkpoint SHA-256 hashes. The CSV's selected training epoch row gives the stated values; the callback-written summary lists 72.49% and CE 0.761597. Use the CSV for selection-aligned metrics. The decrease in validation CE and modest accuracy increase motivate a larger scale range; this is exploratory single-seed evidence. Scale10 is the strongest PC3 recipe so far and a concrete candidate for PC1 to consider combining with other tracks after the dose trial. The trial uses recording-coherent inverse nearest-neighbor sampling with uniform 0.9–1.1 isotropic scale around the 32x32 image center, zero-fill, and original two-pixel shifts drawn from the existing per-index/per-epoch seeded RNG; only training is augmented, validation remains the original binary encoding.
+
+Fetched `origin/explore/cifar10dvs-spatial` at `9fe449ac`, delayed spatial pooling with original two-pixel shift, and `origin/explore/cifar10dvs-optimization` at `e1124861`, including the stem-only AdamW 0.04 and 0.02 + late-decay trials. The registered scientific configurations and hypothesis families differ from scale20; no duplicate. Runtime estimate remains approximately 17 minutes. Keep the two completed candidate source fingerprints and original receipts unchanged; the launcher now permits verifying completed candidates after registering new variants.
+
 ## Launch and follow-up
 
 ```powershell
@@ -33,6 +40,8 @@ Fetched PC2's published plans/results at `cb6210ce`: Adam LR 0.002, AdamW stem-o
 .\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_input_search --variant rotate10
 .\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_input_search --variant scale10 --check-only
 .\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_input_search --variant scale10
+.\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_input_search --variant scale20 --check-only
+.\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_input_search --variant scale20
 ```
 
 The run's own last checkpoint is the sole resume source. Track runtime under the candidate root and preserve raw logs/checkpoints locally. After each completion, authenticate selection and publish the compact config/receipt/environment/summary and updated candidate register. The search target is strictly above 60% ordinary validation accuracy; keep iterating after exceeding it. All seed-123 findings are exploratory.

@@ -34,6 +34,7 @@ TARGET = 'datasets.cifar10dvs_input_search.AffineCIFAR10DVS'
 VARIANTS = {
     'rotate10': (10.0, 0.0),
     'scale10': (0.0, 0.1),
+    'scale20': (0.0, 0.2),
     'rotate_scale10': (10.0, 0.1),
 }
 METADATA = {'logdir', 'launcher_logdir', 'launcher_script', 'evaluation_protocol',
@@ -84,6 +85,12 @@ def build_plan(variant):
     expected['dataset'].update(_target_=TARGET, rotation_degrees=angle, scale_fraction=scale)
     if expected != plan['config'] or expected['run_test'] or expected['init_ckpt_path']:
         raise ValueError('Candidate differs from the reference beyond the declared input changes.')
+    if (plan['directory'] / shift_models.spatial.RESULT).is_file():
+        # Completed candidates retain the source fingerprint used during execution.
+        frozen = read_json(plan['directory'] / 'FULL_RUN_CONFIG.json')
+        if {**frozen, 'cifar10dvs_pilot_source_sha256': source_sha} != expected:
+            raise ValueError('Completed candidate has different scientific settings.')
+        plan['config'] = frozen
     plan['overrides'] = [f'hydra.run.dir={json.dumps(expected["logdir"])}' if arg.startswith('hydra.run.dir=')
                          else arg for arg in plan['overrides']]
     plan['identity'] = dict(study=VERSION, variant=variant, model=pilot.MODEL, seed=pilot.SEED,
@@ -165,6 +172,8 @@ def train(plan, status):
         shift_models.publish_result(plan)
     if shift_models.inspect_plan(plan) != 'complete':
         raise ValueError('Completion verification failed.')
+    if read_json(directory / shift_models.spatial.RESULT).get('status') == 'verified':
+        return
     publish_details(plan, runtime_path)
 
 
