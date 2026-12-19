@@ -13,6 +13,7 @@ import time
 from unittest.mock import patch
 
 import hydra
+import numpy as np
 from omegaconf import OmegaConf
 import torch
 
@@ -39,7 +40,8 @@ AFFINE_VARIANTS = {
     'rotate_scale10': (10.0, 0.1),
 }
 SURFACE_VARIANTS = {'surface50': 0.5}
-VARIANTS = {**AFFINE_VARIANTS, **SURFACE_VARIANTS}
+MIXUP_VARIANTS = {'mixup02': 0.2}
+VARIANTS = {**AFFINE_VARIANTS, **SURFACE_VARIANTS, **MIXUP_VARIANTS}
 METADATA = {'logdir', 'launcher_logdir', 'launcher_script', 'evaluation_protocol',
             'paper_baseline_deviations', 'cifar10dvs_pilot_source_sha256',
             'cifar10dvs_input_variant', 'cifar10dvs_screen_variant',
@@ -50,6 +52,37 @@ def scientific_identity(config):
     settings = deepcopy({key: value for key, value in config.items() if key not in METADATA})
     settings['dataset'].pop('data_path', None)
     return hashlib.sha256(json.dumps(settings, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+
+
+def mixup_batch(inputs, targets, alpha, seed, epoch, batch_idx):
+    """Mix complete paired recordings using an RNG independent of model dropout."""
+    rng = np.random.default_rng(np.random.SeedSequence([seed, epoch, batch_idx]))
+    weight = float(rng.beta(alpha, alpha))
+    weight = max(weight, 1 - weight)
+    permutation = torch.as_tensor(rng.permutation(inputs.shape[0]), device=inputs.device)
+    return weight * inputs + (1 - weight) * inputs[permutation], targets[permutation], weight
+
+
+class DTHWithMixup(pilot.DTHWithChannelDropout):
+    """The same model and optimizer, with weighted paired-target supervised CE."""
+
+    def training_step(self, batch, batch_idx):
+        inputs, targets, block_idx = batch
+        if targets.shape != (inputs.shape[0], 1) or not torch.all(block_idx == 1):
+            raise ValueError('Mixup requires one full-record target and equal complete masks.')
+        cfg = self.hparams.cfg
+        mixed, paired_targets, weight = mixup_batch(inputs, targets, cfg.cifar10dvs_mixup_alpha,
+                                                   cfg.random_seed, self.current_epoch, batch_idx)
+        outputs, primary_loss, _ = self.process_predictions_and_compute_losses(self(mixed), targets, block_idx)
+        paired_loss = self.loss(outputs.float(), paired_targets.flatten().long())
+        loss = weight * primary_loss + (1 - weight) * paired_loss
+        prediction = outputs.argmax(dim=-1)
+        primary_correct = (prediction == targets.flatten()).float()
+        paired_correct = (prediction == paired_targets.flatten()).float()
+        accuracy = (weight * primary_correct + (1 - weight) * paired_correct).mean()
+        self.log('train_acc', accuracy, on_step=True, on_epoch=True, prog_bar=True, batch_size=len(inputs))
+        self.log('train_loss', loss, on_step=True, on_epoch=True, prog_bar=True, batch_size=len(inputs))
+        return loss
 
 
 def build_plan(variant):
@@ -63,12 +96,18 @@ def build_plan(variant):
         description = (f'train-only recording-coherent uniform rotation +/-{angle:g} degrees and '
                        f'isotropic scale in [{1-scale:g}, {1+scale:g}]; nearest-neighbor zero fill; '
                        'original two-pixel shift draws retained and applied after affine transform')
-    else:
+    elif variant in SURFACE_VARIANTS:
         decay = SURFACE_VARIANTS[variant]
         changes = {'dataset._target_': SURFACE_TARGET, 'dataset.surface_decay': decay}
         description = (f'training and validation causal occupancy surface: s[0]=x[0]; '
                        f's[t]=max(x[t], {decay:g}*s[t-1]) independently per pixel and polarity; '
                        'original 48 steps and two-pixel train-only shift')
+    else:
+        alpha = MIXUP_VARIANTS[variant]
+        changes = {'dataset._target_': control['dataset']['_target_'], 'cifar10dvs_mixup_alpha': alpha}
+        description = (f'train-only recording Mixup: batch pairing, Beta({alpha:g},{alpha:g}) weight symmetrized '
+                       'toward the primary recording; weighted two-target CE; original two-pixel shift; '
+                       'ordinary hard-label validation CE and accuracy')
     deviations = [*control['paper_baseline_deviations'], description]
     source_sha = source_identity(normalized=True, extra=(
         *shift_models.baseline.SOURCES, LAUNCHER, pilot.LAUNCHER, pilot.screen.LAUNCHER,
@@ -92,7 +131,11 @@ def build_plan(variant):
     expected.update(logdir=portable_path(plan['directory']), launcher_logdir=variant_root,
                     launcher_script=LAUNCHER, evaluation_protocol=VERSION, paper_baseline_deviations=deviations,
                     cifar10dvs_pilot_source_sha256=source_sha, cifar10dvs_input_variant=variant)
-    expected['dataset'].update({key.removeprefix('dataset.'): value for key, value in changes.items()})
+    for key, value in changes.items():
+        if key.startswith('dataset.'):
+            expected['dataset'][key.removeprefix('dataset.')] = value
+        else:
+            expected[key] = value
     if expected != plan['config'] or expected['run_test'] or expected['init_ckpt_path']:
         raise ValueError('Candidate differs from the reference beyond the declared input changes.')
     if (plan['directory'] / shift_models.spatial.RESULT).is_file():
@@ -132,7 +175,8 @@ def run_worker(cfg):
         raise ValueError('Worker configuration disagrees with frozen validation-only plan.')
     if resume and local_path(resume, must_exist=True) != directory / 'ckpt/last.ckpt':
         raise ValueError('Resume is restricted to this candidate’s last checkpoint.')
-    with patch.object(training, 'MLPSNN', pilot.DTHWithChannelDropout):
+    model_class = DTHWithMixup if variant in MIXUP_VARIANTS else pilot.DTHWithChannelDropout
+    with patch.object(training, 'MLPSNN', model_class):
         training.main(cfg)
 
 
@@ -152,6 +196,9 @@ def publish_details(plan, runtime_path):
                   runtime_seconds=sum(row['elapsed_seconds'] for row in read_json(runtime_path)),
                   delta_reference_pp=100 * (record['validation_accuracy'] - record['matched_reference']['validation_accuracy']),
                   status='verified', epoch_index_base=0)
+    if plan['identity']['variant'] in MIXUP_VARIANTS:
+        record['train_accuracy_definition'] = 'mean target-weighted correctness on mixed training recordings'
+        record['train_ce_definition'] = 'mean weighted two-hard-target CE on mixed training recordings'
     atomic_json(directory / shift_models.spatial.RESULT, record)
 
 
