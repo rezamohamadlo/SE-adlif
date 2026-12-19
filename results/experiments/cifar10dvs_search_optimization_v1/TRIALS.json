@@ -1,0 +1,8 @@
+{
+  "adam_lr_002": {
+    "lr": 0.002,
+    "deviation": "Adam learning rate 0.002 with the reference plateau schedule and 40 epochs",
+    "rationale": "Isolate the effect of a one-third smaller constant effective step size. The matched 40-epoch run selected its final epoch, while a threefold reduction after epoch 25 hurt at 40 epochs and gave only a small gain with 60.",
+    "estimate_minutes": 15
+  }
+}
