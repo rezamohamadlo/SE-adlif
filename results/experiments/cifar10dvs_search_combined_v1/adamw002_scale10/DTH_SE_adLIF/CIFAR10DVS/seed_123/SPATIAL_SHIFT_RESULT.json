@@ -1,0 +1,48 @@
+{
+  "best_checkpoint": "results/experiments/cifar10dvs_search_combined_v1/adamw002_scale10/DTH_SE_adLIF/CIFAR10DVS/seed_123/ckpt/epoch=36-step=2109.ckpt",
+  "completed_epochs": 40,
+  "contributors": {
+    "pc2": {
+      "evidence": "Git-published locally verified receipt",
+      "git_commit": "e1124861",
+      "receipt": "results/experiments/cifar10dvs_search_combined_v1/contributors/pc2/OPTIMIZATION_RESULT.json",
+      "selected_epoch": 36,
+      "source": "scripts/run_cifar10dvs_optimization_search.py",
+      "source_sha256": "aba983ab3659f7c2af01cc03465858b27458a7a061d1140f7b475611f8e62281",
+      "validation_accuracy": 0.5972222089767456,
+      "validation_ce": 1.267454981803894
+    },
+    "pc3": {
+      "evidence": "Git-published locally verified receipt",
+      "git_commit": "d4410ce0",
+      "receipt": "results/experiments/cifar10dvs_search_combined_v1/contributors/pc3/SPATIAL_SHIFT_RESULT.json",
+      "selected_epoch": 39,
+      "source": "datasets/cifar10dvs_input_search.py",
+      "source_sha256": "77b1ac53fce430d63ca7e8d505ad083f4198e1c46e60af20f74b0b203cc2dc74",
+      "validation_accuracy": 0.5899999737739563,
+      "validation_ce": 1.2393245697021484
+    }
+  },
+  "hashes": {
+    "FULL_RUN_CONFIG.json": "07ac266bb6cb5120042856f33e8173370ceab38ca6c8de0632ca6e97c2ca5740",
+    "LAUNCH_ENVIRONMENTS.json": "e60ef353851581cf88e13bd40bb37df28d4f8b7f372c219f3464ce31e5f3b88b",
+    "best_checkpoint": "80d1ade962ad1f7edbae4717ae01d2940d0238947b31a1732f4ebcaf2b23b95e",
+    "last_checkpoint": "5aa6cb6bcbb842bb6c49940626f5d8cf3a5f6c06fededc8f52935b4a160123d6",
+    "logs/mlp_snn/version_0/metrics.csv": "43cffc2decd0f327aea19afa7d67f407b4e5b5cc3efef16c9f793c0bebf69578"
+  },
+  "manifest_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+  "matched_reference": {
+    "path": "results/experiments/cifar10dvs_dth_channel_dropout_v1/DTH_SE_adLIF/CIFAR10DVS/seed_123/SPATIAL_SHIFT_RESULT.json",
+    "sha256": "312bed3eea3fefd90064ff42a104e9e74640907729c955290b3af15da549d945",
+    "validation_accuracy": 0.5877777934074402
+  },
+  "max_shift": 2,
+  "model": "DTH_SE_adLIF",
+  "scientific_sha256": "5cb2ae59a63f704bb9ec84a03a2e9d15c64bd6f97fd5d1171b63bfd22800ab37",
+  "seed": 123,
+  "selected_epoch": 36,
+  "study": "cifar10dvs_search_combined_v1",
+  "validation_accuracy": 0.5827777981758118,
+  "validation_ce": 1.2467925548553467,
+  "variant": "adamw002_scale10"
+}
