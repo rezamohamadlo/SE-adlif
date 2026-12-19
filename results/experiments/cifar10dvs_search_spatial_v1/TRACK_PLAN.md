@@ -49,6 +49,8 @@ The [seed-42 confirmation](../cifar10dvs_search_combined_v1/pc2_adamw002_ls005_c
 
 Learned pooling completed 40/40 epochs in 684.68 seconds. Selected epoch 38 (index 37), validation accuracy 56.055558%, CE 1.330694, online augmented training accuracy 72.611111%, CE 0.766760, 1,139,928 parameters. Gain −2.72 pp versus matched reference and −2.83 pp versus prior best. The four newly tested stems all performed below the original pooled control. PC3 at `6772a52e` published 59.78% using recording Mixup 0.1, tying the PC2 label-smoothing leader, and registered a lighter dose. The second cross-track combination uses PC2's separately verified stem AdamW recipe and PC3's Mixup 0.1, with the original pooled stem. [Combination registration](../cifar10dvs_search_combined_v1/TRACK_PLAN.md).
 
+The second combination exceeded the target at **60.33%**, 40 epochs, seed 123. [Verified combination result](../cifar10dvs_search_combined_v1/adamw002_mixup01/DTH_SE_adLIF/CIFAR10DVS/seed_123/COMBINED_SEARCH_RESULT.json). The original pooled stem remains the strongest supported architecture. The seed-42 confirmation is registered and ready; further search continues based on this evidence and peer results.
+
 ## Execution
 
 Initial preflight verified the original cache manifest and frame hash, checkpoint/history identity of the matched reference, inherited baseline and resolved configuration. RTX 4090, 24 GB, approximately 180 GB free on the results drive and no active Python training at inspection. Expected first runtime 15–25 minutes, refined from observed progress. Raw logs remain local under the candidate root. Preserve the same checkpoint and source revision for resume.

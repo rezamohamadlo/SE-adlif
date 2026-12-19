@@ -47,6 +47,19 @@ PC3 at `6772a52e` verified Mixup 0.1 at 59.777778%, ordinary validation CE 1.210
 
 Register `adamw002_mixup01`, with PC2's 59.72% stem-only AdamW decay 0.02 and PC3's 59.78% Mixup 0.1 on the original pooled architecture. The original, AdamW-only, and Mixup-only matched 40-epoch controls already exist. Mixup replaces the ordinary hard-label training objective with weighted two-target CE, while validation is the original hard-label CE. Label smoothing is absent in this combination to isolate the optimizer–Mixup interaction. Python method resolution was checked to select PC2's exact optimizer and PC3's exact training step. [Frozen settings](registered/adamw002_mixup01_seed_123.json). Preflight passed, estimated 11–14 minutes, seed 123 only. Seed-42 confirmation depends on this outcome.
 
+## Round 2 outcome — target exceeded
+
+**60.333335% ordinary validation accuracy (1,086/1,800), epoch 40 of 40 (index 39).** The combined recipe improves the matched 40-epoch reference by +1.56 pp and prior 60-epoch best by +1.44 pp. It improves PC2's AdamW-only result by +0.61 pp and PC3's Mixup-only result by +0.56 pp. Validation hard-label CE is 1.180054. Weighted mixed-training accuracy is 70.375025%, weighted two-target training CE 0.914682, parameters 1,139,640, runtime 657.32 seconds. Both checkpoint identities and hashes, full history, config and environment locally verified. [Authoritative receipt](adamw002_mixup01/DTH_SE_adLIF/CIFAR10DVS/seed_123/COMBINED_SEARCH_RESULT.json). This is an exploratory result at the selection seed; selection uses the existing validation set only.
+
+| Seed-123 40-epoch condition | Ordinary validation accuracy | CE |
+|---|---:|---:|
+| Original pooled matched control | 58.78% | 1.3276 |
+| Stem-only AdamW 0.02 | 59.72% | 1.2675 |
+| Recording Mixup 0.1 | 59.78% | 1.2102 |
+| Stem AdamW 0.02 + recording Mixup 0.1 | **60.33%** | **1.1801** |
+
+Freeze this recipe for [seed-42 confirmation](registered/adamw002_mixup01_seed_42.json), preflight passed. The training and augmentation seed change to 42; all other scientific settings are fixed. Continue improvements after threshold achievement. PC3 at `6772a52e` is still screening Mixup 0.05, and PC2's first round is closed. The next spatial or combined hypothesis will be chosen from this confirmation and peer evidence. The official test remains reserved.
+
 ```powershell
 .\.venv\Scripts\python.exe -m scripts.run_cifar10dvs_mixup_combined --seed 123 --check-only --register
 .\.venv\Scripts\python.exe -m scripts.run_cifar10dvs_mixup_combined --seed 123
