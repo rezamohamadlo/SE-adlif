@@ -15,9 +15,9 @@
 |---|---|---|---:|---|
 | rotate10 | Completed and verified | [Full resolved config](rotate10/DTH_SE_adLIF/CIFAR10DVS/seed_123/FULL_RUN_CONFIG.json), `c01815f345b1f0073762a7d4afbb8061e36c3b32d71281743c78cfa7c15e1cd0` | 57.50% (−1.28 pp) | Uniform ±10° rotation about image center, shared across recording, nearest sampling, zero-fill, matched two-pixel shift draws. |
 | scale10 | Completed and verified | [Full resolved config](scale10/DTH_SE_adLIF/CIFAR10DVS/seed_123/FULL_RUN_CONFIG.json), `51b01ba307bfd1e09babd30c2ff2bfbd6a82088bd20c3baada97f56d46b2caf6` | **59.00% (+0.22 pp)** | Modest size variation distinct from flip/Cutout; test independently after rotate10 weakened accuracy. |
-| scale20 | Preflight passed; pending execution | [Full resolved config](scale20/DTH_SE_adLIF/CIFAR10DVS/seed_123/FULL_RUN_CONFIG.json), `56a19000475bf93305bef7bb99e278e5d0da919ae38f460315c025dc83c5b563` | Pending | Double scale range to 0.8–1.2 with original translation, without rotation. Test dose after scale10 improved both validation accuracy and CE. |
+| scale20 | Completed and verified | [Full resolved config](scale20/DTH_SE_adLIF/CIFAR10DVS/seed_123/FULL_RUN_CONFIG.json), `56a19000475bf93305bef7bb99e278e5d0da919ae38f460315c025dc83c5b563` | 58.33% (−0.44 pp) | Double scale range to 0.8–1.2 with original translation, without rotation. Test dose after scale10 improved both validation accuracy and CE. |
 | rotate_scale10 | Deferred | Both affine transforms, original shift | Pending | Rotation alone reduced accuracy; reconsider only if further evidence supports an interaction. |
-| causal temporal occupancy | Pending hypothesis | Preserve 48 steps and polarity; candidate recipe to be registered from outcomes | Pending | Explore temporal representation without raw events. |
+| surface50 | Preflight passed; pending execution | [Full resolved config](surface50/DTH_SE_adLIF/CIFAR10DVS/seed_123/FULL_RUN_CONFIG.json), `2f9455cbfcddc2e587f58ff8c6a4ba14d163357418a9852aa2d995361b417357` | Pending | Causal occupancy surface (half-life one bin), same 48 steps/shape and original training-only two-pixel shift. |
 
 The first candidate's zero-rotation/unit-scale translation parity and temporal coherence were verified on synthetic binary frames. Preflight compared all resolved settings to the authenticated matched control, verified the local packed cache, and scanned historical CIFAR10-DVS configurations for duplicate scientific identities. CUDA 12.4 PyTorch 2.6.0 on RTX 4090 is available; no Python training process was active at initial inspection, with approximately 246 GB free on the results drive. A recent local 40-epoch architecture trial took about 15 minutes by timestamps, so estimate 15–25 minutes for the first candidate and refine once epochs start. Other GPU desktop/game activity was observed.
 
@@ -33,6 +33,14 @@ Fetched PC2's published plans/results at `cb6210ce`: Adam LR 0.002, AdamW stem-o
 
 Fetched `origin/explore/cifar10dvs-spatial` at `9fe449ac`, delayed spatial pooling with original two-pixel shift, and `origin/explore/cifar10dvs-optimization` at `e1124861`, including the stem-only AdamW 0.04 and 0.02 + late-decay trials. The registered scientific configurations and hypothesis families differ from scale20; no duplicate. Runtime estimate remains approximately 17 minutes. Keep the two completed candidate source fingerprints and original receipts unchanged; the launcher now permits verifying completed candidates after registering new variants.
 
+## Round 3 evidence (2026-12-19)
+
+`scale20` completed 40/40 epochs in 1016.75 seconds (16.95 min). Best checkpoint selected at epoch index 35 (36th epoch), validation accuracy 58.33%, CE 1.231627, augmented training accuracy 66.236109%, CE 0.938113, 1,139,640 parameters. Difference from the common control is −0.444448 pp and from the best prior 60-epoch LR refinement −0.555557 pp. [Verified receipt](scale20/DTH_SE_adLIF/CIFAR10DVS/seed_123/SPATIAL_SHIFT_RESULT.json) includes raw history and checkpoint SHA-256 hashes. The CSV's selected training epoch row gives the stated values; the callback-written summary lists 66.04% and CE 0.950143. A stronger dose of scaling lowered accuracy despite a slightly lower CE. Retain `scale10` as the best PC3 recipe; do not combine with rotation at this point.
+
+Next change the representation itself. `surface50` uses the existing sealed binary cache, with `s[0] = x[0]` and `s[t] = max(x[t], 0.5 * s[t-1])` for each of the 2,048 polarity/pixel features. Thus every occupied bin resets its own value to 1 and empty bins decay causally, without future information, count fitting, new cache or changed split. Ordinary training and validation use this deterministic representation; only training receives the original two-pixel shift. It is distinct from the earlier log-count and temporal-shift studies. Synthetic checks verified causal decay, reset, channel independence and input immutability. The shape, recording order, labels and masks remain the same. Estimated runtime 17–20 minutes. The test split is still inaccessible through the study dataset.
+
+Fetched PC1 at `063e8a71` and PC2 at `d22979af`. PC1 registered the 59.00% scale10 recipe with PC2's 59.72% stem-only AdamW as its separate combination, with the original pooled stem. PC2 registered lighter stem decay after the late-drop trial. No duplicate temporal-surface configuration in either track. PC1's combination uses different settings and remains PC1-owned.
+
 ## Launch and follow-up
 
 ```powershell
@@ -42,6 +50,8 @@ Fetched `origin/explore/cifar10dvs-spatial` at `9fe449ac`, delayed spatial pooli
 .\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_input_search --variant scale10
 .\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_input_search --variant scale20 --check-only
 .\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_input_search --variant scale20
+.\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_input_search --variant surface50 --check-only
+.\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_input_search --variant surface50
 ```
 
 The run's own last checkpoint is the sole resume source. Track runtime under the candidate root and preserve raw logs/checkpoints locally. After each completion, authenticate selection and publish the compact config/receipt/environment/summary and updated candidate register. The search target is strictly above 60% ordinary validation accuracy; keep iterating after exceeding it. All seed-123 findings are exploratory.

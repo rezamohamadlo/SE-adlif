@@ -30,13 +30,16 @@ from scripts.run_cifar10dvs_pilot import DATASET, METRICS, pilot_protocol, sourc
 VERSION = 'cifar10dvs_search_input_v1'
 OUTPUT = f'results/experiments/{VERSION}'
 LAUNCHER = 'scripts/run_cifar10dvs_input_search.py'
-TARGET = 'datasets.cifar10dvs_input_search.AffineCIFAR10DVS'
-VARIANTS = {
+AFFINE_TARGET = 'datasets.cifar10dvs_input_search.AffineCIFAR10DVS'
+SURFACE_TARGET = 'datasets.cifar10dvs_input_search.TemporalSurfaceCIFAR10DVS'
+AFFINE_VARIANTS = {
     'rotate10': (10.0, 0.0),
     'scale10': (0.0, 0.1),
     'scale20': (0.0, 0.2),
     'rotate_scale10': (10.0, 0.1),
 }
+SURFACE_VARIANTS = {'surface50': 0.5}
+VARIANTS = {**AFFINE_VARIANTS, **SURFACE_VARIANTS}
 METADATA = {'logdir', 'launcher_logdir', 'launcher_script', 'evaluation_protocol',
             'paper_baseline_deviations', 'cifar10dvs_pilot_source_sha256',
             'cifar10dvs_input_variant', 'cifar10dvs_screen_variant',
@@ -53,12 +56,19 @@ def build_plan(variant):
     reference = pilot.build_plan()
     evidence = refinement.read_completion(reference)
     control = reference['config']
-    angle, scale = VARIANTS[variant]
-    changes = {'dataset._target_': TARGET, 'dataset.rotation_degrees': angle,
-               'dataset.scale_fraction': scale}
-    description = (f'train-only recording-coherent uniform rotation +/-{angle:g} degrees and '
-                   f'isotropic scale in [{1-scale:g}, {1+scale:g}]; nearest-neighbor zero fill; '
-                   'original two-pixel shift draws retained and applied after affine transform')
+    if variant in AFFINE_VARIANTS:
+        angle, scale = AFFINE_VARIANTS[variant]
+        changes = {'dataset._target_': AFFINE_TARGET, 'dataset.rotation_degrees': angle,
+                   'dataset.scale_fraction': scale}
+        description = (f'train-only recording-coherent uniform rotation +/-{angle:g} degrees and '
+                       f'isotropic scale in [{1-scale:g}, {1+scale:g}]; nearest-neighbor zero fill; '
+                       'original two-pixel shift draws retained and applied after affine transform')
+    else:
+        decay = SURFACE_VARIANTS[variant]
+        changes = {'dataset._target_': SURFACE_TARGET, 'dataset.surface_decay': decay}
+        description = (f'training and validation causal occupancy surface: s[0]=x[0]; '
+                       f's[t]=max(x[t], {decay:g}*s[t-1]) independently per pixel and polarity; '
+                       'original 48 steps and two-pixel train-only shift')
     deviations = [*control['paper_baseline_deviations'], description]
     source_sha = source_identity(normalized=True, extra=(
         *shift_models.baseline.SOURCES, LAUNCHER, pilot.LAUNCHER, pilot.screen.LAUNCHER,
@@ -82,7 +92,7 @@ def build_plan(variant):
     expected.update(logdir=portable_path(plan['directory']), launcher_logdir=variant_root,
                     launcher_script=LAUNCHER, evaluation_protocol=VERSION, paper_baseline_deviations=deviations,
                     cifar10dvs_pilot_source_sha256=source_sha, cifar10dvs_input_variant=variant)
-    expected['dataset'].update(_target_=TARGET, rotation_degrees=angle, scale_fraction=scale)
+    expected['dataset'].update({key.removeprefix('dataset.'): value for key, value in changes.items()})
     if expected != plan['config'] or expected['run_test'] or expected['init_ckpt_path']:
         raise ValueError('Candidate differs from the reference beyond the declared input changes.')
     if (plan['directory'] / shift_models.spatial.RESULT).is_file():

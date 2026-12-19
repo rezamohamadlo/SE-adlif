@@ -8,7 +8,7 @@ import torch
 from torch.utils.data import Dataset
 
 from datasets.cifar10dvs import CIFAR10DVSLDM
-from datasets.cifar10dvs_spatial_shift import SpatialShiftCIFAR10DVS
+from datasets.cifar10dvs_spatial_shift import SpatialShiftCIFAR10DVS, _ShiftedTrainingSplit
 
 
 def affine_frames(frames, side, dx, dy, angle_degrees, scale):
@@ -63,3 +63,41 @@ class AffineCIFAR10DVS(SpatialShiftCIFAR10DVS):
         CIFAR10DVSLDM.setup(self, stage)
         if stage == 'fit':
             self.data['train'] = _AffineTrainingSplit(self.data['train'], self)
+
+
+def causal_occupancy_surface(frames, decay):
+    """Keep the most recent occupied-bin signal, decaying once per empty bin."""
+    surface = frames.numpy().copy()
+    for step in range(1, len(surface)):
+        np.maximum(surface[step], decay * surface[step - 1], out=surface[step])
+    return torch.from_numpy(surface)
+
+
+class _SurfaceSplit(Dataset):
+    def __init__(self, source, decay):
+        self.source = source
+        self.decay = decay
+
+    def __len__(self):
+        return len(self.source)
+
+    def __getitem__(self, index):
+        frames, label, blocks = self.source[index]
+        return causal_occupancy_surface(frames, self.decay), label, blocks
+
+
+class TemporalSurfaceCIFAR10DVS(SpatialShiftCIFAR10DVS):
+    def __init__(self, surface_decay, **kwargs):
+        super().__init__(**kwargs)
+        if not 0 < surface_decay < 1:
+            raise ValueError('Surface decay must be between zero and one.')
+        self.surface_decay = surface_decay
+
+    def setup(self, stage=None):
+        if stage not in ('fit', 'validate'):
+            raise ValueError('This search can only access training and validation.')
+        CIFAR10DVSLDM.setup(self, stage)
+        self.data['validation'] = _SurfaceSplit(self.data['validation'], self.surface_decay)
+        if stage == 'fit':
+            train = _SurfaceSplit(self.data['train'], self.surface_decay)
+            self.data['train'] = _ShiftedTrainingSplit(train, self)
