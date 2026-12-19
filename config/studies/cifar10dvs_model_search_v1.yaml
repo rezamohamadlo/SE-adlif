@@ -1,0 +1,32 @@
+# Each entry overrides only the named settings of the PC3 mixup005 control.
+# Network and dataset defaults come from the runner's inherited CIFAR10DVS comparison.
+version: cifar10dvs_model_search_v1
+screen_seed: 2027
+repeat_seeds: [3037, 4049]
+hours: 18
+screen:
+  - {}
+  - {mixup: 0.0}
+  - {mixup: 0.025}
+  - {mixup: 0.10}
+  - {mixup: 0.20}
+  - {lr: 0.001}
+  - {lr: 0.002}
+  - {lr: 0.005}
+  - {dropout: 0.10}
+  - {dropout: 0.25}
+  - {dropout: 0.35}
+  - {channel: 0.05}
+  - {channel: 0.20}
+  - {stem_decay: 0.02}
+  - {lr: 0.002, dropout: 0.25, mixup: 0.10}
+  - {lr: 0.004, channel: 0.20, mixup: 0.025, stem_decay: 0.02}
+# For each of the top two settings, try an adjacent LR, a regularization
+# change and a fresh extended run. Select untried values in deterministic order.
+neighborhood:
+  lr: [0.001, 0.0015, 0.002, 0.0025, 0.003, 0.0035, 0.004, 0.0045, 0.005]
+  dropout: [0.10, 0.15, 0.20, 0.25, 0.30, 0.35]
+  mixup: [0.0, 0.025, 0.05, 0.075, 0.10, 0.15, 0.20]
+  channel: [0.05, 0.10, 0.15, 0.20]
+  stem_decay: [0.0, 0.01, 0.02, 0.04]
+extended_epochs: 60

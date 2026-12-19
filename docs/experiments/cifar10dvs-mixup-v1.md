@@ -1,5 +1,7 @@
 # CIFAR10-DVS as the fourth classification dataset
 
+**Discontinued on 19 December 2026.** Preserve existing evidence and leave these queues stopped. Use the [new six-model validation search](cifar10dvs-model-search-v1.md) for the next experiment. The instructions below document the original comparison.
+
 This opt-in [runner mode](../../cifar10dvs_comparison.py) extends the [seven-model study](../../manuscript/drafts/v03/five-seed-results.md) with 35 fresh trainings. The three existing dataset defaults and historical results remain separate. The [PC3 selection record](../../results/experiments/cifar10dvs_search_input_v1/mixup005/DTH_SE_adLIF/CIFAR10DVS/seed_123/SPATIAL_SHIFT_RESULT.json) reports 61.28% validation accuracy for DTH on seed 123. This is a screening result. It supplies no trained weights or test score to the grid.
 
 ## What the comparison can establish
@@ -24,7 +26,7 @@ data/CIFAR10DVS/PILOT_DATA_MANIFEST.json
 data/CIFAR10DVS/pilot_frames_packed.npy
 ```
 
-Run only the matching line in [command.txt](../../command.txt) from each checkout root. Append `--dry-run` to check plans and cache hashes without creating results. The execution command performs the same preflight automatically. Each PC runs sequentially. Budget several hours per PC. The prior DTH search took about 15.5 minutes for one training on PC3, before the new test and cost work. Model and hardware differences affect this estimate.
+The original commands below ran sequential queues from each checkout root. Their `--dry-run` mode checked plans and cache hashes without creating results. The prior DTH search took about 15.5 minutes for one training on PC3, before the new test and cost work. Model and hardware differences affect this estimate.
 
 | PC | SE-adLIF, MT, AMT, MT-TC, SA-MT seeds | DTH and LT-DTH seeds | Jobs |
 |---|---|---|---:|

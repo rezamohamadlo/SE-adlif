@@ -1,8 +1,9 @@
-# CIFAR10-DVS mixup005 | Run only the matching line on each PC from the repository root.
-# Append --dry-run for preflight only. Repeat the same command to resume.
-# PC1 (12 runs)
-.\.venv\Scripts\python.exe runner.py --cifar10dvs-pc 1
-# PC2 (12 runs)
-.\.ven\Scripts\python.exe runner.py --cifar10dvs-pc 2
-# PC3 (11 runs)
-.\.ven\Scripts\python.exe runner.py --cifar10dvs-pc 3
+# CIFAR10-DVS validation search. Stop the old comparison with Ctrl+C if still running.
+# Run ONE matching line from the project root. Append --check-only for a read-only preflight.
+# Each PC has 18 hours from its first start. Repeat the same line to resume within that window.
+# PC1 - AMT and LT-DTH
+.\.venv\Scripts\python.exe -m scripts.run_cifar10dvs_model_search --pc 1
+# PC2 - MT and MT-TC
+.\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_model_search --pc 2
+# PC3 - SE-adLIF and SA-MT
+.\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_model_search --pc 3
