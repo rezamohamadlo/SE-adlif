@@ -38,5 +38,14 @@
     "deviation": "AdamW at LR 0.003 with decoupled weight decay 0.01 only on spatial_stem.0.weight and spatial_stem.2.weight; zero decay on every other parameter; reference plateau schedule and 40 epochs",
     "rationale": "At constant LR, 0.02 decay improved on the unregularized reference and 0.04 reduced accuracy. The late LR reduction also fell below the 0.02 constant-LR recipe. Test the lighter 0.01 dose on the same AdamW groups and schedule before pursuing a different objective.",
     "estimate_minutes": 12
+  },
+  "adamw_stem_002_ls005": {
+    "optimization": {
+      "stem_weight_decay": 0.02
+    },
+    "label_smoothing": 0.05,
+    "deviation": "Train-only label smoothing epsilon 0.05 on the constant-LR AdamW stem decay 0.02 recipe; ordinary hard-label CE and accuracy on validation; 40 epochs",
+    "rationale": "The fixed-LR 0.02 recipe beat both the lighter and stronger decay and the late LR drop. Test a small target-softening intervention because late validation CE fluctuated around and sometimes above its earlier minimum. Earlier epsilon 0.1 smoothing used the stem-free model, with or without cosine decay; this is a distinct interaction on the leading pooled recipe.",
+    "estimate_minutes": 13
   }
 }

@@ -23,6 +23,7 @@ import run as training
 import runner
 from datasets.cifar10dvs import sha256
 from extended_seed_study import atomic_json, study_lock, validation_rows, write_provenance
+from models.ours.label_smoothing import TrainingOnlyLabelSmoothingLoss
 from project_paths import ROOT, local_path, portable_config, portable_path
 from scripts import run_cifar10dvs_dth_pooled_refinement as refinement
 from scripts import run_cifar10dvs_dth_channel_dropout as pilot
@@ -37,6 +38,7 @@ LAUNCHER = MODULE.replace('.', '/') + '.py'
 RESULT = refinement.shift_models.spatial.RESULT
 MODEL, SEED = pilot.MODEL, pilot.SEED
 OPTIMIZATION = 'cifar10dvs_optimization'
+SMOOTHING = 'cifar10dvs_optimization_label_smoothing'
 NONSCIENTIFIC = {
     'logdir', 'launcher_logdir', 'launcher_script', 'evaluation_protocol', 'datadir', 'cachedir',
     'device', 'paper_baseline', 'paper_baseline_deviations', 'cifar10dvs_pilot_source_sha256',
@@ -72,6 +74,18 @@ class OptimizedPooledDTH(pilot.DTHWithChannelDropout):
                 'scheduler': torch.optim.lr_scheduler.LambdaLR(optimizer, lr_scale), 'interval': 'epoch',
             }
         return setup
+
+
+class LabelSmoothedPooledDTH(OptimizedPooledDTH):
+    def __init__(self, cfg):
+        super().__init__(cfg)
+        self.loss = TrainingOnlyLabelSmoothingLoss(cfg[SMOOTHING], self.ignore_target_idx)
+
+    def training_step(self, batch, batch_idx):
+        loss = super().training_step(batch, batch_idx)
+        self.log('train_hard_ce', self.loss.last_hard_ce, on_step=False, on_epoch=True,
+                 batch_size=batch[0].shape[0])
+        return loss
 
 
 def directory_for(name):
@@ -113,6 +127,11 @@ def build_plan(name, trial, *, frozen_source=None):
             or not math.isfinite(options['stem_weight_decay']) or options['stem_weight_decay'] < 0):
         raise ValueError(f'Invalid optimizer or schedule in {name}')
     changes.update({OPTIMIZATION: options})
+    smoothing = trial.get('label_smoothing')
+    if smoothing is not None:
+        if type(smoothing) not in (int, float) or not math.isfinite(smoothing) or not 0 < smoothing < 1:
+            raise ValueError(f'Invalid train-only label smoothing in {name}')
+        changes[SMOOTHING] = smoothing
     identifier = scientific_identity({**control, **changes})
     if identifier == scientific_identity(control):
         raise ValueError('This trial duplicates the matched reference.')
@@ -120,6 +139,7 @@ def build_plan(name, trial, *, frozen_source=None):
         *refinement.shift_models.baseline.SOURCES, LAUNCHER, pilot.LAUNCHER, pilot.screen.LAUNCHER,
         refinement.shift_models.LAUNCHER, 'scripts/run_cifar10dvs_spatial_shift.py',
         'scripts/run_cifar10dvs_dropout.py', 'datasets/cifar10dvs_spatial_shift.py',
+        'models/ours/label_smoothing.py',
     ))
     deviations = [*control['paper_baseline_deviations'], trial['deviation']]
     variant_root = f'{OUTPUT}/{name}'
@@ -169,7 +189,8 @@ def run_worker(cfg):
         raise ValueError('The worker configuration differs from the frozen validation-only plan.')
     if resume and local_path(resume, must_exist=True) != directory / 'ckpt/last.ckpt':
         raise ValueError('Resume must use the current trial’s own last checkpoint.')
-    with patch.object(training, 'MLPSNN', OptimizedPooledDTH):
+    model_class = LabelSmoothedPooledDTH if cfg.get(SMOOTHING) else OptimizedPooledDTH
+    with patch.object(training, 'MLPSNN', model_class):
         training.main(cfg)
 
 
@@ -262,10 +283,16 @@ def summarize(plan):
     receipt = read_json(directory / RESULT)
     epoch = receipt['selected_epoch']
     with (directory / METRICS).open(encoding='utf-8', newline='') as stream:
-        matches = [row for row in csv.DictReader(stream)
-                   if row.get('epoch') and float(row['epoch']) == epoch and row.get('train_acc_epoch')]
+        selected = [row for row in csv.DictReader(stream) if row.get('epoch') and float(row['epoch']) == epoch]
+    matches = [row for row in selected if row.get('train_acc_epoch')]
     if len(matches) != 1:
         raise ValueError('Could not identify one training metric row for the selected epoch.')
+    smoothing_metrics = {}
+    if plan['config'].get(SMOOTHING):
+        hard_ce = [float(row['train_hard_ce']) for row in selected if row.get('train_hard_ce')]
+        if len(hard_ce) != 1 or not math.isfinite(hard_ce[0]):
+            raise ValueError('Missing selected-epoch hard-label CE for the label smoothing trial.')
+        smoothing_metrics = {'train_hard_ce': hard_ce[0], 'training_label_smoothing': plan['config'][SMOOTHING]}
     summary = directory / 'TRAINING_SUMMARY.md'
     parameters = re.search(r'\| Total parameters \| \*\*([\d,]+)\*\* \|', summary.read_text(encoding='utf-8'))
     if not parameters:
@@ -284,7 +311,7 @@ def summarize(plan):
         gain_vs_matched_pp=100 * (validation_accuracy - receipt['pooled_dropout_reference']['validation_accuracy']),
         prior_best=dict(path=portable_path(prior), sha256=sha256(prior), epochs=best_prior['completed_epochs'],
                         accuracy=best_prior['validation_accuracy']),
-        gain_vs_prior_best_pp=100 * (validation_accuracy - best_prior['validation_accuracy']),
+        gain_vs_prior_best_pp=100 * (validation_accuracy - best_prior['validation_accuracy']), **smoothing_metrics,
     ))
 
 
