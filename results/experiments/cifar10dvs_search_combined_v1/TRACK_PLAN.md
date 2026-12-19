@@ -41,6 +41,17 @@ The recipe improved both matched channel-dropout controls. The 60% target has no
 
 PC3 fetched at `0a4113e8`, recording Mixup with Beta(0.2,0.2) reached 59.39% and a 0.1 dose is registered. Mixup changes supervised targets; combining directly with label smoothing would introduce another target regularization interaction. Consider the best Mixup dose with the independently verified unsmoothed AdamW stem-decay recipe after the lighter dose completes. The next local job is the registered [learned pooling spatial trial](../cifar10dvs_search_spatial_v1/TRACK_PLAN.md).
 
+## Round 2 combination registration
+
+PC3 at `6772a52e` verified Mixup 0.1 at 59.777778%, ordinary validation CE 1.210195, epoch 40, weighted mixed-input train accuracy 69.537824%, weighted training CE 0.937804. Its [receipt](contributors/pc3_mixup01/SPATIAL_SHIFT_RESULT.json) and configuration/environment hashes were verified. Its original training implementation from `0a4113e8` is preserved in `scripts/cifar10dvs_pc3_frozen_0a4113e8.py`. Shared training/model/dataset/baseline files match the source training revision. The class uses identical full-record pairing, deterministic per-batch Beta draws and hard-label validation. PC3's raw artifacts remain on its PC.
+
+Register `adamw002_mixup01`, with PC2's 59.72% stem-only AdamW decay 0.02 and PC3's 59.78% Mixup 0.1 on the original pooled architecture. The original, AdamW-only, and Mixup-only matched 40-epoch controls already exist. Mixup replaces the ordinary hard-label training objective with weighted two-target CE, while validation is the original hard-label CE. Label smoothing is absent in this combination to isolate the optimizer–Mixup interaction. Python method resolution was checked to select PC2's exact optimizer and PC3's exact training step. [Frozen settings](registered/adamw002_mixup01_seed_123.json). Preflight passed, estimated 11–14 minutes, seed 123 only. Seed-42 confirmation depends on this outcome.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.run_cifar10dvs_mixup_combined --seed 123 --check-only --register
+.\.venv\Scripts\python.exe -m scripts.run_cifar10dvs_mixup_combined --seed 123
+```
+
 ```powershell
 .\.venv\Scripts\python.exe -m scripts.run_cifar10dvs_pc1_confirmation --check-only --register
 .\.venv\Scripts\python.exe -m scripts.run_cifar10dvs_pc1_confirmation
