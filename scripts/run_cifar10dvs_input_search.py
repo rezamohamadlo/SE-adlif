@@ -33,6 +33,7 @@ OUTPUT = f'results/experiments/{VERSION}'
 LAUNCHER = 'scripts/run_cifar10dvs_input_search.py'
 AFFINE_TARGET = 'datasets.cifar10dvs_input_search.AffineCIFAR10DVS'
 SURFACE_TARGET = 'datasets.cifar10dvs_input_search.TemporalSurfaceCIFAR10DVS'
+RATE_TARGET = 'datasets.cifar10dvs_input_search.TemporalRateCIFAR10DVS'
 AFFINE_VARIANTS = {
     'rotate10': (10.0, 0.0),
     'scale10': (0.0, 0.1),
@@ -40,8 +41,9 @@ AFFINE_VARIANTS = {
     'rotate_scale10': (10.0, 0.1),
 }
 SURFACE_VARIANTS = {'surface50': 0.5}
+RATE_VARIANTS = {'timewarp10': 0.1}
 MIXUP_VARIANTS = {'mixup02': 0.2, 'mixup01': 0.1, 'mixup005': 0.05}
-VARIANTS = {**AFFINE_VARIANTS, **SURFACE_VARIANTS, **MIXUP_VARIANTS}
+VARIANTS = {**AFFINE_VARIANTS, **SURFACE_VARIANTS, **RATE_VARIANTS, **MIXUP_VARIANTS}
 METADATA = {'logdir', 'launcher_logdir', 'launcher_script', 'evaluation_protocol',
             'paper_baseline_deviations', 'cifar10dvs_pilot_source_sha256',
             'cifar10dvs_input_variant', 'cifar10dvs_screen_variant',
@@ -105,6 +107,12 @@ def build_plan(variant):
         description = (f'training and validation causal occupancy surface: s[0]=x[0]; '
                        f's[t]=max(x[t], {decay:g}*s[t-1]) independently per pixel and polarity; '
                        'original 48 steps and two-pixel train-only shift')
+    elif variant in RATE_VARIANTS:
+        scale = RATE_VARIANTS[variant]
+        changes = {'dataset._target_': RATE_TARGET, 'dataset.temporal_scale_fraction': scale}
+        description = (f'train-only recording-coherent temporal scaling in [{1-scale:g}, {1+scale:g}] '
+                       'about recording center; forward-map occupied bins with nearest rounding and OR collisions; '
+                       'drop out-of-range bins, zero-fill empty bins, retain original 48 steps and two-pixel shift')
     else:
         alpha = MIXUP_VARIANTS[variant]
         changes = {'dataset._target_': control['dataset']['_target_'], 'cifar10dvs_mixup_alpha': alpha}

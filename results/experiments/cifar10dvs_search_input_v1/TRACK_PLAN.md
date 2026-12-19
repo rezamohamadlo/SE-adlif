@@ -21,7 +21,7 @@
 | mixup02 | Completed and verified after fresh retry; startup failure preserved | [Full resolved config](mixup02/DTH_SE_adLIF/CIFAR10DVS/seed_123/FULL_RUN_CONFIG.json), `b2ab8ab6764c376c24469e7bf3f31ff84d9f078a00f619d6be19679e959df8dd` | **59.39% (+0.61 pp)** | Train-only paired-record interpolation, Beta(0.2,0.2) weights, original shifts and hard-label validation. |
 | mixup01 | Completed and verified | [Full resolved config](mixup01/DTH_SE_adLIF/CIFAR10DVS/seed_123/FULL_RUN_CONFIG.json), `d4424c759ecf172aff11ca6374494bcbb846e5d26920ac3195a7490dc28d955e` | **59.78% (+1.00 pp)** | Milder mixing, Beta(0.1,0.1); same original optimizer and 40 epochs. |
 | mixup005 | **Completed and verified; target exceeded** | [Full resolved config](mixup005/DTH_SE_adLIF/CIFAR10DVS/seed_123/FULL_RUN_CONFIG.json), `fdb55ffd736ca089933ed8a496571b6df22e39186c0d59193dec67ed2fedcf2c` | **61.28% (+2.50 pp)** | Beta(0.05,0.05) tests the dose between 0.1 and the control without Mixup; original 40-epoch budget. |
-| timewarp10 | Pending hypothesis | Train-only coherent temporal scaling ±10%, original shifts, deterministic binary validation | Pending | Distinct speed-invariance input hypothesis after meeting the accuracy target. |
+| timewarp10 | Preflight passed; pending execution | [Full resolved config](timewarp10/DTH_SE_adLIF/CIFAR10DVS/seed_123/FULL_RUN_CONFIG.json), `02f167370ef011761c0feb9b3e83700399ba8a2689f34bcc66f002020a831e28` | Pending | Train-only coherent temporal scaling ±10%, original shifts, deterministic binary validation. |
 | event-count intensity | Pending transfer | Existing sealed count cache; exact recipe to register on availability | Pending | Test a materially distinct intensity encoding with the current pooled DTH model. |
 
 The first candidate's zero-rotation/unit-scale translation parity and temporal coherence were verified on synthetic binary frames. Preflight compared all resolved settings to the authenticated matched control, verified the local packed cache, and scanned historical CIFAR10-DVS configurations for duplicate scientific identities. CUDA 12.4 PyTorch 2.6.0 on RTX 4090 is available; no Python training process was active at initial inspection, with approximately 246 GB free on the results drive. A recent local 40-epoch architecture trial took about 15 minutes by timestamps, so estimate 15–25 minutes for the first candidate and refine once epochs start. Other GPU desktop/game activity was observed.
@@ -78,6 +78,10 @@ PC1 fetched at `23295636`; the frozen PC2 seed-42 confirmation reached 56.89%, i
 
 Next, explore train-only temporal rate scaling of the existing binary frames, a distinct hypothesis beyond affine spatial augmentation, causal occupancy and Mixup. Freeze its separate config and compare with the common control. A fresh longer-budget evaluation of the best Mixup recipe remains informative because peak accuracy occurred at the final epoch in all three doses. Count cache still missing.
 
+## Round 8 registration
+
+`timewarp10` draws a deterministic per-record/per-epoch uniform scale in [0.9, 1.1] from the augmentation RNG after the original spatial-shift draws. Each source time bin maps to the nearest target time bin about the center of the 48-frame recording. Collision bins combine by binary OR, out-of-range bins are cropped, empty bins remain zero, and each temporal map applies identically to every polarity and pixel. No time steps, labels, masks or recording membership are changed. This train-only rate augmentation is conceptually distinct from the earlier temporal translation and decay-surface trials. The synthetic invariants verified identity at scale 1, collision OR, clipping, unchanged original inputs and binary output. The matched optimizer, architecture, split and 40 epochs remain fixed. Validation remains the original unwarped binary frames. Preflight passed, estimated 16–20 minutes with the current GPU activity. No duplicate among prior configs or the checked peer plans. The 61.28% result was already published at `4999c4a7`.
+
 ## Launch and follow-up
 
 ```powershell
@@ -95,6 +99,8 @@ Next, explore train-only temporal rate scaling of the existing binary frames, a 
 .\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_input_search --variant mixup01
 .\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_input_search --variant mixup005 --check-only
 .\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_input_search --variant mixup005
+.\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_input_search --variant timewarp10 --check-only
+.\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_input_search --variant timewarp10
 ```
 
 The run's own last checkpoint is the sole resume source. Track runtime under the candidate root and preserve raw logs/checkpoints locally. After each completion, authenticate selection and publish the compact config/receipt/environment/summary and updated candidate register. The search target is strictly above 60% ordinary validation accuracy; keep iterating after exceeding it. All seed-123 findings are exploratory.

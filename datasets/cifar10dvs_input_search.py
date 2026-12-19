@@ -101,3 +101,48 @@ class TemporalSurfaceCIFAR10DVS(SpatialShiftCIFAR10DVS):
         if stage == 'fit':
             train = _SurfaceSplit(self.data['train'], self.surface_decay)
             self.data['train'] = _ShiftedTrainingSplit(train, self)
+
+
+def temporal_rate_frames(frames, scale):
+    """Forward-map occupied bins in time, combining collisions by binary OR."""
+    center = (len(frames) - 1) / 2
+    destination = np.rint((np.arange(len(frames)) - center) * scale + center).astype(np.intp)
+    valid = (destination >= 0) & (destination < len(frames))
+    source = frames.numpy()
+    warped = np.zeros_like(source)
+    for source_index in np.flatnonzero(valid):
+        target = warped[destination[source_index]]
+        np.maximum(target, source[source_index], out=target)
+    return torch.from_numpy(warped)
+
+
+class _TemporalRateSplit(Dataset):
+    def __init__(self, source, datamodule):
+        self.source = source
+        self.datamodule = datamodule
+
+    def __len__(self):
+        return len(self.source)
+
+    def __getitem__(self, index):
+        frames, label, blocks = self.source[index]
+        data = self.datamodule
+        sample_seed = data.augmentation_seed * 2**32 + data.trainer.current_epoch * len(self) + index
+        rng = Random(sample_seed)
+        rng.randint(-data.max_shift, data.max_shift)
+        rng.randint(-data.max_shift, data.max_shift)
+        scale = rng.uniform(1 - data.temporal_scale_fraction, 1 + data.temporal_scale_fraction)
+        return temporal_rate_frames(frames, scale), label, blocks
+
+
+class TemporalRateCIFAR10DVS(SpatialShiftCIFAR10DVS):
+    def __init__(self, temporal_scale_fraction, **kwargs):
+        super().__init__(**kwargs)
+        if not 0 < temporal_scale_fraction < 1:
+            raise ValueError('Invalid temporal scaling range.')
+        self.temporal_scale_fraction = temporal_scale_fraction
+
+    def setup(self, stage=None):
+        super().setup(stage)
+        if stage == 'fit':
+            self.data['train'] = _TemporalRateSplit(self.data['train'], self)
