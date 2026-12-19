@@ -1,0 +1,39 @@
+{
+  "best_checkpoint": "results/experiments/cifar10dvs_search_combined_v1/pc2_adamw002_ls005_confirmation/DTH_SE_adLIF/CIFAR10DVS/seed_42/ckpt/epoch=39-step=2280.ckpt",
+  "completed_epochs": 40,
+  "delta_matched_pp": 1.3333320617675781,
+  "frozen_seed123": {
+    "git_commit": "272e34bcf81705d940261b0ea8bd532879e00640",
+    "receipt": "results/experiments/cifar10dvs_search_combined_v1/contributors/pc2_ls005/OPTIMIZATION_RESULT.json",
+    "source_sha256": "248bd58951bd16876da26750efe58064695d8606dfad4a6ac26f37bad49ee380",
+    "validation_accuracy": 0.597777783870697
+  },
+  "hashes": {
+    "FULL_RUN_CONFIG.json": "ed406a6335d3851ca7f7e84c88d28262a3cc93286cf023e160b292ccad0fa863",
+    "LAUNCH_ENVIRONMENTS.json": "89f502a6c8321ca0b3ac42b286860b94ab4cadf6d7d3a5d280984a0cd55ffdd0",
+    "best_checkpoint": "2227fc73a3e39a88351b190b11e05b842d380db6cc9192c006f9498c6576ac22",
+    "last_checkpoint": "2227fc73a3e39a88351b190b11e05b842d380db6cc9192c006f9498c6576ac22",
+    "logs/mlp_snn/version_0/metrics.csv": "f89c5b9c2f49379d0f23ff80f0a669ccd31d86c35816be96c6089aa30574f660"
+  },
+  "manifest_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+  "matched_reference": {
+    "path": "results/experiments/cifar10dvs_dth_channel_dropout_confirmation_v1/DTH_SE_adLIF/CIFAR10DVS/seed_42/SPATIAL_SHIFT_RESULT.json",
+    "sha256": "669444c615350aad2015f07ceb22ac200c4f8889e5b9c6ddd026e89202cca850",
+    "validation_accuracy": 0.5555555820465088
+  },
+  "max_shift": 2,
+  "model": "DTH_SE_adLIF",
+  "parameters": 1139640,
+  "runtime_seconds": 706.9618062973022,
+  "scientific_sha256": "5818718d6618e01db0ee1df2676664b3885551726b19c11f24f66607dee268d2",
+  "seed": 42,
+  "selected_epoch": 39,
+  "status": "verified",
+  "study": "cifar10dvs_search_combined_v1",
+  "train_accuracy": 0.7652778029441833,
+  "train_ce": 0.8949241638183594,
+  "train_hard_ce": 0.7074903249740601,
+  "validation_accuracy": 0.5688889026641846,
+  "validation_ce": 1.2763482332229614,
+  "variant": "pc2_adamw002_ls005_confirmation"
+}

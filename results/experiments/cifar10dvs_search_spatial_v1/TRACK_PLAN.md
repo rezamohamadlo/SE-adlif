@@ -11,7 +11,7 @@ Reference [configuration](../cifar10dvs_dth_channel_dropout_v1/DTH_SE_adLIF/CIFA
 | `delayed_pool` | Completed and locally verified, 55.72% (−3.06 pp) | Delay first reduction until after full-resolution convolution and recording-wise dropout. [Frozen settings and identity](registered/delayed_pool.json), [verified result](delayed_pool/DTH_SE_adLIF/CIFAR10DVS/seed_123/SPATIAL_SEARCH_RESULT.json). |
 | `space_to_depth` | Completed and locally verified, 57.50% (−1.28 pp) | Preserve the four spatial offsets explicitly before a learned convolution. [Frozen settings and identity](registered/space_to_depth.json), [verified result](space_to_depth/DTH_SE_adLIF/CIFAR10DVS/seed_123/SPATIAL_SEARCH_RESULT.json). |
 | `large_kernel` | Completed and locally verified, 57.06% (−1.72 pp) | Larger receptive fields with the original stride and max pooling. [Frozen settings and identity](registered/large_kernel.json), [verified result](large_kernel/DTH_SE_adLIF/CIFAR10DVS/seed_123/SPATIAL_SEARCH_RESULT.json). |
-| `learned_pool` | Hypothesis | Learn local depthwise spatial reduction instead of the terminal max pool. |
+| `learned_pool` | Registered, preflight passed | Learn local depthwise spatial reduction instead of the terminal max pool. [Frozen settings and identity](registered/learned_pool.json). |
 
 The next candidate depends on measured performance and runtime. Prior [roadmap](../../../manuscript/drafts/v05/roadmap.md) and saved configurations cover original dropout, spatial/temporal shifts, event counts, width, weight decay, flip/Cutout, convolutional screen, channel-dropout confirmation, pooled refinement and architecture screen. The previous best 40-epoch spatial stems are pooled (58.78% with dropout), 8x8 residual (58.78%), third convolution (58.67%), and wide stem (57.78%). Mixed pooling (57.33%) and framewise GroupNorm (54.44%) were weaker. None used full-resolution first convolution followed by pooling, pixel unshuffle, 5x5 kernels, or depthwise learned pooling.
 
@@ -40,6 +40,10 @@ Fetched PC2 at `25a93d57`. Its ten completed trials conclude that the top 40-epo
 ## Round 3 outcome
 
 The 5x5 stem completed 40/40 epochs in 686.94 seconds, selected epoch 38 (index 37), validation accuracy 57.055557%, CE 1.376502, online augmented training accuracy 77.055556%, CE 0.639329, 1,148,344 parameters. The difference is −1.72 pp from the matched reference and −1.83 pp from the 60-epoch prior best. The original pooled stem remains the strongest supported architecture. The next coordinator job is the [frozen seed-42 PC2 confirmation](../cifar10dvs_search_combined_v1/TRACK_PLAN.md), followed by the remaining learned spatial reduction hypothesis. PC3 at `9abc62dd` completed causal occupancy at 57.28%, retained its 59.00% scale10 leader, and is correcting a Mixup startup failure. No duplicate configuration.
+
+## Round 4 registration
+
+The [seed-42 confirmation](../cifar10dvs_search_combined_v1/pc2_adamw002_ls005_confirmation/DTH_SE_adLIF/CIFAR10DVS/seed_42/CONFIRMATION_RESULT.json) reached 56.89% (+1.33 pp vs matched seed-42 control); the two-seed mean of the frozen PC2 recipe is 58.33% vs 57.17% matched control. PC3 at `0a4113e8` improved its leader to 59.39% with recording Mixup 0.2 and registered 0.1. No peer variant duplicates the learned spatial reduction. `learned_pool` replaces terminal max pooling with a learned depthwise 3x3 stride-2 convolution and ReLU, preserving the original first and second convolution, 2,048 DTH features, and all non-spatial settings. Preflight passed on RTX 4090, no active Python job, 180.43 GB free. Estimated 11–14 minutes.
 
 ## Execution
 

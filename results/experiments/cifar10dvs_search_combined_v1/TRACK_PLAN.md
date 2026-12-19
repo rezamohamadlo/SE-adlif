@@ -27,6 +27,20 @@ PC2 closed its first evidence round at `25a93d57`, with ten locally verified tri
 
 The [seed-42 registered plan](registered/pc2_adamw002_ls005_confirmation_seed_42.json) holds all scientific settings fixed except training and paired augmentation seed. The seed-42 matched channel-dropout baseline is 55.56% (CE 1.3673); the seed-42 pooled no-channel-dropout baseline was 57.33%. Ordinary validation only, separate from seed-123 ranking. Preflight passed. Expected 11–14 minutes; the run's own last checkpoint is the only resume source.
 
+## Seed-42 confirmation outcome
+
+Completed 40/40 epochs, selected epoch 40 (index 39). Locally verified validation accuracy 56.888890%, hard-label CE 1.276348, online training accuracy 76.527780%, smoothed CE 0.894924, hard-label CE 0.707490, 1,139,640 parameters, runtime 706.96 seconds. Gain +1.33 pp over seed-42 matched control, −0.44 pp from seed-42 pooled no-channel-dropout control. [Local confirmation receipt](pc2_adamw002_ls005_confirmation/DTH_SE_adLIF/CIFAR10DVS/seed_42/CONFIRMATION_RESULT.json).
+
+| Training seed | Matched control | Frozen PC2 recipe | Paired gain (pp) |
+|---|---:|---:|---:|
+| 123 | 58.78% | 59.78% | +1.00 |
+| 42 | 55.56% | 56.89% | +1.33 |
+| Mean ± sample SD (n=2) | 57.17 ± 2.28% | 58.33 ± 2.04% | +1.17 ± 0.24 |
+
+The recipe improved both matched channel-dropout controls. The 60% target has not been reached. This is a fixed validation split with only two training seeds, including the seed used for selection. The separate seed-123 ranking remains 59.78% (PC2) and the official test stays reserved.
+
+PC3 fetched at `0a4113e8`, recording Mixup with Beta(0.2,0.2) reached 59.39% and a 0.1 dose is registered. Mixup changes supervised targets; combining directly with label smoothing would introduce another target regularization interaction. Consider the best Mixup dose with the independently verified unsmoothed AdamW stem-decay recipe after the lighter dose completes. The next local job is the registered [learned pooling spatial trial](../cifar10dvs_search_spatial_v1/TRACK_PLAN.md).
+
 ```powershell
 .\.venv\Scripts\python.exe -m scripts.run_cifar10dvs_pc1_confirmation --check-only --register
 .\.venv\Scripts\python.exe -m scripts.run_cifar10dvs_pc1_confirmation
