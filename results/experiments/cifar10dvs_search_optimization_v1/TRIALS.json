@@ -30,5 +30,13 @@
     "deviation": "AdamW with 0.02 decay on the two stem kernels and zero decay elsewhere; LR 0.003 through epoch 31 and 0.0018 for epochs 32 to 40",
     "rationale": "At decay 0.02, validation CE was lowest at epoch 28 and validation accuracy and CE oscillated during the final five epochs. Retain the first 31 epochs of the better recipe and try a mild reduction in the remaining nine. Earlier Adam reduced by 0.3 after epoch 25, which is an earlier, larger change on a different optimizer recipe.",
     "estimate_minutes": 12
+  },
+  "adamw_stem_001": {
+    "optimization": {
+      "stem_weight_decay": 0.01
+    },
+    "deviation": "AdamW at LR 0.003 with decoupled weight decay 0.01 only on spatial_stem.0.weight and spatial_stem.2.weight; zero decay on every other parameter; reference plateau schedule and 40 epochs",
+    "rationale": "At constant LR, 0.02 decay improved on the unregularized reference and 0.04 reduced accuracy. The late LR reduction also fell below the 0.02 constant-LR recipe. Test the lighter 0.01 dose on the same AdamW groups and schedule before pursuing a different objective.",
+    "estimate_minutes": 12
   }
 }
