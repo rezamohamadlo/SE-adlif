@@ -19,7 +19,8 @@
 | rotate_scale10 | Deferred | Both affine transforms, original shift | Pending | Rotation alone reduced accuracy; reconsider only if further evidence supports an interaction. |
 | surface50 | Completed and verified | [Full resolved config](surface50/DTH_SE_adLIF/CIFAR10DVS/seed_123/FULL_RUN_CONFIG.json), `2f9455cbfcddc2e587f58ff8c6a4ba14d163357418a9852aa2d995361b417357` | 57.28% (−1.50 pp) | Causal occupancy surface (half-life one bin), same 48 steps/shape and original training-only two-pixel shift. |
 | mixup02 | Completed and verified after fresh retry; startup failure preserved | [Full resolved config](mixup02/DTH_SE_adLIF/CIFAR10DVS/seed_123/FULL_RUN_CONFIG.json), `b2ab8ab6764c376c24469e7bf3f31ff84d9f078a00f619d6be19679e959df8dd` | **59.39% (+0.61 pp)** | Train-only paired-record interpolation, Beta(0.2,0.2) weights, original shifts and hard-label validation. |
-| mixup01 | Preflight passed; pending execution | [Full resolved config](mixup01/DTH_SE_adLIF/CIFAR10DVS/seed_123/FULL_RUN_CONFIG.json), `d4424c759ecf172aff11ca6374494bcbb846e5d26920ac3195a7490dc28d955e` | Pending | Milder mixing, Beta(0.1,0.1); same original optimizer and 40 epochs. |
+| mixup01 | Completed and verified | [Full resolved config](mixup01/DTH_SE_adLIF/CIFAR10DVS/seed_123/FULL_RUN_CONFIG.json), `d4424c759ecf172aff11ca6374494bcbb846e5d26920ac3195a7490dc28d955e` | **59.78% (+1.00 pp)** | Milder mixing, Beta(0.1,0.1); same original optimizer and 40 epochs. |
+| mixup005 | Preflight passed; pending execution | [Full resolved config](mixup005/DTH_SE_adLIF/CIFAR10DVS/seed_123/FULL_RUN_CONFIG.json), `fdb55ffd736ca089933ed8a496571b6df22e39186c0d59193dec67ed2fedcf2c` | Pending | Beta(0.05,0.05) tests the dose between 0.1 and the unaugmented Mixup control; original 40-epoch budget. |
 | event-count intensity | Pending transfer | Existing sealed count cache; exact recipe to register on availability | Pending | Test a materially distinct intensity encoding with the current pooled DTH model. |
 
 The first candidate's zero-rotation/unit-scale translation parity and temporal coherence were verified on synthetic binary frames. Preflight compared all resolved settings to the authenticated matched control, verified the local packed cache, and scanned historical CIFAR10-DVS configurations for duplicate scientific identities. CUDA 12.4 PyTorch 2.6.0 on RTX 4090 is available; no Python training process was active at initial inspection, with approximately 246 GB free on the results drive. A recent local 40-epoch architecture trial took about 15 minutes by timestamps, so estimate 15–25 minutes for the first candidate and refine once epochs start. Other GPU desktop/game activity was observed.
@@ -62,6 +63,12 @@ The first attempt exited before the first training step (no checkpoint or comple
 
 Fetched PC1 at `a778af32` (5x5 stem completed, below the pooled reference; PC2 seed-42 confirmation frozen) and PC2 at `25a93d57` (top 59.78% stem-only AdamW and smoothing). No duplicate. `mixup02` is a new concrete PC3 combination proposal for PC1, with exact code in this branch and the verified config/receipt; PC3 does not execute cross-track combinations. In any future combination, the paired-target CE must be preserved and any smoothing interaction explicitly registered. Test remains reserved. Count cache still absent.
 
+## Round 6 evidence (2026-12-19)
+
+`mixup01` completed 40/40 epochs in 697.91 seconds (11.63 min). Best checkpoint selected at epoch index 39 (40th epoch), ordinary validation accuracy 59.777778% (1076/1800), CE 1.210195, target-weighted training correctness 69.537824%, weighted two-target training CE 0.937804, 1,139,640 parameters. Difference from the common control is +0.999999 pp and from the best prior 60-epoch LR refinement +0.888890 pp. [Verified receipt](mixup01/DTH_SE_adLIF/CIFAR10DVS/seed_123/SPATIAL_SHIFT_RESULT.json) includes raw history and checkpoint SHA-256 hashes. The CSV's selected training epoch row gives the stated values (callback summary uses 73.68% and CE 0.834186). This is the best PC3 result, tied with PC2's best published seed-123 result in accuracy, with lower CE. It is five additional correct recordings short of strictly exceeding 60%. Lowering alpha from 0.2 to 0.1 improves peak accuracy by 0.39 pp with somewhat higher validation CE. Test alpha 0.05 to bracket the lighter augmentation dose against the original control. Both Mixup leaders selected their final epoch; a longer fresh budget is also worth testing if the dose investigation supports it. No training budget extension has been executed in PC3 yet.
+
+PC1 fetched at `23295636`; the frozen PC2 seed-42 confirmation reached 56.89%, improving the corresponding channel-dropout baseline by 1.33 pp. PC1's stated next potential combination is the best Mixup dose with PC2's unsmoothed stem-only AdamW decay 0.02. Publish the exact 0.1 contribution and permit PC1 to choose from the dose results. PC2 remains at `25a93d57`. No duplicate PC3 input dose. Count-cache files remain missing; binary-cache search continues.
+
 ## Launch and follow-up
 
 ```powershell
@@ -77,6 +84,8 @@ Fetched PC1 at `a778af32` (5x5 stem completed, below the pooled reference; PC2 s
 .\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_input_search --variant mixup02
 .\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_input_search --variant mixup01 --check-only
 .\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_input_search --variant mixup01
+.\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_input_search --variant mixup005 --check-only
+.\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_input_search --variant mixup005
 ```
 
 The run's own last checkpoint is the sole resume source. Track runtime under the candidate root and preserve raw logs/checkpoints locally. After each completion, authenticate selection and publish the compact config/receipt/environment/summary and updated candidate register. The search target is strictly above 60% ordinary validation accuracy; keep iterating after exceeding it. All seed-123 findings are exploratory.
