@@ -77,5 +77,14 @@
     "deviation": "Fresh 60-epoch budget with the leading fixed LR 0.003 AdamW recipe, kernel-only decay 0.02 and train-only smoothing 0.05",
     "rationale": "The leading 40-epoch recipe selected the final epoch and improved both accuracy and CE over the matched 40-epoch control. The warmup with higher LR fell short. Test whether a longer budget helps the leading recipe and compare separately with the earlier 60-epoch Adam late-decay record. This trial changes budget only relative to the 40-epoch leader.",
     "estimate_minutes": 19
+  },
+  "adamw_stem_002_ls0025": {
+    "optimization": {
+      "stem_weight_decay": 0.02
+    },
+    "label_smoothing": 0.025,
+    "deviation": "Train-only label smoothing epsilon 0.025 on the constant-LR AdamW stem decay 0.02 recipe; ordinary hard-label CE and accuracy on validation; 40 epochs",
+    "rationale": "At 40 epochs, no smoothing reached 59.72%, epsilon 0.05 reached 59.78%, and epsilon 0.075 reached 57.61%. The 60-epoch epsilon 0.05 run improved on the prior matched-budget control but not the 40-epoch leader. Test an intermediate dose at the better 40-epoch budget to see whether it retains the CE benefit while improving accuracy.",
+    "estimate_minutes": 13
   }
 }
