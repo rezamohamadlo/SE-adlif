@@ -1,0 +1,351 @@
+{
+  "local_runs": [
+    {
+      "destination": "results/experiments/cifar10dvs_dth_pooled_refinement_v1/channel_dropout_20/DTH_SE_adLIF/CIFAR10DVS/seed_123",
+      "files": {
+        ".hydra/config.yaml": {
+          "bytes": 5024,
+          "sha256": "db9a0d8658e30ac9f0a42a4facee21a7b9f662dd5ce85a604490b2d28f898372"
+        },
+        ".hydra/hydra.yaml": {
+          "bytes": 6478,
+          "sha256": "366be3bbde87351d659926f41c7760aecd6f6a6603e6685dd5566ce7bcd2c3cd"
+        },
+        ".hydra/overrides.yaml": {
+          "bytes": 1519,
+          "sha256": "de2e3b286e6c2f41c7c76ebfb540e80b7f29f11586f4a64bc073259c3a41ae22"
+        },
+        "FULL_RUN_CONFIG.json": {
+          "bytes": 6442,
+          "sha256": "dc1690e264b634af5bc2ecc10fa695b97642921c386b471689687d133a6a74e6"
+        },
+        "LAUNCH_ENVIRONMENTS.json": {
+          "bytes": 694,
+          "sha256": "e54280e7f1dea97c8bd64b338bb5fdc277288b4e6d8bc9aecc1adebfe917c9f5"
+        },
+        "SPATIAL_SHIFT_RESULT.json": {
+          "bytes": 1383,
+          "sha256": "87ec70b898d026f1dcd9172d9383c15aa7672de748328380429bbda1706b42cc"
+        },
+        "TRAINING_SUMMARY.md": {
+          "bytes": 2521,
+          "sha256": "1f93b19177e20734544717497731d489e5763b256bcafd4b69e429add9e80faa"
+        },
+        "ckpt/epoch=36-step=2109.ckpt": {
+          "bytes": 13741778,
+          "sha256": "222306af7dbe6de5d84e256a43d97cf220475b41ebe704781e43581ab6b6614f"
+        },
+        "ckpt/last.ckpt": {
+          "bytes": 13741778,
+          "sha256": "7f286ad26799175dbeca6dfdaa296d60d74aa439f4e44560b605f2692919fc98"
+        },
+        "logs/mlp_snn/version_0/hparams.yaml": {
+          "bytes": 5468,
+          "sha256": "69f6f44a6b1b36ccf03ae41d0878617c0311b1ff9a4a0fdb8b1499485df1cd8b"
+        },
+        "logs/mlp_snn/version_0/metrics.csv": {
+          "bytes": 7886,
+          "sha256": "0b3abb2df06a1f56e4bb425162fbcc245c055ec513522798836acdd1feea7cc2"
+        },
+        "out.log": {
+          "bytes": 42,
+          "sha256": "8043cea1a7c26f10fcba73bab23739877ede62ce7b9d2ea075f3dad4cd2caa7f"
+        }
+      },
+      "git_commit": "9c4a66dd38f722f1229d7b1ae804320819ffc0ed",
+      "origin": "PC1",
+      "tracked_diff_sha256": "d2d0ed427bee9541f35aa75f76b62499a4fb2fc65c84a2a633f38df595670d5d",
+      "variant": "channel_dropout_20"
+    },
+    {
+      "destination": "results/experiments/cifar10dvs_dth_pooled_refinement_v1/late_lr_drop/DTH_SE_adLIF/CIFAR10DVS/seed_123",
+      "files": {
+        ".hydra/config.yaml": {
+          "bytes": 5060,
+          "sha256": "463a54174597fbcb3891357c7c4e5dcec478f93e63346cfa83faa5f4883d1779"
+        },
+        ".hydra/hydra.yaml": {
+          "bytes": 6546,
+          "sha256": "8b7c28136cbcc9d7673d8aa62b5da0874f63e2294945148b2c5c430e1b138874"
+        },
+        ".hydra/overrides.yaml": {
+          "bytes": 1561,
+          "sha256": "438600132f1ee50f1ded898640fe9e7c9cbb81432783631cf588a4fa2049a8b8"
+        },
+        "FULL_RUN_CONFIG.json": {
+          "bytes": 6488,
+          "sha256": "c7792dcac502746fe4986516c93157e3d3138571aeb75831281df0012929b89d"
+        },
+        "LAUNCH_ENVIRONMENTS.json": {
+          "bytes": 694,
+          "sha256": "c40ccc34a3b14f48eb9126f356716e38f6c4eb2646dcf1c08f01559c99bdfaa8"
+        },
+        "SPATIAL_SHIFT_RESULT.json": {
+          "bytes": 1371,
+          "sha256": "bfafd751e347bdc79fd674de2da0b1067f0a06c146a89c13b8c7e7d59b09647f"
+        },
+        "TRAINING_SUMMARY.md": {
+          "bytes": 2516,
+          "sha256": "0d416ef397351f1d036d0a0d98d14065274a9c818953386c2f3957e739fab2de"
+        },
+        "ckpt/epoch=38-step=2223.ckpt": {
+          "bytes": 13741970,
+          "sha256": "fea8c47cbd1efd350916a2371c1ad745881d894a3ee74ab46c303a3676ec32b3"
+        },
+        "ckpt/last.ckpt": {
+          "bytes": 13741970,
+          "sha256": "6ac544bad1c8e6a635a2279056b99298389ed165da6cf01c15de46ca65a25b90"
+        },
+        "logs/mlp_snn/version_0/hparams.yaml": {
+          "bytes": 5508,
+          "sha256": "21455a18c42fb94ddde25725fc312e837336aebb22553af29c307b1371756ce6"
+        },
+        "logs/mlp_snn/version_0/metrics.csv": {
+          "bytes": 7887,
+          "sha256": "effb26885c8522d82fcb787897bccd29e64966b8bfc356c9aa981b37e1eda75e"
+        },
+        "out.log": {
+          "bytes": 42,
+          "sha256": "8043cea1a7c26f10fcba73bab23739877ede62ce7b9d2ea075f3dad4cd2caa7f"
+        }
+      },
+      "git_commit": "792c1212acca94c0a77e46bbc4c5540901531836",
+      "origin": "PC1",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "variant": "late_lr_drop"
+    }
+  ],
+  "source_files_sha256": "f0fa88f99f1ebe23cca65fc081a62e7ed8fca3dcbe0246d84b7334dc2c087fd8",
+  "study": "cifar10dvs_dth_pooled_refinement_v1",
+  "transferred_runs": [
+    {
+      "destination": "results/experiments/cifar10dvs_dth_pooled_refinement_v1/group_norm/DTH_SE_adLIF/CIFAR10DVS/seed_123",
+      "files": {
+        ".hydra/config.yaml": {
+          "bytes": 5048,
+          "sha256": "6de0e3cd6226e526f61b59f01e6436eafac2e36d9156e8dc68a24fe658f6986d"
+        },
+        ".hydra/hydra.yaml": {
+          "bytes": 6560,
+          "sha256": "9902df708d8de798f9f5a4f3cd4b774bb265c3197c1d1e8e76a54e77a2fc8e35"
+        },
+        ".hydra/overrides.yaml": {
+          "bytes": 1549,
+          "sha256": "152cce84e7c4ed8124d496d317962f78242209c1aa325cd5e854c5db904dc206"
+        },
+        "FULL_RUN_CONFIG.json": {
+          "bytes": 6471,
+          "sha256": "542f5b62c15eb346ff0d19190553f74bf52be0510eb1635495259aefcbcb31d9"
+        },
+        "LAUNCH_ENVIRONMENTS.json": {
+          "bytes": 694,
+          "sha256": "7b8595600dd6ea8e9d59175673c9fdbb59b03aabc83106eb103413301835bd06"
+        },
+        "SPATIAL_SHIFT_RESULT.json": {
+          "bytes": 1367,
+          "sha256": "cd943759966191123b40f33571eb9bcfe9c4a0872f28460f68f8638b74424f9a"
+        },
+        "TRAINING_SUMMARY.md": {
+          "bytes": 2513,
+          "sha256": "6b98a29bc4b148853867dd7edff008a370f3ea3f04b425b4589e1e2b7512e041"
+        },
+        "ckpt/epoch=39-step=2280.ckpt": {
+          "bytes": 13742162,
+          "sha256": "756de417e1891a289a8e6cda75c1a6898179139020914e7206b12789d91be708"
+        },
+        "ckpt/last.ckpt": {
+          "bytes": 13742162,
+          "sha256": "756de417e1891a289a8e6cda75c1a6898179139020914e7206b12789d91be708"
+        },
+        "logs/mlp_snn/version_0/hparams.yaml": {
+          "bytes": 5494,
+          "sha256": "acdc8b19caa5d1f7f3b5778128909ad5f7176396de6341f6d4be42c9468b68cc"
+        },
+        "logs/mlp_snn/version_0/metrics.csv": {
+          "bytes": 7848,
+          "sha256": "3aa217cec21c1ca838e87e35a1d830d6bb59c0ebf34eddec6681e66df64eb14b"
+        },
+        "out.log": {
+          "bytes": 42,
+          "sha256": "8043cea1a7c26f10fcba73bab23739877ede62ce7b9d2ea075f3dad4cd2caa7f"
+        }
+      },
+      "git_commit": "9071feea968709d962c167c0ce9ce5e998ce246e",
+      "origin": "PC2",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "variant": "group_norm"
+    },
+    {
+      "destination": "results/experiments/cifar10dvs_dth_pooled_refinement_v1/horizontal_flip/DTH_SE_adLIF/CIFAR10DVS/seed_123",
+      "files": {
+        ".hydra/config.yaml": {
+          "bytes": 5118,
+          "sha256": "0df08b816bbc6f63992611bc5433560dd808043a4336ce816cb455eb81a37879"
+        },
+        ".hydra/hydra.yaml": {
+          "bytes": 6759,
+          "sha256": "48c56f7f4562024917df5087e13f053bf94e4dc24159fc9179be8bda1f5e7e4a"
+        },
+        ".hydra/overrides.yaml": {
+          "bytes": 1640,
+          "sha256": "ac5526d56892c825748c06b8f7b11d9acc975193993832b97c9ca4db8421a77f"
+        },
+        "FULL_RUN_CONFIG.json": {
+          "bytes": 6548,
+          "sha256": "6ddc98f732d3809ac07d832cdd6f8624b4c30a3776d74bac45a136e6175b1768"
+        },
+        "LAUNCH_ENVIRONMENTS.json": {
+          "bytes": 694,
+          "sha256": "7b8595600dd6ea8e9d59175673c9fdbb59b03aabc83106eb103413301835bd06"
+        },
+        "SPATIAL_SHIFT_RESULT.json": {
+          "bytes": 1377,
+          "sha256": "73321cdc24f8508252aede888fd9af4ce0bf1f64a00e410a7a5405920493915a"
+        },
+        "TRAINING_SUMMARY.md": {
+          "bytes": 2518,
+          "sha256": "bcde2aeea41832dc78ee3628f296cc4fd5335a213acd49f1a5cd52b89d8a1eac"
+        },
+        "ckpt/epoch=37-step=2166.ckpt": {
+          "bytes": 13742354,
+          "sha256": "16d5356b49203b6fe4d0542eab7a93dccd207068440912802ba780fb9a08ee31"
+        },
+        "ckpt/last.ckpt": {
+          "bytes": 13742354,
+          "sha256": "4c269b992c6288389909742729c15767b40f597195088fff00876d0bee3a39eb"
+        },
+        "logs/mlp_snn/version_0/hparams.yaml": {
+          "bytes": 5570,
+          "sha256": "74f8359b577918a400521d17b24908027aaec01021549808b0305745e420d491"
+        },
+        "logs/mlp_snn/version_0/metrics.csv": {
+          "bytes": 7861,
+          "sha256": "4aa345f1a971df6b30bcd2adacdf5dcbff30450e79d7b5706d31fecb07eca780"
+        },
+        "out.log": {
+          "bytes": 42,
+          "sha256": "8043cea1a7c26f10fcba73bab23739877ede62ce7b9d2ea075f3dad4cd2caa7f"
+        }
+      },
+      "git_commit": "9071feea968709d962c167c0ce9ce5e998ce246e",
+      "origin": "PC2",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "variant": "horizontal_flip"
+    },
+    {
+      "destination": "results/experiments/cifar10dvs_dth_pooled_refinement_v1/mixed_pool/DTH_SE_adLIF/CIFAR10DVS/seed_123",
+      "files": {
+        ".hydra/config.yaml": {
+          "bytes": 5028,
+          "sha256": "cf7c86aafd9dc5371af43756c32f97e3857e36f269a214914c039e22c5e4f048"
+        },
+        ".hydra/hydra.yaml": {
+          "bytes": 6421,
+          "sha256": "d290aaa59ca9c802ac06c17cb6e6e38a5d1a00cb9c8803928f0629d88ac4be23"
+        },
+        ".hydra/overrides.yaml": {
+          "bytes": 1526,
+          "sha256": "69b5b5066e1cc8d0080528c66cd6fd4a660f219159ab4579eb41892098f31424"
+        },
+        "FULL_RUN_CONFIG.json": {
+          "bytes": 6451,
+          "sha256": "278ad4fc392ac72d9f9c2b59b1a4cc2876c9e244cfcda97a6bc231bdb48014f4"
+        },
+        "LAUNCH_ENVIRONMENTS.json": {
+          "bytes": 710,
+          "sha256": "98ac08c31c61aecaacad927709af86296f48df9ceb54040d57cfcc13664a8d86"
+        },
+        "SPATIAL_SHIFT_RESULT.json": {
+          "bytes": 1367,
+          "sha256": "eb582899c6880f429703346f4f42458cce8abd7dfbf11180eec241f46548beff"
+        },
+        "TRAINING_SUMMARY.md": {
+          "bytes": 2513,
+          "sha256": "8c6644a85ec1d61e7b83c10f34647e0e37872c98a7e8f3b52297093b96ffcdae"
+        },
+        "ckpt/epoch=36-step=2109.ckpt": {
+          "bytes": 13741842,
+          "sha256": "ca3bd66b9bb9fb48c45e19c05341e721cda70ebe370b0bcd39625f3d102f651a"
+        },
+        "ckpt/last.ckpt": {
+          "bytes": 13741842,
+          "sha256": "5f391048076b85ac52035dfd687cacb9a9596e734c3705b9f8391582c1c13b8d"
+        },
+        "logs/mlp_snn/version_0/hparams.yaml": {
+          "bytes": 5474,
+          "sha256": "5b9335b59383e2110426e43ace3c6e1035ae1659c2b052a727d91f033ba3b798"
+        },
+        "logs/mlp_snn/version_0/metrics.csv": {
+          "bytes": 7867,
+          "sha256": "b04eb91fad793c3a2c8da8295332a461c1fe59e2d50a9229fc9a3abebedd1eac"
+        },
+        "out.log": {
+          "bytes": 42,
+          "sha256": "8043cea1a7c26f10fcba73bab23739877ede62ce7b9d2ea075f3dad4cd2caa7f"
+        }
+      },
+      "git_commit": "792c1212acca94c0a77e46bbc4c5540901531836",
+      "origin": "PC3",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "variant": "mixed_pool"
+    },
+    {
+      "destination": "results/experiments/cifar10dvs_dth_pooled_refinement_v1/late_lr_drop_60/DTH_SE_adLIF/CIFAR10DVS/seed_123",
+      "files": {
+        ".hydra/config.yaml": {
+          "bytes": 5084,
+          "sha256": "a0ebd5201bd27d00bcce9ec1a7931320eb9395df0a8891bbce79292959061e5a"
+        },
+        ".hydra/hydra.yaml": {
+          "bytes": 6590,
+          "sha256": "5b82a123e8fd6f53c91094cc6c25d93570866d3ed217067a1daee8124dcc7d84"
+        },
+        ".hydra/overrides.yaml": {
+          "bytes": 1605,
+          "sha256": "c30e6506e2142557f8517f68ba50f7410672dd3359509347be769238d576c59b"
+        },
+        "FULL_RUN_CONFIG.json": {
+          "bytes": 6512,
+          "sha256": "5e00795d1d3572b32c91f980b18616ffaf8b35bafb3fd02eb5129922917ddaa2"
+        },
+        "LAUNCH_ENVIRONMENTS.json": {
+          "bytes": 710,
+          "sha256": "98ac08c31c61aecaacad927709af86296f48df9ceb54040d57cfcc13664a8d86"
+        },
+        "SPATIAL_SHIFT_RESULT.json": {
+          "bytes": 1377,
+          "sha256": "0b0b9becd9b6130708f7186d34b770679e076624618e71277510b913e5bc490f"
+        },
+        "TRAINING_SUMMARY.md": {
+          "bytes": 2519,
+          "sha256": "68574011cebfb340523b8f8583d1b6455bf46bd40fb5742ab1b62063f92971c7"
+        },
+        "ckpt/epoch=54-step=3135.ckpt": {
+          "bytes": 13741970,
+          "sha256": "69af29975e3791dc88cf52a5d921ee88a6df6de8a790ad582518645ae578ab8b"
+        },
+        "ckpt/last.ckpt": {
+          "bytes": 13741970,
+          "sha256": "76ae343bc95f9328cfeb387061d509faa7069019da3fb02806171f697060a163"
+        },
+        "logs/mlp_snn/version_0/hparams.yaml": {
+          "bytes": 5532,
+          "sha256": "da795d4a2e7b35494960219b7eefb8d1a92911b44b022c9d1696d5839ae0c3db"
+        },
+        "logs/mlp_snn/version_0/metrics.csv": {
+          "bytes": 11911,
+          "sha256": "46110b38989218c85afe05998fc09e08b76932327dd8c2360a69820381872242"
+        },
+        "out.log": {
+          "bytes": 42,
+          "sha256": "8043cea1a7c26f10fcba73bab23739877ede62ce7b9d2ea075f3dad4cd2caa7f"
+        }
+      },
+      "git_commit": "792c1212acca94c0a77e46bbc4c5540901531836",
+      "origin": "PC3",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "variant": "late_lr_drop_60"
+    }
+  ],
+  "verified_date": "2026-12-19"
+}

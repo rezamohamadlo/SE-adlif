@@ -12,7 +12,13 @@
 
 ## اجرا و انتقال
 
-هر رایانه فقط خط مربوط به خود را از ریشهٔ مخزن اجرا می‌کند. دو کار روی هر رایانه پیاپی‌اند. رایانهٔ ۱ از `.venv` و رایانه‌های ۲ و ۳ از `.ven` استفاده می‌کنند. گزینهٔ `--check-only` پیکربندی، مرجع، داده و پوشهٔ نتیجهٔ هر دو کار را بررسی می‌کند. اجرای رایانهٔ ۱ پس از پایان کار جاری روی همان کارت گرافیک آغاز می‌شود. [فرمان‌ها](../../command.txt)
+هر رایانه فقط خط مربوط به خود را از ریشهٔ مخزن اجرا می‌کند. دو کار روی هر رایانه پیاپی‌اند. رایانهٔ ۱ از `.venv` و رایانه‌های ۲ و ۳ از `.ven` استفاده می‌کنند. گزینهٔ `--check-only` پیکربندی، مرجع، داده و پوشهٔ نتیجهٔ هر دو کار را بررسی می‌کند.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.run_cifar10dvs_dth_pooled_refinement --pc 1
+.\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_dth_pooled_refinement --pc 2
+.\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_dth_pooled_refinement --pc 3
+```
 
 کد و رکوردهای کوچک مرجع از Git دریافت می‌شوند. در صورت وجود کش قبلی، کپی دستی قبل از اجرا لازم نیست. در صورت نبود کش، `PILOT_DATA_MANIFEST.json` و `pilot_frames_packed.npy` باید در `data/CIFAR10DVS/` قرار بگیرند. [مانیفست کش](../../results/provenance/cifar10dvs-full-v1-data.json)
 
