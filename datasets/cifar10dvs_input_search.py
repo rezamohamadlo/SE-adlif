@@ -1,0 +1,65 @@
+"""Recording-coherent, training-only affine augmentation of binary frames."""
+
+import math
+from random import Random
+
+import numpy as np
+import torch
+from torch.utils.data import Dataset
+
+from datasets.cifar10dvs import CIFAR10DVSLDM
+from datasets.cifar10dvs_spatial_shift import SpatialShiftCIFAR10DVS
+
+
+def affine_frames(frames, side, dx, dy, angle_degrees, scale):
+    """Inverse nearest-neighbor sampling, with zero fill and shared geometry."""
+    center = (side - 1) / 2
+    y, x = np.indices((side, side), dtype=np.float64)
+    x = x - center - dx
+    y = y - center - dy
+    angle = math.radians(angle_degrees)
+    cosine, sine = math.cos(angle), math.sin(angle)
+    source_x = np.rint((cosine * x + sine * y) / scale + center).astype(np.intp)
+    source_y = np.rint((-sine * x + cosine * y) / scale + center).astype(np.intp)
+    valid = (source_x >= 0) & (source_x < side) & (source_y >= 0) & (source_y < side)
+    indices = np.clip(source_y, 0, side - 1) * side + np.clip(source_x, 0, side - 1)
+    source = frames.numpy().reshape(-1, 2, side * side)
+    transformed = source[..., indices.ravel()]
+    transformed[..., ~valid.ravel()] = 0
+    return torch.from_numpy(np.ascontiguousarray(transformed.reshape(frames.shape)))
+
+
+class _AffineTrainingSplit(Dataset):
+    def __init__(self, source, datamodule):
+        self.source = source
+        self.datamodule = datamodule
+
+    def __len__(self):
+        return len(self.source)
+
+    def __getitem__(self, index):
+        frames, label, blocks = self.source[index]
+        data = self.datamodule
+        sample_seed = data.augmentation_seed * 2**32 + data.trainer.current_epoch * len(self) + index
+        rng = Random(sample_seed)
+        dx = rng.randint(-data.max_shift, data.max_shift)
+        dy = rng.randint(-data.max_shift, data.max_shift)
+        angle = rng.uniform(-data.rotation_degrees, data.rotation_degrees)
+        scale = rng.uniform(1 - data.scale_fraction, 1 + data.scale_fraction)
+        return affine_frames(frames, data.settings['spatial_size'], dx, dy, angle, scale), label, blocks
+
+
+class AffineCIFAR10DVS(SpatialShiftCIFAR10DVS):
+    def __init__(self, rotation_degrees, scale_fraction, **kwargs):
+        super().__init__(**kwargs)
+        if not 0 <= rotation_degrees <= 45 or not 0 <= scale_fraction < 1:
+            raise ValueError('Invalid affine augmentation range.')
+        self.rotation_degrees = rotation_degrees
+        self.scale_fraction = scale_fraction
+
+    def setup(self, stage=None):
+        if stage not in ('fit', 'validate'):
+            raise ValueError('This search can only access training and validation.')
+        CIFAR10DVSLDM.setup(self, stage)
+        if stage == 'fit':
+            self.data['train'] = _AffineTrainingSplit(self.data['train'], self)

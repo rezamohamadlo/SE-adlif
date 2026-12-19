@@ -1,0 +1,30 @@
+# PC3 CIFAR10-DVS input search
+
+## Contract and reference
+
+- Task-specific user authorization (2026-12-19, PC3 input-representation instructions) covers autonomous training, validation, analysis, monitoring, resume, and publishing code and compact evidence to `explore/cifar10dvs-input`. The repository-wide execution policy is unchanged.
+- Seed 123; fixed split seed 42, sealed 7,200 training and 1,800 validation records. The test records are excluded from training, selection, and augmentation. All candidates start from fresh weights and optimizer, with the original 40-epoch budget unless explicitly registered otherwise.
+- Common control: [matched config](../cifar10dvs_dth_channel_dropout_v1/DTH_SE_adLIF/CIFAR10DVS/seed_123/FULL_RUN_CONFIG.json), [receipt](../cifar10dvs_dth_channel_dropout_v1/DTH_SE_adLIF/CIFAR10DVS/seed_123/SPATIAL_SHIFT_RESULT.json), 58.777779% validation accuracy, epoch index 39, CE 1.327587. The receipt and configuration were authenticated; its raw checkpoints and history are absent on this PC. Best prior result: [60-epoch LR refinement](../cifar10dvs_dth_pooled_refinement_v1/late_lr_drop_60/DTH_SE_adLIF/CIFAR10DVS/seed_123/SPATIAL_SHIFT_RESULT.json), 58.888888%, epoch index 54.
+- Original packed binary cache exists and passes full frame and manifest hash verification (manifest SHA-256 `76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4`). Raw `data/CIFAR10DVS/CIFAR10DVS.zip` and `data/CIFAR10DVS/event_counts_v1/COUNT_MANIFEST.json` / `frames.npy` are absent. Start with binary-cache transformations; no new cache is required.
+- Reviewed [v05 roadmap](../../../manuscript/drafts/v05/roadmap.md) and prior configurations: original dropout, spatial shifts (2/4 px), temporal shift, event counts, width/weight decay, flip/Cutout, convolutional screen, channel-dropout confirmation, pooled refinements and architecture screen. Two-pixel shift improved several models; flips alone and flip/Cutout were unfavorable. Affine geometry is a distinct hypothesis, preserving identical geometry across every timestep and polarity.
+- Initial remote fetch found no PC1/PC2 search branches yet. PC3 owns input changes only. Fetch and check published plans/results before each subsequent candidate; no cross-track combinations or second-seed confirmation here.
+
+## Candidate register
+
+| Candidate | Status | Scientific configuration | Validation accuracy | Rationale |
+|---|---|---|---:|---|
+| rotate10 | Preflight passed; pending execution | [Full resolved config](rotate10/DTH_SE_adLIF/CIFAR10DVS/seed_123/FULL_RUN_CONFIG.json), `c01815f345b1f0073762a7d4afbb8061e36c3b32d71281743c78cfa7c15e1cd0` | Pending | Uniform ±10° rotation about image center, shared across recording, nearest sampling, zero-fill, matched two-pixel shift draws. |
+| scale10 | Pending hypothesis | Isotropic scale uniform 0.9–1.1, original shift, no rotation | Pending | Modest size variation distinct from flip/Cutout; evaluate after rotate10. |
+| rotate_scale10 | Pending hypothesis | Both affine transforms, original shift | Pending | Consider only if the individual trials justify a combination. |
+| causal temporal occupancy | Pending hypothesis | Preserve 48 steps and polarity; candidate recipe to be registered from outcomes | Pending | Explore temporal representation without raw events. |
+
+The first candidate's zero-rotation/unit-scale translation parity and temporal coherence were verified on synthetic binary frames. Preflight compared all resolved settings to the authenticated matched control, verified the local packed cache, and scanned historical CIFAR10-DVS configurations for duplicate scientific identities. CUDA 12.4 PyTorch 2.6.0 on RTX 4090 is available; no Python training process was active at initial inspection, with approximately 246 GB free on the results drive. A recent local 40-epoch architecture trial took about 15 minutes by timestamps, so estimate 15–25 minutes for the first candidate and refine once epochs start. Other GPU desktop/game activity was observed.
+
+## Launch and follow-up
+
+```powershell
+.\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_input_search --variant rotate10 --check-only
+.\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_input_search --variant rotate10
+```
+
+The run's own last checkpoint is the sole resume source. Track runtime under the candidate root and preserve raw logs/checkpoints locally. After each completion, authenticate selection and publish the compact config/receipt/environment/summary and updated candidate register. The search target is strictly above 60% ordinary validation accuracy; keep iterating after exceeding it. All seed-123 findings are exploratory.
