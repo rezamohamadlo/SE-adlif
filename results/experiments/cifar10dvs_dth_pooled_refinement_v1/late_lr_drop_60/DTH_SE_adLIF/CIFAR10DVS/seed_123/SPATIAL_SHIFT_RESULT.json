@@ -1,0 +1,26 @@
+{
+  "best_checkpoint": "results/experiments/cifar10dvs_dth_pooled_refinement_v1/late_lr_drop_60/DTH_SE_adLIF/CIFAR10DVS/seed_123/ckpt/epoch=54-step=3135.ckpt",
+  "channel_dropout": 0.1,
+  "completed_epochs": 60,
+  "hashes": {
+    "FULL_RUN_CONFIG.json": "5e00795d1d3572b32c91f980b18616ffaf8b35bafb3fd02eb5129922917ddaa2",
+    "LAUNCH_ENVIRONMENTS.json": "98ac08c31c61aecaacad927709af86296f48df9ceb54040d57cfcc13664a8d86",
+    "best_checkpoint": "69af29975e3791dc88cf52a5d921ee88a6df6de8a790ad582518645ae578ab8b",
+    "last_checkpoint": "76ae343bc95f9328cfeb387061d509faa7069019da3fb02806171f697060a163",
+    "logs/mlp_snn/version_0/metrics.csv": "46110b38989218c85afe05998fc09e08b76932327dd8c2360a69820381872242"
+  },
+  "manifest_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+  "max_shift": 2,
+  "model": "DTH_SE_adLIF",
+  "pooled_dropout_reference": {
+    "path": "results/experiments/cifar10dvs_dth_channel_dropout_v1/DTH_SE_adLIF/CIFAR10DVS/seed_123/SPATIAL_SHIFT_RESULT.json",
+    "sha256": "312bed3eea3fefd90064ff42a104e9e74640907729c955290b3af15da549d945",
+    "validation_accuracy": 0.5877777934074402
+  },
+  "seed": 123,
+  "selected_epoch": 54,
+  "study": "cifar10dvs_dth_pooled_refinement_v1",
+  "validation_accuracy": 0.5888888835906982,
+  "validation_ce": 1.3897169828414917,
+  "variant": "late_lr_drop_60"
+}
