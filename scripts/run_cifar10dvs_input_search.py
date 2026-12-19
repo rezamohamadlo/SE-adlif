@@ -68,17 +68,20 @@ class DTHWithMixup(pilot.DTHWithChannelDropout):
 
     def training_step(self, batch, batch_idx):
         inputs, targets, block_idx = batch
-        if targets.shape != (inputs.shape[0], 1) or not torch.all(block_idx == 1):
+        if (targets.shape != (inputs.shape[0], 2) or not torch.all(targets[:, 0] == -1)
+                or not torch.all(targets[:, 1] >= 0) or not torch.all(block_idx == 1)):
             raise ValueError('Mixup requires one full-record target and equal complete masks.')
         cfg = self.hparams.cfg
         mixed, paired_targets, weight = mixup_batch(inputs, targets, cfg.cifar10dvs_mixup_alpha,
                                                    cfg.random_seed, self.current_epoch, batch_idx)
         outputs, primary_loss, _ = self.process_predictions_and_compute_losses(self(mixed), targets, block_idx)
-        paired_loss = self.loss(outputs.float(), paired_targets.flatten().long())
+        # The collator prepends the ignored block-zero target. Use only block one.
+        logits = outputs.reshape(len(inputs), 2, -1)[:, 1, :]
+        paired_loss = self.loss(logits.float(), paired_targets[:, 1].long())
         loss = weight * primary_loss + (1 - weight) * paired_loss
-        prediction = outputs.argmax(dim=-1)
-        primary_correct = (prediction == targets.flatten()).float()
-        paired_correct = (prediction == paired_targets.flatten()).float()
+        prediction = logits.argmax(dim=-1)
+        primary_correct = (prediction == targets[:, 1]).float()
+        paired_correct = (prediction == paired_targets[:, 1]).float()
         accuracy = (weight * primary_correct + (1 - weight) * paired_correct).mean()
         self.log('train_acc', accuracy, on_step=True, on_epoch=True, prog_bar=True, batch_size=len(inputs))
         self.log('train_loss', loss, on_step=True, on_epoch=True, prog_bar=True, batch_size=len(inputs))
@@ -155,7 +158,12 @@ def build_plan(variant):
 
 def check_duplicates(plan):
     for path in (ROOT / 'results/experiments').glob('cifar10dvs*/**/FULL_RUN_CONFIG.json'):
-        if path.parent != plan['directory'] and scientific_identity(read_json(path)) == plan['identity']['scientific_config_sha256']:
+        config = read_json(path)
+        failed_root = local_path(OUTPUT) / 'failed_attempts'
+        if (path.is_relative_to(failed_root) and (path.parent / 'STARTUP_FAILURE.json').is_file()
+                and not (path.parent / 'ckpt/last.ckpt').is_file() and not validation_rows(path.parent, config)):
+            continue
+        if path.parent != plan['directory'] and scientific_identity(config) == plan['identity']['scientific_config_sha256']:
             raise ValueError(f'Scientific configuration already registered: {portable_path(path)}')
 
 
