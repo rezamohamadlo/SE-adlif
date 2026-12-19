@@ -68,6 +68,9 @@ def validate_training_objective(cfg):
 
 def build_training_model(cfg, default_class=None):
     objective = validate_training_objective(cfg)
+    if cfg.get('cifar10dvs_comparison'):
+        from models.cifar10dvs_comparison import ComparisonModel
+        return ComparisonModel(cfg)
     if objective == 'classification_dropout_consistency_v1':
         from models.ours.dropout_consistency import DropoutConsistentMLPSNN
         return DropoutConsistentMLPSNN(cfg)

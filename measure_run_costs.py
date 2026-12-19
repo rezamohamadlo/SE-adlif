@@ -19,6 +19,7 @@ from cost_records import normalized_record
 
 VERSION = 'runner_test_costs_v2_fir'
 TARGETS = {'SHD': 'datasets.shd.SHDLDM', 'SSC': 'datasets.ssc.SSCLDM',
+           'CIFAR10DVS': 'datasets.cifar10dvs_comparison.ComparisonCIFAR10DVS',
            'ECG': 'datasets.ecg.ECGLDM'}
 
 
@@ -61,6 +62,8 @@ def update_training_summary(directory, record):
               'Runtime is forward-only, excluding data loading, transfer, loss and temporal aggregation.',
               'These test measurements are separate from the validation GFLOPs estimate above.',
               'Detailed measurements, checkpoint identity and environment: [COST_RESULTS.json](COST_RESULTS.json) / [COST_RESULTS.md](COST_RESULTS.md).', end]
+    if 'stem_macs_per_sample' in metrics:
+        lines.insert(-1, record['scopes']['synops'])
     if 'input_fir_arithmetic_ops_per_sample' in metrics:
         lines.insert(-1,
             'Input FIR is included in forward runtime and scalar arithmetic. Its first projection is analog: '
@@ -108,7 +111,12 @@ def _collect(directory, dataset, dry_run=False):
             frozen_ssc_test = validate_final_evidence(directory)
         else:
             raise ValueError('Only completed training/test runs may be measured')
-    path = shared.selected_checkpoint(directory)
+    if dataset == 'CIFAR10DVS':
+        from cifar10dvs_comparison import checked_test
+        receipt = checked_test(directory)
+        path = local_path(receipt['checkpoint'], must_exist=True)
+    else:
+        path = shared.selected_checkpoint(directory)
     if frozen_ssc_test and (local_path(frozen_ssc_test['checkpoint']) != path.resolve()
                             or shared.sha256(path) != frozen_ssc_test['checkpoint_sha256']):
         raise ValueError('Cost checkpoint differs from frozen SSC final-test checkpoint')
@@ -144,7 +152,9 @@ def _collect(directory, dataset, dry_run=False):
     print(f'Measuring {dataset} test activity/cost: {portable_path(path)}', flush=True)
     batches, data_hash = prepare_batches(dataset, cfg)
     with torch.inference_mode():
-        metrics = reference.measure(model, batches, device, dataset != 'ECG', 3, 2)
+        metrics = reference.measure(model, batches, device, dataset not in ('ECG', 'CIFAR10DVS'), 3, 2)
+    if dataset == 'CIFAR10DVS':
+        include_pooled_stem(metrics, model, cfg.dataset.frames)
     expected = (frozen_ssc_test['metrics']['test_acc'] if frozen_ssc_test
                 else shared.saved_test_accuracy(directory))
     if abs(metrics['reproduced_test_acc'] - expected) > 1e-6:
@@ -173,6 +183,15 @@ def _collect(directory, dataset, dry_run=False):
             arithmetic='Matrix MAC=2 FLOPs; selected scalar arithmetic; nonlinearities/comparisons excluded',
             logical='Matrix operations plus scalar operations, nonlinearities/comparisons each counted as one; not hardware FLOPs'),
         measurements=metrics)
+    if dataset == 'CIFAR10DVS':
+        record['version'] = 'runner_test_costs_cifar10dvs_mixup_v1'
+        record['scopes'].update(
+            compute='Full forward including both convolutions, ReLUs and max pooling',
+            synops='Hidden-driven SynOps only. Convolutions and analog first projection counted as dense MACs.')
+        for name in ('datasets/cifar10dvs_comparison.py', 'datasets/cifar10dvs_spatial_shift.py',
+                     'cifar10dvs_comparison.py', 'scripts/run_cifar10dvs_input_search.py',
+                     'scripts/run_cifar10dvs_dth_channel_dropout.py', 'scripts/run_cifar10dvs_dth_screen.py'):
+            record['environment']['source_sha256'][name] = shared.sha256(shared.ROOT / name)
     lines = ['# Test-set activity and forward costs', '',
              'Validation-selected checkpoint; no training. See `COST_RESULTS.json` for provenance and exact counts.', '',
              '| Measurement | Value |', '|---|---:|']
@@ -183,6 +202,8 @@ def _collect(directory, dataset, dry_run=False):
         lines.append(f'| {key} | {metrics[key]:.6f} |')
     lines += ['', 'Activity is per stored sequence (including minimum padding/burn-in); compute includes batch padding.',
               'ECG SynOps exclude analog input; arithmetic/logical estimates are not exact full end-to-end FLOPs or energy.']
+    if dataset == 'CIFAR10DVS':
+        lines += [record['scopes']['synops'], f"Convolution MACs/sample: {metrics['stem_macs_per_sample']:.0f}"]
     if cfg.get('input_fir'):
         lines += ['', 'FIR source counts and filtered analog values are distinct. First-projection dense MACs and FIR scalar arithmetic are included. '
                   'FIR SynOps cover hidden-driven connections only and must not be directly compared with raw-event-input total SynOps.',
@@ -195,6 +216,23 @@ def _collect(directory, dataset, dry_run=False):
     shared.save_json(result_path, record)
     update_training_summary(directory, record)
     return record
+
+
+def include_pooled_stem(metrics, model, frames):
+    """The shared scalar profiler covers the recurrent cells and output layer."""
+    totals = metrics['totals']
+    if totals['samples'] != 1000 or totals['padded_sample_timesteps'] != 1000 * frames:
+        raise ValueError('Expected the entire fixed-length CIFAR10-DVS test split')
+    macs = frames * model.stem_macs_per_frame()
+    # One comparison per ReLU and three per 2x2 max. No bias in either convolution.
+    comparisons = {'stem_relu': frames * (16 + 32) * 16**2, 'stem_max_pool': frames * 32 * 8**2 * 3}
+    metrics['stem_macs_per_sample'] = macs
+    for key in ('dense_gflops_test_padded', 'arithmetic_gflops_test_padded', 'logical_gops_test_padded'):
+        metrics[key] += 2 * macs / 1e9
+    for name, count in comparisons.items():
+        metrics['nonmatrix_scalar_operations_by_kind'][name] = count * totals['samples']
+        metrics['nonmatrix_ops_per_sample'] += count
+        metrics['logical_gops_test_padded'] += count / 1e9
 
 
 def main():

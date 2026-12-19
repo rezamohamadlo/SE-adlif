@@ -1,0 +1,10 @@
+# @package _global_
+defaults:
+  - CIFAR10DVS_MT_SE_adLIF
+  - _self_
+
+exp_name: CIFAR10DVS_MT_TC_SE_adLIF
+training_objective: mt_temporal_consistency_v1
+temporal_consistency:
+  weight: 0.1
+  window: 5

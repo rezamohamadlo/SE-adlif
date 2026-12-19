@@ -92,6 +92,9 @@ def prepare_batches(dataset, cfg):
     data_path = local_path(cfg.dataset.data_path, must_exist=True)
     needed = (['SSCWrapper/ssc_train.h5', 'SSCWrapper/ssc_valid.h5', 'SSCWrapper/ssc_test.h5']
               if dataset == 'SSC' else ['QTDB/QTDB_train.mat', 'QTDB/QTDB_test.mat'])
+    if dataset == 'CIFAR10DVS':
+        from datasets.cifar10dvs import MANIFEST, PACKED_FRAMES
+        needed = [MANIFEST, PACKED_FRAMES]
     if any(not (data_path / path).is_file() for path in needed):
         raise FileNotFoundError(f'Copy existing local {dataset} data before evaluation; no download permitted')
     values = OmegaConf.create(OmegaConf.to_container(cfg.dataset, resolve=True))

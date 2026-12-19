@@ -160,6 +160,8 @@ class TrainingSummaryCallback(pl.Callback):
             if recurrent is not None and recurrent.ndim == 2:
                 dense_macs_per_timestep += recurrent.numel()
 
+        if self.cfg.get('cifar10dvs_comparison'):
+            dense_macs_per_timestep += pl_module.stem_macs_per_frame()
         dense_forward_gflops = (
             2 * dense_macs_per_timestep * average_timesteps / 1e9
             if average_timesteps is not None
@@ -324,6 +326,11 @@ The best validation checkpoint was evaluated on the test split after training.
             if self.cfg.get('evaluation_protocol') == 'shd_speaker_holdout_v1':
                 phase = 1 if self.cfg.random_seed == 42 else 2
                 resume_command = f'.\\.venv\\Scripts\\python.exe runner.py --shd-speaker-phase {phase}'
+            if self.cfg.get('cifar10dvs_comparison'):
+                from cifar10dvs_comparison import assigned_pc
+                pc = assigned_pc(model_variant, self.cfg.random_seed)
+                environment = '.venv' if pc == 1 else '.ven'
+                resume_command = f'.\\{environment}\\Scripts\\python.exe runner.py --cifar10dvs-pc {pc}'
         if launcher_script == 'tune_shd.py':
             resume_command = (
                 f'.\\.venv\\Scripts\\python.exe tune_shd.py '
@@ -446,6 +453,9 @@ def main(cfg: DictConfig):
     from evaluation_protocol import apply_protocol
     apply_protocol(cfg)
     cfg = OmegaConf.create(portable_config(OmegaConf.to_container(cfg, resolve=True)))
+    if cfg.get('cifar10dvs_comparison'):
+        from cifar10dvs_comparison import check_worker, timed
+        check_worker(cfg)
     if cfg.get('validation_only', False):
         from extended_seed_study import validate_config
         validate_config(OmegaConf.to_container(cfg, resolve=True))
@@ -516,19 +526,28 @@ def main(cfg: DictConfig):
         enable_progress_bar=not bool(cfg.get('complementary_study')),
         enable_model_summary=not bool(cfg.get('complementary_study')),
         strategy=SingleDeviceStrategy(device=cfg.device),
-        plugins=[ValidationCheckpointIO() if cfg.get('validation_only', False) else TrustedLocalCheckpointIO()],
+        plugins=[ValidationCheckpointIO() if cfg.get('validation_only', False)
+                 or cfg.get('cifar10dvs_comparison') else TrustedLocalCheckpointIO()],
         )
 
     if cfg.get('init_ckpt_path'):
         baseline = trainer.validate(model, datamodule=datamodule, verbose=False)[0]
         Path('SWEEP_BASELINE.json').write_text(json.dumps(baseline, indent=2), encoding='utf-8')
     resume_path = str(local_path(cfg.ckpt_path, must_exist=True)) if cfg.get('ckpt_path') else None
-    trainer.fit(model, datamodule=datamodule, ckpt_path=resume_path)
-    if trainer.interrupted:
-        raise RuntimeError("Training was interrupted before all epochs completed.")
+
+    def phase(name):
+        if cfg.get('cifar10dvs_comparison'):
+            return timed(Path.cwd(), name, cfg.model_variant, cfg.random_seed)
+        return contextlib.nullcontext()
+
+    with phase('fit'):
+        trainer.fit(model, datamodule=datamodule, ckpt_path=resume_path)
+        if trainer.interrupted:
+            raise RuntimeError("Training was interrupted before all epochs completed.")
 
     if cfg.get('run_test', True):
-        result = trainer.test(model, ckpt_path="best", datamodule=datamodule)
+        with phase('test'):
+            result = trainer.test(model, ckpt_path="best", datamodule=datamodule)
         logging.info(f"Final result: {result}")
 
     if cfg.get('validation_only', False):

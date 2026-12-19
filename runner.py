@@ -114,11 +114,13 @@ def build_plan(model, adaptation_update_interval=2, seeds=SEEDS, datasets=None, 
                 launcher_logdir = launcher_root.relative_to(ROOT).as_posix()
                 if inspect_existing and resume == 0 and directory.exists() and any(directory.iterdir()):
                     raise ValueError(f'--resume 0 requires an empty output directory; use --logdir for a fresh run: {directory}')
+                relative_dir = portable_path(directory, ROOT)
+                use_relative = VALIDATION_ONLY or SPEAKER_HOLDOUT or PROTOCOL[dataset].get('cifar10dvs_comparison')
                 overrides = [
                     f"experiment={experiment}", f"random_seed={seed}",
                     f"+comparison={'SHD_speaker_holdout_v1' if SPEAKER_HOLDOUT else dataset}",
-                    f"logdir={json.dumps(portable_path(directory, ROOT))}",
-                    f"hydra.run.dir={json.dumps(portable_path(directory, ROOT) if VALIDATION_ONLY or SPEAKER_HOLDOUT else directory.as_posix())}",
+                    f"logdir={json.dumps(relative_dir)}",
+                    f"hydra.run.dir={json.dumps(relative_dir if use_relative else directory.as_posix())}",
                     "++launcher_script=runner.py", f"++model_variant={model}",
                     f"++run_mode={'reference' if model == 'SE_adLIF' else 'ours'}",
                     f"++launcher_logdir={launcher_logdir}",
@@ -443,7 +445,7 @@ def write_aggregate(model, adaptation_update_interval=2):
 
 
 def run(model, adaptation_update_interval=2, seeds=SEEDS, datasets=None, resume=1,
-        measure_costs=True, measure_existing_costs=False):
+        measure_costs=True, measure_existing_costs=False, defer_aggregate=False):
     if VALIDATION_ONLY:
         return run_validation(model, adaptation_update_interval, seeds, datasets, resume)
     plan = build_plan(model, adaptation_update_interval, seeds, datasets, resume)  # Preflight selected runs before writes.
@@ -468,7 +470,8 @@ def run(model, adaptation_update_interval=2, seeds=SEEDS, datasets=None, resume=
             )
         result = subprocess.run([sys.executable, str(ROOT / "run.py"), *item["overrides"]], cwd=ROOT)
         if result.returncode:
-            write_aggregate(model, adaptation_update_interval)
+            if not defer_aggregate:
+                write_aggregate(model, adaptation_update_interval)
             raise RuntimeError(f"Run failed ({result.returncode}). Rerun the same command to resume: {directory}")
         if SPEAKER_HOLDOUT:
             from shd_speaker_holdout import inspect_checkpoint
@@ -476,7 +479,10 @@ def run(model, adaptation_update_interval=2, seeds=SEEDS, datasets=None, resume=
         (directory / "completed.txt").write_text("Training and final test evaluation completed.\n", encoding="utf-8")
         if measure_costs:
             collect_costs(directory, item['dataset'])
-        write_aggregate(model, adaptation_update_interval)
+        if not defer_aggregate:
+            write_aggregate(model, adaptation_update_interval)
+    if defer_aggregate:
+        return
     write_aggregate(model, adaptation_update_interval)
     print(f"Finished. Report: {result_root(model, adaptation_update_interval) / 'RESULTS.md'}")
 
@@ -507,6 +513,9 @@ def run_validation(model, interval, seeds, datasets, resume):
 
 def main(argv=None):
     arguments = list(sys.argv[1:] if argv is None else argv)
+    if any(arg.split('=')[0] in ('--cifar10dvs-pc', '--cifar10dvs-report') for arg in arguments):
+        from cifar10dvs_comparison import main as cifar_main
+        return cifar_main(arguments, runner=sys.modules[__name__])
     if any(arg == '--shd-speaker-phase' or arg.startswith('--shd-speaker-phase=') for arg in arguments):
         from shd_speaker_holdout import main as speaker_main
         return speaker_main(arguments, runner=sys.modules[__name__])
@@ -514,7 +523,9 @@ def main(argv=None):
         from ssc_validation_study import main as study_main
         return study_main(arguments, runner=sys.modules[__name__])
     global EVALUATION, PROTOCOL, RUN_LOGDIR, SEED_COHORT, VALIDATION_ONLY, COMPLEMENTARY_STUDY, STAGE_CEILING
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, epilog=(
+        'For the frozen fourth dataset use runner.py --cifar10dvs-pc {1,2,3} [--dry-run]. '
+        'Aggregate the complete grid with runner.py --cifar10dvs-report.'))
     parser.add_argument("--models", nargs="+", required=True,
                         help="SE_adLIF, DTH_SE_adLIF, LG_DTH_SE_adLIF (including _slow/_transient), or configured future models")
     parser.add_argument("--adaptation-update-interval", type=int, default=2,

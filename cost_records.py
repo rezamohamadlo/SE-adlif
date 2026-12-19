@@ -5,7 +5,8 @@ from pathlib import Path
 
 ARITHMETIC = {'add', 'sub', 'rsub', 'mul', 'div', 'neg', 'reciprocal',
               'sum', 'mean', 'bias_add', 'square'}
-VERSIONS = {'runner_test_costs_v1', 'runner_test_costs_v2_fir', 'shd_costs_v1', 'reference_test_costs_v1'}
+VERSIONS = {'runner_test_costs_v1', 'runner_test_costs_v2_fir', 'shd_costs_v1', 'reference_test_costs_v1',
+            'runner_test_costs_cifar10dvs_mixup_v1'}
 
 
 def seed_directory(root, model, dataset, seed):
