@@ -1,0 +1,44 @@
+{
+  "best_checkpoint": "results/experiments/cifar10dvs_search_optimization_v1/adamw_stem_002_late_decay/DTH_SE_adLIF/CIFAR10DVS/seed_123/ckpt/epoch=39-step=2280.ckpt",
+  "channel_dropout": 0.1,
+  "completed_epochs": 40,
+  "gain_vs_matched_pp": 0.7222235202789307,
+  "gain_vs_prior_best_pp": 0.611114501953125,
+  "hashes": {
+    "FULL_RUN_CONFIG.json": "e2083e9f5d774c41b0babec67396ffcb9190bad8c45d1b48fbfe3852f7f65fed",
+    "LAUNCH_ENVIRONMENTS.json": "09b0fd56a3b881fa9bebe589865dc2b2f1bc5a27345c56f81b3c4fad68a0a860",
+    "best_checkpoint": "7d170fcfd9884c490e498498d86c21c3d8baa362b3edbbe54fd08c3a74444265",
+    "last_checkpoint": "7d170fcfd9884c490e498498d86c21c3d8baa362b3edbbe54fd08c3a74444265",
+    "logs/mlp_snn/version_0/metrics.csv": "f67dfb5d36c23927de5844eb0d1cd1c873dbb2f303e47f91655564ae73fb4c19"
+  },
+  "manifest_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+  "model": "DTH_SE_adLIF",
+  "parameters": 1139640,
+  "pooled_dropout_reference": {
+    "path": "results/experiments/cifar10dvs_dth_channel_dropout_v1/DTH_SE_adLIF/CIFAR10DVS/seed_123/SPATIAL_SHIFT_RESULT.json",
+    "sha256": "312bed3eea3fefd90064ff42a104e9e74640907729c955290b3af15da549d945",
+    "validation_accuracy": 0.5877777934074402
+  },
+  "prior_best": {
+    "accuracy": 0.5888888835906982,
+    "epochs": 60,
+    "path": "results/experiments/cifar10dvs_dth_pooled_refinement_v1/late_lr_drop_60/DTH_SE_adLIF/CIFAR10DVS/seed_123/SPATIAL_SHIFT_RESULT.json",
+    "sha256": "0b0b9becd9b6130708f7186d34b770679e076624618e71277510b913e5bc490f"
+  },
+  "scientific_config_sha256": "f7bb27d3a297c41bda3fa8037e2ea020d230098849d013081e847dd0cc12042e",
+  "seed": 123,
+  "selected_epoch": 39,
+  "study": "cifar10dvs_search_optimization_v1",
+  "train_accuracy": 0.7831944227218628,
+  "train_ce": 0.6032139658927917,
+  "training_elapsed_seconds": 712.416,
+  "validation_accuracy": 0.5950000286102295,
+  "validation_ce": 1.3013108968734741,
+  "variant": "adamw_stem_002_late_decay",
+  "verification": {
+    "full_artifacts": true,
+    "path": "results/experiments/cifar10dvs_search_optimization_v1/adamw_stem_002_late_decay/DTH_SE_adLIF/CIFAR10DVS/seed_123/SPATIAL_SHIFT_RESULT.json",
+    "sha256": "c3321fd7947e7f90ee6617b51fc8ccba803a06ee2a3575ef95cdda1ac6a5bd44",
+    "training_summary_sha256": "2229781b08631d46a13cb5f00587af0be620ac2c16c2ac95b6092ac6a8ead3fa"
+  }
+}
