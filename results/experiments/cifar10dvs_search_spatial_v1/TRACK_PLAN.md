@@ -8,7 +8,7 @@ Reference [configuration](../cifar10dvs_dth_channel_dropout_v1/DTH_SE_adLIF/CIFA
 
 | Candidate | State | Scientific rationale |
 |---|---|---|
-| `delayed_pool` | Registered, preflight passed | Delay first reduction until after full-resolution convolution and recording-wise dropout. Preserve local information and 2,048 output features. [Frozen settings and identity](registered/delayed_pool.json). |
+| `delayed_pool` | Completed and locally verified, 55.72% (−3.06 pp) | Delay first reduction until after full-resolution convolution and recording-wise dropout. [Frozen settings and identity](registered/delayed_pool.json), [verified result](delayed_pool/DTH_SE_adLIF/CIFAR10DVS/seed_123/SPATIAL_SEARCH_RESULT.json). |
 | `space_to_depth` | Hypothesis | Preserve the four spatial offsets explicitly before a learned convolution. |
 | `large_kernel` | Hypothesis | Larger receptive fields with the original stride and max pooling. |
 | `learned_pool` | Hypothesis | Learn local depthwise spatial reduction instead of the terminal max pool. |
@@ -20,6 +20,12 @@ The next candidate depends on measured performance and runtime. Prior [roadmap](
 - PC2 `origin/explore/cifar10dvs-optimization` at `7e2883b1`: verified LR 0.002 trial 56.28% (−2.50 pp), registered AdamW stem decay 0.02. Retains the original spatial stem.
 - PC3 `origin/explore/cifar10dvs-input` at `b2547b2e`: registered recording-coherent ±10-degree rotation; original spatial stem and optimizer. No completed result published at inspection.
 - Neither track duplicates the registered PC1 configuration. Fetch and review both branches between jobs. Combination and seed-42 confirmation are pending evidence and belong to PC1.
+
+## Round 1 evidence and next step
+
+The delayed-pooling run finished 40/40 epochs in 696.41 seconds. At epoch 40 (index 39), validation accuracy was 55.722225%, CE 1.391060, online augmented training accuracy 72.861111%, CE 0.745008, and parameter count 1,139,640. The score is −3.06 pp against the matched control and −3.17 pp against the 60-epoch prior best. The saved metrics and both checkpoint hashes were verified. The original pooled stem remains the strongest supported architecture. The next spatial hypothesis is pixel unshuffle, preserving offset information without an early maximum operation.
+
+After fetching PC2 `e1124861` and PC3 `d4410ce0`, their respective best published results are 59.72% (stem-only AdamW decay 0.02) and 59.00% (±10% isotropic scaling). Both improve validation CE at the same seed/budget. The other completed trials were weaker. A combination of these two settings with the original pooled stem is registered in the [separate combination study](../cifar10dvs_search_combined_v1/TRACK_PLAN.md) and will run before the next architecture trial. Both contributing configs and environment hashes match the published receipts when original line endings are reconstructed. Checkpoints and raw metrics from PC2 and PC3 remain on their respective PCs.
 
 ## Execution
 
