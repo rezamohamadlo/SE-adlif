@@ -9,8 +9,8 @@ Reference [configuration](../cifar10dvs_dth_channel_dropout_v1/DTH_SE_adLIF/CIFA
 | Candidate | State | Scientific rationale |
 |---|---|---|
 | `delayed_pool` | Completed and locally verified, 55.72% (−3.06 pp) | Delay first reduction until after full-resolution convolution and recording-wise dropout. [Frozen settings and identity](registered/delayed_pool.json), [verified result](delayed_pool/DTH_SE_adLIF/CIFAR10DVS/seed_123/SPATIAL_SEARCH_RESULT.json). |
-| `space_to_depth` | Registered, preflight passed | Preserve the four spatial offsets explicitly before a learned convolution, avoiding the early maximum operation that weakened delayed pooling. [Frozen settings and identity](registered/space_to_depth.json). |
-| `large_kernel` | Hypothesis | Larger receptive fields with the original stride and max pooling. |
+| `space_to_depth` | Completed and locally verified, 57.50% (−1.28 pp) | Preserve the four spatial offsets explicitly before a learned convolution. [Frozen settings and identity](registered/space_to_depth.json), [verified result](space_to_depth/DTH_SE_adLIF/CIFAR10DVS/seed_123/SPATIAL_SEARCH_RESULT.json). |
+| `large_kernel` | Registered, preflight passed | Larger receptive fields with the original stride and max pooling. [Frozen settings and identity](registered/large_kernel.json). |
 | `learned_pool` | Hypothesis | Learn local depthwise spatial reduction instead of the terminal max pool. |
 
 The next candidate depends on measured performance and runtime. Prior [roadmap](../../../manuscript/drafts/v05/roadmap.md) and saved configurations cover original dropout, spatial/temporal shifts, event counts, width, weight decay, flip/Cutout, convolutional screen, channel-dropout confirmation, pooled refinement and architecture screen. The previous best 40-epoch spatial stems are pooled (58.78% with dropout), 8x8 residual (58.78%), third convolution (58.67%), and wide stem (57.78%). Mixed pooling (57.33%) and framewise GroupNorm (54.44%) were weaker. None used full-resolution first convolution followed by pooling, pixel unshuffle, 5x5 kernels, or depthwise learned pooling.
@@ -30,6 +30,12 @@ After fetching PC2 `e1124861` and PC3 `d4410ce0`, their respective best publishe
 ## Round 2 registration
 
 The first [combination receipt](../cifar10dvs_search_combined_v1/adamw002_scale10/DTH_SE_adLIF/CIFAR10DVS/seed_123/COMBINED_SEARCH_RESULT.json) reached 58.28%, below both individual contributors. PC2 `272e34bc` and PC3 `90fb1e27` confirm the strongest individual results remain 59.72% and 59.00%. Newly registered PC2 label smoothing and PC3 causal occupancy change only their assigned families; neither duplicates this spatial candidate. The original optimizer, augmentation, recurrent model, and budget are restored for `space_to_depth`; only spatial processing changes. Expect 11–14 minutes from the preceding local runs. GPU available, 180.5 GB free, no other Python training process at preflight.
+
+## Round 2 outcome and round 3 registration
+
+Pixel unshuffle completed 40/40 epochs in 703.41 seconds. Selected epoch 34 (index 33), validation 57.50%, CE 1.314568, online training accuracy 72.958332%, CE 0.749833, 1,140,504 parameters. The difference is −1.28 pp versus the matched reference and −1.39 pp versus the prior 60-epoch best. Both checkpoints and raw history were locally verified. It outperformed delayed pooling while remaining below the pooled reference. Next, `large_kernel` directly expands the receptive field using two 5x5 kernels with the original strides and max pool; the 2,048 DTH features and all non-spatial settings remain matched. Preflight passed. Estimated 12–15 minutes.
+
+Fetched PC2 at `25a93d57`. Its ten completed trials conclude that the top 40-epoch configuration is stem-only AdamW decay 0.02 and train-only label smoothing 0.05, 59.78% with ordinary validation CE 1.2252; one additional correct record over AdamW alone, still exploratory. PC2 proposed independent confirmation by PC1. PC3 remains at `90fb1e27`, best 59.00% and causal occupancy in progress. No peer variant duplicates the 5x5 stem. Register confirmation of promising evidence after the spatial trial and the next peer fetch.
 
 ## Execution
 
