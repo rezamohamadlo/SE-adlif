@@ -92,7 +92,7 @@ def scientific_identity(config):
     return hashlib.sha256(json.dumps(scientific, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
 
-def build_plan(name, trial):
+def build_plan(name, trial, *, frozen_source=None):
     reference = pilot.build_plan()
     evidence = refinement.read_completion(reference)
     control = reference['config']
@@ -116,7 +116,7 @@ def build_plan(name, trial):
     identifier = scientific_identity({**control, **changes})
     if identifier == scientific_identity(control):
         raise ValueError('This trial duplicates the matched reference.')
-    source_sha = source_identity(normalized=True, extra=(
+    source_sha = frozen_source or source_identity(normalized=True, extra=(
         *refinement.shift_models.baseline.SOURCES, LAUNCHER, pilot.LAUNCHER, pilot.screen.LAUNCHER,
         refinement.shift_models.LAUNCHER, 'scripts/run_cifar10dvs_spatial_shift.py',
         'scripts/run_cifar10dvs_dropout.py', 'datasets/cifar10dvs_spatial_shift.py',
@@ -267,7 +267,7 @@ def summarize(plan):
     if len(matches) != 1:
         raise ValueError('Could not identify one training metric row for the selected epoch.')
     summary = directory / 'TRAINING_SUMMARY.md'
-    parameters = re.search(r'\| Total parameters \| ([\d,]+) \|', summary.read_text(encoding='utf-8'))
+    parameters = re.search(r'\| Total parameters \| \*\*([\d,]+)\*\* \|', summary.read_text(encoding='utf-8'))
     if not parameters:
         raise ValueError('Training summary lacks the total parameter count.')
     attempts = read_json(directory / 'ATTEMPTS.json')
@@ -277,7 +277,7 @@ def summarize(plan):
     validation_accuracy = validated['validation_accuracy']
     atomic_json(directory / 'OPTIMIZATION_RESULT.json', dict(
         **receipt, verification=dict(path=validated['path'], sha256=validated['sha256'],
-                                    full_artifacts=validated['full_artifacts']),
+                                    full_artifacts=validated['full_artifacts'], training_summary_sha256=sha256(summary)),
         train_accuracy=float(matches[0]['train_acc_epoch']), train_ce=float(matches[0]['train_loss_epoch']),
         parameters=int(parameters[1].replace(',', '')), training_elapsed_seconds=sum(
             attempt['elapsed_seconds'] for attempt in attempts if attempt['elapsed_seconds'] is not None),
@@ -298,11 +298,15 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         trial = read_json(local_path(f'{OUTPUT}/TRIALS.json'))[args.trial]
-        plan = build_plan(args.trial, trial)
         registration = local_path(f'{OUTPUT}/REGISTERED_PLANS/{args.trial}.json')
+        registered = read_json(registration) if args.verify_only else None
+        frozen_source = registered['config']['cifar10dvs_pilot_source_sha256'] if registered else None
+        plan = build_plan(args.trial, trial, frozen_source=frozen_source)
         if args.register:
             register(plan, trial, registration)
         elif args.verify_only:
+            if registered['config'] != plan['config'] or registered['identity'] != plan['identity']:
+                raise ValueError('The completed run disagrees with its original registration.')
             if inspect_plan(plan) != 'complete':
                 raise ValueError('No completed local run to verify.')
             summarize(plan)

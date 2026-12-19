@@ -4,5 +4,13 @@
     "deviation": "Adam learning rate 0.002 with the reference plateau schedule and 40 epochs",
     "rationale": "Isolate the effect of a one-third smaller constant effective step size. The matched 40-epoch run selected its final epoch, while a threefold reduction after epoch 25 hurt at 40 epochs and gave only a small gain with 60.",
     "estimate_minutes": 15
+  },
+  "adamw_stem_002": {
+    "optimization": {
+      "stem_weight_decay": 0.02
+    },
+    "deviation": "AdamW at LR 0.003 with decoupled weight decay 0.02 only on spatial_stem.0.weight and spatial_stem.2.weight; zero decay on every other parameter; reference plateau schedule and 40 epochs",
+    "rationale": "The smaller Adam learning rate lost 2.50 pp at the matched budget and peaked in the last epoch. Restore the reference LR and test kernel-only decoupled decay as a separate regularizer. Earlier failed coupled Adam decay targeted hidden matrices on spatial-shift SE-adLIF, before the pooled DTH stem.",
+    "estimate_minutes": 13
   }
 }
