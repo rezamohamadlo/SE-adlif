@@ -67,5 +67,15 @@
     "deviation": "AdamW stem decay 0.02 and train-only smoothing 0.05; epoch LRs 0.0009, 0.0018, 0.0027 and 0.0036, then constant 0.0036 for epochs 5 to 40",
     "rationale": "Smaller full-run and late learning rates did not improve accuracy. The best smoothing configuration still selected its final epoch. Probe a moderately larger step size at the same budget with four epochs of linear warmup to moderate the early transition. This is a joint schedule change; it does not isolate peak LR from warmup.",
     "estimate_minutes": 13
+  },
+  "adamw_stem_002_ls005_60": {
+    "n_epochs": 60,
+    "optimization": {
+      "stem_weight_decay": 0.02
+    },
+    "label_smoothing": 0.05,
+    "deviation": "Fresh 60-epoch budget with the leading fixed LR 0.003 AdamW recipe, kernel-only decay 0.02 and train-only smoothing 0.05",
+    "rationale": "The leading 40-epoch recipe selected the final epoch and improved both accuracy and CE over the matched 40-epoch control. The warmup with higher LR fell short. Test whether a longer budget helps the leading recipe and compare separately with the earlier 60-epoch Adam late-decay record. This trial changes budget only relative to the 40-epoch leader.",
+    "estimate_minutes": 19
   }
 }
