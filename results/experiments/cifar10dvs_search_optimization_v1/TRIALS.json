@@ -12,5 +12,13 @@
     "deviation": "AdamW at LR 0.003 with decoupled weight decay 0.02 only on spatial_stem.0.weight and spatial_stem.2.weight; zero decay on every other parameter; reference plateau schedule and 40 epochs",
     "rationale": "The smaller Adam learning rate lost 2.50 pp at the matched budget and peaked in the last epoch. Restore the reference LR and test kernel-only decoupled decay as a separate regularizer. Earlier failed coupled Adam decay targeted hidden matrices on spatial-shift SE-adLIF, before the pooled DTH stem.",
     "estimate_minutes": 13
+  },
+  "adamw_stem_004": {
+    "optimization": {
+      "stem_weight_decay": 0.04
+    },
+    "deviation": "AdamW at LR 0.003 with decoupled weight decay 0.04 only on spatial_stem.0.weight and spatial_stem.2.weight; zero decay on every other parameter; reference plateau schedule and 40 epochs",
+    "rationale": "Kernel-only weight decay 0.02 reached 59.72% and CE 1.2675 at epoch 37. Test a higher dose at otherwise identical settings to bracket the strength of the exploratory benefit.",
+    "estimate_minutes": 12
   }
 }
