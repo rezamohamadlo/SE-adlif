@@ -1,0 +1,56 @@
+{
+  "best_checkpoint": "results/experiments/cifar10dvs_search_combined_v1/adamw002_mixup01/DTH_SE_adLIF/CIFAR10DVS/seed_42/ckpt/epoch=36-step=2109.ckpt",
+  "completed_epochs": 40,
+  "contributors": {
+    "pc2": {
+      "evidence": "Git-published locally verified receipt",
+      "git_commit": "e1124861",
+      "receipt": "results/experiments/cifar10dvs_search_combined_v1/contributors/pc2/OPTIMIZATION_RESULT.json",
+      "selected_epoch": 36,
+      "source": "scripts/run_cifar10dvs_optimization_search.py",
+      "source_sha256": "aba983ab3659f7c2af01cc03465858b27458a7a061d1140f7b475611f8e62281",
+      "validation_accuracy": 0.5972222089767456,
+      "validation_ce": 1.267454981803894
+    },
+    "pc3": {
+      "evidence": "Git-published locally verified receipt",
+      "git_commit": "0a4113e8483db67ef17534261aa80c2cc92a53f5",
+      "receipt": "results/experiments/cifar10dvs_search_combined_v1/contributors/pc3_mixup01/SPATIAL_SHIFT_RESULT.json",
+      "selected_epoch": 39,
+      "source": "scripts/cifar10dvs_pc3_frozen_0a4113e8.py",
+      "source_sha256": "9af7b0aeaa17b2df94e9d26dc34b4eefd4121b0f78e95c5375d30dfb45a7cb00",
+      "validation_accuracy": 0.597777783870697,
+      "validation_ce": 1.2101945877075195
+    }
+  },
+  "delta_matched_pp": 0.6666660308837891,
+  "hashes": {
+    "FULL_RUN_CONFIG.json": "810753e508ad24e736403737ab10617b9bae3c7e508e5ff46b27eb34227348c2",
+    "LAUNCH_ENVIRONMENTS.json": "dfcc7caede8efb960e2512d48fcb5ea0d842550045e6c9f4c50f0d061f763aa5",
+    "best_checkpoint": "a0648ebba03559d27279522f869b1df1fa1d3b93b06a12009d6388f2bef2dccf",
+    "last_checkpoint": "5fd6d5d41b6432136151bdd84f07ced5f8379f86162ed05658968f00c92f375d",
+    "logs/mlp_snn/version_0/metrics.csv": "045c704a64fdde52caed1fff07ef3ed56d71649a4ea2c2f66dc3dd238678db3e"
+  },
+  "manifest_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+  "matched_reference": {
+    "path": "results/experiments/cifar10dvs_dth_channel_dropout_confirmation_v1/DTH_SE_adLIF/CIFAR10DVS/seed_42/SPATIAL_SHIFT_RESULT.json",
+    "sha256": "669444c615350aad2015f07ceb22ac200c4f8889e5b9c6ddd026e89202cca850",
+    "validation_accuracy": 0.5555555820465088
+  },
+  "max_shift": 2,
+  "model": "DTH_SE_adLIF",
+  "parameters": 1139640,
+  "runtime_seconds": 688.4152688980103,
+  "scientific_sha256": "f7791fd86bd3187cb08aa3ab7b189c79707c9a8630d2910d8a96c8984b258022",
+  "seed": 42,
+  "selected_epoch": 36,
+  "status": "verified",
+  "study": "cifar10dvs_search_combined_v1",
+  "train_accuracy": 0.6395267248153687,
+  "train_accuracy_definition": "Mean target-weighted correctness on mixed training recordings",
+  "train_ce": 1.0734928846359253,
+  "train_ce_definition": "Mean weighted two-hard-target CE on mixed training recordings",
+  "validation_accuracy": 0.5622222423553467,
+  "validation_ce": 1.2669776678085327,
+  "variant": "adamw002_mixup01"
+}
