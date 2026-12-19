@@ -9,11 +9,17 @@ The original pooled architecture remains the strongest credible architecture aft
 | Matched original control | 58.78% | 1.3276 | [Verified receipt](../cifar10dvs_dth_channel_dropout_v1/DTH_SE_adLIF/CIFAR10DVS/seed_123/SPATIAL_SHIFT_RESULT.json) |
 | PC2 stem AdamW, decay 0.02 | 59.72% | 1.2675 | [PC2 receipt](contributors/pc2/OPTIMIZATION_RESULT.json), branch commit `e1124861` |
 | PC3 scale 0.9–1.1 | 59.00% | 1.2393 | [PC3 receipt](contributors/pc3/SPATIAL_SHIFT_RESULT.json), branch commit `d4410ce0` |
-| Combination `adamw002_scale10` | Pending, preflight passed | Pending | [Frozen full configuration and contributors](registered/adamw002_scale10_seed_123.json) |
+| Combination `adamw002_scale10` | 58.28% (−0.50 pp) | 1.2468 | [Frozen full configuration and contributors](registered/adamw002_scale10_seed_123.json), [verified result](adamw002_scale10/DTH_SE_adLIF/CIFAR10DVS/seed_123/COMBINED_SEARCH_RESULT.json) |
 
 PC2's two kernel-only AdamW decay groups and inherited scheduler are reused directly from the published implementation. PC3's nearest-neighbor affine transform and original shift draws are reused directly from the published dataset class. Configuration and environment hashes of the contributor receipts were authenticated from Git, including original CRLF bytes for PC3. Contributor checkpoint and metric hashes are retained in the receipts, with raw artifacts on the originating PCs. The local combination will retain its own checkpoints and raw history. No overlap with peer candidates, and the original control and both one-factor controls are already available at the same seed and budget. This is exploratory validation selection. The official test remains reserved.
 
 The seed-42 confirmation is pending a promising candidate. Estimated runtime for the first combination is 12–18 minutes on RTX 4090, to be updated from actual progress. Logs remain in the candidate directory.
+
+## Round 1 outcome
+
+Completed 40/40 epochs; epoch 37 (index 36) selected. Validation accuracy 58.277780%, CE 1.246793, augmented training accuracy 70.625001%, CE 0.817907, parameters 1,139,640, runtime 785.90 seconds. Locally verified saved history, checkpoint metadata and hashes. The difference is −0.50 pp from the matched reference, −0.61 pp from the prior 60-epoch best, −1.44 pp from PC2's AdamW-only trial, and −0.72 pp from PC3's scale-only trial. The combination lowered CE relative to the reference, with a lower peak validation accuracy. PC2's AdamW-only result remains the strongest overall evidence. Defer confirmation of this combination.
+
+Fetched PC2 `272e34bc` and PC3 `90fb1e27`. PC2's later LR reduction with AdamW reached 59.50%; 0.01 decay reached 58.72%; label smoothing 0.05 on the leading AdamW configuration is registered. PC3's scale20 reached 58.33%; causal occupancy surface is registered. No newer result beats the best prior individual candidates. Continue the [spatial track](../cifar10dvs_search_spatial_v1/TRACK_PLAN.md) before further combinations.
 
 ```powershell
 .\.venv\Scripts\python.exe -m scripts.run_cifar10dvs_combined_search --seed 123 --check-only --register
