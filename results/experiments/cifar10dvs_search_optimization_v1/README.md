@@ -14,11 +14,14 @@ The [matched 40-epoch receipt](../cifar10dvs_dth_channel_dropout_v1/DTH_SE_adLIF
 | `adamw_stem_002_late_decay` | Completed and locally verified | [0.02 kernel decay and LR 0.0018 in epochs 32–40](REGISTERED_PLANS/adamw_stem_002_late_decay.json) | [59.50%, +0.72 pp, CE 1.3013](adamw_stem_002_late_decay/DTH_SE_adLIF/CIFAR10DVS/seed_123/OPTIMIZATION_RESULT.json) |
 | `adamw_stem_001` | Completed and locally verified | [AdamW with 0.01 decay on the same kernels](REGISTERED_PLANS/adamw_stem_001.json) | [58.72%, −0.06 pp, CE 1.3522](adamw_stem_001/DTH_SE_adLIF/CIFAR10DVS/seed_123/OPTIMIZATION_RESULT.json) |
 | `adamw_stem_002_ls005` | Completed and locally verified | [Train-only smoothing 0.05 on constant-LR AdamW](REGISTERED_PLANS/adamw_stem_002_ls005.json) | [59.78%, +1.00 pp, CE 1.2252](adamw_stem_002_ls005/DTH_SE_adLIF/CIFAR10DVS/seed_123/OPTIMIZATION_RESULT.json) |
-| `adamw_stem_002_ls0075` | Registered for the next run | [Train-only smoothing 0.075 on the same recipe](REGISTERED_PLANS/adamw_stem_002_ls0075.json) | Pending |
+| `adamw_stem_002_ls0075` | Completed and locally verified | [Train-only smoothing 0.075 on the same recipe](REGISTERED_PLANS/adamw_stem_002_ls0075.json) | [57.61%, −1.17 pp, CE 1.2563](adamw_stem_002_ls0075/DTH_SE_adLIF/CIFAR10DVS/seed_123/OPTIMIZATION_RESULT.json) |
+| `adamw_stem_002_ls005_warmup_lr0036` | Registered for the next run | [Linear warmup over four epochs to LR 0.0036 with smoothing 0.05](REGISTERED_PLANS/adamw_stem_002_ls005_warmup_lr0036.json) | Pending |
 
 At epoch 40 (zero-based index 39), the lower-LR trial recorded 71.96% training accuracy and training CE 0.7642 in the corresponding CSV row, with 1,139,640 parameters and 723.642 seconds of training-worker elapsed time. The automatically generated Markdown summary shows the preceding training epoch's metrics alongside the selected validation epoch. Its parameter count is retained, and the result receipt uses the epoch-matched CSV metrics.
 
-The best verified PC2 configuration uses AdamW at LR 0.003, decay 0.02 on the two stem kernels, zero decay elsewhere, and train-only label smoothing 0.05. Its selected epoch 40 (index 39) reached 59.78% validation accuracy and CE 1.2252. Online training accuracy was 79.53%, smoothed training CE 0.8118, and hard-label training CE 0.6124. The gain is +1.00 pp over the matched 40-epoch control and +0.89 pp over the prior 60-epoch best. Its accuracy exceeds the unsmoothed recipe by one validation recording. At otherwise identical settings, smoothing 0.075 tests the dose response.
+The best verified PC2 configuration uses AdamW at LR 0.003, decay 0.02 on the two stem kernels, zero decay elsewhere, and train-only label smoothing 0.05. Its selected epoch 40 (index 39) reached 59.78% validation accuracy and CE 1.2252. Online training accuracy was 79.53%, smoothed training CE 0.8118, and hard-label training CE 0.6124. The gain is +1.00 pp over the matched 40-epoch control and +0.89 pp over the prior 60-epoch best. Its accuracy exceeds the unsmoothed recipe by one validation recording. Smoothing 0.075 reached 57.61% at epoch 35 with validation CE 1.2563, training accuracy 74.68%, and training hard-label CE 0.7534.
+
+The next candidate keeps smoothing 0.05 and decay 0.02, and follows a four-epoch linear warmup from 0.0009 to 0.0036. It holds 0.0036 thereafter within the original 40-epoch budget. The lower LR and late step-down trials did not improve accuracy. This trial probes a larger step size with a short warmup as one regimen and leaves their individual effects unresolved.
 
 The best unsmoothed configuration uses the same optimizer. At epoch 37 (index 36), online training accuracy was 75.54% and training CE was 0.6844. Validation accuracy was 59.72% with CE 1.2675, compared with 58.78% and CE 1.3276 for the 40-epoch control. The difference from the 60-epoch reference is +0.83 pp. The run took 714.860 seconds. The 0.04 decay dose reached 58.11% at epoch 40, with training accuracy 79.11% and training CE 0.5853. Doubling decay reduced validation accuracy by 1.61 pp relative to 0.02 at this seed and budget.
 
@@ -43,4 +46,6 @@ The [PC2 authorization](../../../docs/experiments/cifar10dvs-autonomous-search/p
 .\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_optimization_search --trial adamw_stem_002_ls005
 .\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_optimization_search --trial adamw_stem_002_ls0075 --check-only
 .\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_optimization_search --trial adamw_stem_002_ls0075
+.\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_optimization_search --trial adamw_stem_002_ls005_warmup_lr0036 --check-only
+.\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_optimization_search --trial adamw_stem_002_ls005_warmup_lr0036
 ```

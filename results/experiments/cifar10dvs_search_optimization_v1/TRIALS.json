@@ -56,5 +56,16 @@
     "deviation": "Train-only label smoothing epsilon 0.075 on the constant-LR AdamW stem decay 0.02 recipe; ordinary hard-label CE and accuracy on validation; 40 epochs",
     "rationale": "Epsilon 0.05 improved peak accuracy by one validation recording and lowered selected-epoch hard-label validation CE from 1.2675 to 1.2252. Its best accuracy was at epoch 40. Try a modestly stronger smoothing dose on otherwise identical settings.",
     "estimate_minutes": 13
+  },
+  "adamw_stem_002_ls005_warmup_lr0036": {
+    "lr": 0.0036,
+    "optimization": {
+      "stem_weight_decay": 0.02,
+      "warmup_epochs": 4
+    },
+    "label_smoothing": 0.05,
+    "deviation": "AdamW stem decay 0.02 and train-only smoothing 0.05; epoch LRs 0.0009, 0.0018, 0.0027 and 0.0036, then constant 0.0036 for epochs 5 to 40",
+    "rationale": "Smaller full-run and late learning rates did not improve accuracy. The best smoothing configuration still selected its final epoch. Probe a moderately larger step size at the same budget with four epochs of linear warmup to moderate the early transition. This is a joint schedule change; it does not isolate peak LR from warmup.",
+    "estimate_minutes": 13
   }
 }
