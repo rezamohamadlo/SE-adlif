@@ -21,6 +21,17 @@ Completed 40/40 epochs; epoch 37 (index 36) selected. Validation accuracy 58.277
 
 Fetched PC2 `272e34bc` and PC3 `90fb1e27`. PC2's later LR reduction with AdamW reached 59.50%; 0.01 decay reached 58.72%; label smoothing 0.05 on the leading AdamW configuration is registered. PC3's scale20 reached 58.33%; causal occupancy surface is registered. No newer result beats the best prior individual candidates. Continue the [spatial track](../cifar10dvs_search_spatial_v1/TRACK_PLAN.md) before further combinations.
 
+## Frozen PC2 leader confirmation
+
+PC2 closed its first evidence round at `25a93d57`, with ten locally verified trials. The selected 40-epoch configuration, `adamw_stem_002_ls005`, obtained 59.777778% (1,076/1,800) at epoch 40, validation hard-label CE 1.225199, online training accuracy 79.527777%, smoothed CE 0.811770, hard-label CE 0.612421. It exceeds the common reference by 1.00 pp and prior 60-epoch best by 0.89 pp. The 0.05 smoothing result is one recording above the unsmoothed AdamW trial. [Contributor receipt](contributors/pc2_ls005/OPTIMIZATION_RESULT.json) and configuration/environment hashes verified from Git. The exact training-revision implementation from `272e34bc` is frozen in `scripts/cifar10dvs_pc2_frozen_272e34bc.py`; shared training, model, loss, dataset and baseline files were checked against that revision. The PC2 raw checkpoint/history remain on PC2.
+
+The [seed-42 registered plan](registered/pc2_adamw002_ls005_confirmation_seed_42.json) holds all scientific settings fixed except training and paired augmentation seed. The seed-42 matched channel-dropout baseline is 55.56% (CE 1.3673); the seed-42 pooled no-channel-dropout baseline was 57.33%. Ordinary validation only, separate from seed-123 ranking. Preflight passed. Expected 11–14 minutes; the run's own last checkpoint is the only resume source.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.run_cifar10dvs_pc1_confirmation --check-only --register
+.\.venv\Scripts\python.exe -m scripts.run_cifar10dvs_pc1_confirmation
+```
+
 ```powershell
 .\.venv\Scripts\python.exe -m scripts.run_cifar10dvs_combined_search --seed 123 --check-only --register
 .\.venv\Scripts\python.exe -m scripts.run_cifar10dvs_combined_search --seed 123
