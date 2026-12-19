@@ -13,18 +13,26 @@
 
 | Candidate | Status | Scientific configuration | Validation accuracy | Rationale |
 |---|---|---|---:|---|
-| rotate10 | Preflight passed; pending execution | [Full resolved config](rotate10/DTH_SE_adLIF/CIFAR10DVS/seed_123/FULL_RUN_CONFIG.json), `c01815f345b1f0073762a7d4afbb8061e36c3b32d71281743c78cfa7c15e1cd0` | Pending | Uniform ±10° rotation about image center, shared across recording, nearest sampling, zero-fill, matched two-pixel shift draws. |
-| scale10 | Pending hypothesis | Isotropic scale uniform 0.9–1.1, original shift, no rotation | Pending | Modest size variation distinct from flip/Cutout; evaluate after rotate10. |
-| rotate_scale10 | Pending hypothesis | Both affine transforms, original shift | Pending | Consider only if the individual trials justify a combination. |
+| rotate10 | Completed and verified | [Full resolved config](rotate10/DTH_SE_adLIF/CIFAR10DVS/seed_123/FULL_RUN_CONFIG.json), `c01815f345b1f0073762a7d4afbb8061e36c3b32d71281743c78cfa7c15e1cd0` | 57.50% (−1.28 pp) | Uniform ±10° rotation about image center, shared across recording, nearest sampling, zero-fill, matched two-pixel shift draws. |
+| scale10 | Preflight passed; pending execution | [Full resolved config](scale10/DTH_SE_adLIF/CIFAR10DVS/seed_123/FULL_RUN_CONFIG.json), `51b01ba307bfd1e09babd30c2ff2bfbd6a82088bd20c3baada97f56d46b2caf6` | Pending | Modest size variation distinct from flip/Cutout; test independently after rotate10 weakened accuracy. |
+| rotate_scale10 | Deferred | Both affine transforms, original shift | Pending | Rotation alone reduced accuracy; reconsider only if further evidence supports an interaction. |
 | causal temporal occupancy | Pending hypothesis | Preserve 48 steps and polarity; candidate recipe to be registered from outcomes | Pending | Explore temporal representation without raw events. |
 
 The first candidate's zero-rotation/unit-scale translation parity and temporal coherence were verified on synthetic binary frames. Preflight compared all resolved settings to the authenticated matched control, verified the local packed cache, and scanned historical CIFAR10-DVS configurations for duplicate scientific identities. CUDA 12.4 PyTorch 2.6.0 on RTX 4090 is available; no Python training process was active at initial inspection, with approximately 246 GB free on the results drive. A recent local 40-epoch architecture trial took about 15 minutes by timestamps, so estimate 15–25 minutes for the first candidate and refine once epochs start. Other GPU desktop/game activity was observed.
+
+## Round 1 evidence (2026-12-19)
+
+`rotate10` completed 40/40 epochs in 1011.67 seconds (16.86 min). Best checkpoint selected at epoch index 35 (36th epoch), validation accuracy 57.50%, CE 1.299436, augmented training accuracy 69.305557%, CE 0.858305, 1,139,640 parameters. Difference from the common control is −1.277781 pp and from the best prior 60-epoch LR refinement −1.388890 pp. The same-epoch training row in the raw CSV is authoritative; the auto-written summary gives 68.39% and CE 0.874423 from its callback snapshot. Lower training accuracy/CE behavior and reduced validation accuracy do not support adding rotation to the coordinator's combination presently. [Verified receipt](rotate10/DTH_SE_adLIF/CIFAR10DVS/seed_123/SPATIAL_SHIFT_RESULT.json) includes raw history and checkpoint SHA-256 hashes. The local raw artifacts were verified and retained. The candidate is the best PC3 result so far, below both earlier controls.
+
+Fetched PC2's published plans/results at `cb6210ce`: Adam LR 0.002, AdamW stem-only decay 0.02 and planned decay 0.04, all using original two-pixel spatial shifts. No duplicate preprocessing recipe. PC1's branch was still absent at this fetch. PC2's 59.72% result is available for PC1's independently coordinated combination, with the PC3 optimizer still fixed at the common reference. Proceed with `scale10`, estimated 17 minutes, to isolate scale variation from rotation.
 
 ## Launch and follow-up
 
 ```powershell
 .\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_input_search --variant rotate10 --check-only
 .\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_input_search --variant rotate10
+.\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_input_search --variant scale10 --check-only
+.\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_input_search --variant scale10
 ```
 
 The run's own last checkpoint is the sole resume source. Track runtime under the candidate root and preserve raw logs/checkpoints locally. After each completion, authenticate selection and publish the compact config/receipt/environment/summary and updated candidate register. The search target is strictly above 60% ordinary validation accuracy; keep iterating after exceeding it. All seed-123 findings are exploratory.
