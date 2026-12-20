@@ -1,9 +1,9 @@
-# CIFAR10-DVS DTH validation search | 27 runs per PC | no test evaluation
-# Run only the matching line at the repository root. Repeat to resume.
-# Append --check-only for preflight. See docs/experiments/cifar10dvs-dth-search-v1.md
-# PC1 - 80 epochs
-.\.venv\Scripts\python.exe -m scripts.run_cifar10dvs_dth_search --pc 1
-# PC2 - 60 epochs
-.\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_dth_search --pc 2
-# PC3 - 40 epochs
-.\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_dth_search --pc 3
+# CIFAR10-DVS | 7 models x 3 budgets | 189 jobs per PC | validation only
+# Run one matching line at the repository root. Repeat to resume.
+# Append --check-only for preflight. See docs/experiments/cifar10dvs-seven-search-v1.md
+# PC1
+.\.venv\Scripts\python.exe -m scripts.run_cifar10dvs_seven_search --pc 1
+# PC2
+.\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_seven_search --pc 2
+# PC3
+.\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_seven_search --pc 3

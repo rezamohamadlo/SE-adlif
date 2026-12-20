@@ -1,0 +1,15 @@
+# All seven models use the same staged space as the DTH search.
+version: cifar10dvs_seven_search_v1
+space: cifar10dvs_dth_search_v1
+controls: cifar10dvs_selected_v1
+screen_seed: 6043
+repeat_seeds: [7057, 8069, 9079]
+# Each model runs each budget once. Columns schedule PC1, PC2 and PC3.
+epochs_by_pc:
+  SE_adLIF:        [40, 60, 80]
+  DTH_SE_adLIF:    [80, 60, 40]
+  LT_DTH_SE_adLIF: [80, 60, 40]
+  MT_SE_adLIF:     [40, 80, 60]
+  MT_TC_SE_adLIF:  [40, 80, 60]
+  AMT_SE_adLIF:    [80, 40, 60]
+  SA_MT_SE_adLIF:  [60, 40, 80]

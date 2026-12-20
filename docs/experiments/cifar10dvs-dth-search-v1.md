@@ -4,7 +4,9 @@ The [initial DTH result](../../results/experiments/cifar10dvs_search_input_v1/mi
 
 ## Start or resume
 
-Pull the same revision on all three PCs before starting. Run only the matching line in [command.txt](../../command.txt) from the repository root. PC1 uses `.venv`. The two existing Windows installations on PC2 and PC3 use `.ven`. Append `--check-only` to validate the local CUDA environment, data, registration and plans without creating runs, training, inference, ranking or tests. Check that the printed source hash matches across PCs.
+Use the DTH-only commands below to start or resume this study. The current [seven-model search](cifar10dvs-seven-search-v1.md) uses different seeds and directories. Keep one queue active per GPU.
+
+Pull the same revision on all three PCs before starting. Run only the matching line below from the repository root. PC1 uses `.venv`. The two existing Windows installations on PC2 and PC3 use `.ven`. Append `--check-only` to validate the local CUDA environment, data, registration and plans without creating runs, training, inference, ranking or tests. Check that the printed source hash matches across PCs.
 
 Each checkout needs the original ignored cache. The launcher checks both files against the frozen manifest.
 
