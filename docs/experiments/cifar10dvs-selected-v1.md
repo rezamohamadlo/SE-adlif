@@ -1,6 +1,6 @@
 # CIFAR10-DVS five-seed comparison with model-specific settings
 
-Use the three lines in [command.txt](../../command.txt), one per PC. Each queue trains from random weights, selects the best ordinary validation checkpoint, runs the fixed test set without TTA and measures activity and inference cost. There is no 18-hour cutoff. Keep the [discontinued comparison](cifar10dvs-mixup-v1.md) and [validation search](cifar10dvs-model-search-v1.md) separate.
+All 35 jobs were [verified on 20 December 2026](../../results/provenance/cifar10dvs-selected-v1-pc2-pc3-transfer.json). Each queue trained from random weights, selected the best ordinary validation checkpoint, ran the fixed test set without TTA and measured activity and inference cost. The [new DTH search](cifar10dvs-dth-search-v1.md), [discontinued comparison](cifar10dvs-mixup-v1.md) and [six-model search](cifar10dvs-model-search-v1.md) have separate outputs.
 
 ## Frozen settings
 
@@ -21,6 +21,14 @@ The [CIFAR10-DVS comparison](../../config/comparison/CIFAR10DVS.yaml) inherits t
 Compare the complete model and training choices together. The budgets and optimizers differ. DTH reuses a selection seed in this grid, and earlier experiments used this test split. Report all five seeds and the paired parent differences. Keep timing descriptive across GPUs.
 
 ## Run and resume
+
+The original commands are preserved here for reproducibility. The current command file schedules a different study.
+
+```powershell
+.\.venv\Scripts\python.exe runner.py --cifar10dvs-pc 1 --study cifar10dvs_selected_v1
+.\.ven\Scripts\python.exe runner.py --cifar10dvs-pc 2 --study cifar10dvs_selected_v1
+.\.ven\Scripts\python.exe runner.py --cifar10dvs-pc 3 --study cifar10dvs_selected_v1
+```
 
 Use the same source revision on each PC. The two ignored data files must already exist under the project root. Append `--dry-run` to the matching command to verify the cache and plans without starting a job. Compare the printed source hash across PCs.
 

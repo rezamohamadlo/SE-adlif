@@ -4,13 +4,13 @@
 
 The [earlier 35-run comparison](cifar10dvs-mixup-v1.md) was discontinued. Keep its artifacts in place. PC2 completed six jobs and stopped during MT seed 1011. Confirm the old processes have exited on each PC. The new search reads no weights or scores from that comparison.
 
-DTH is excluded from further tuning. Its [selected configuration](../../results/experiments/cifar10dvs_search_input_v1/mixup005/DTH_SE_adLIF/CIFAR10DVS/seed_123/FULL_RUN_CONFIG.json) reached [61.28% validation accuracy](../../results/experiments/cifar10dvs_search_input_v1/mixup005/DTH_SE_adLIF/CIFAR10DVS/seed_123/SPATIAL_SHIFT_RESULT.json) on one training seed. Keep this score separate from the new search. DTH still needs a matched final evaluation before drawing performance conclusions.
+This six-model study excluded DTH. The [later DTH search](cifar10dvs-dth-search-v1.md) has its own output root. Its [selected configuration](../../results/experiments/cifar10dvs_search_input_v1/mixup005/DTH_SE_adLIF/CIFAR10DVS/seed_123/FULL_RUN_CONFIG.json) reached [61.28% validation accuracy](../../results/experiments/cifar10dvs_search_input_v1/mixup005/DTH_SE_adLIF/CIFAR10DVS/seed_123/SPATIAL_SHIFT_RESULT.json) on one training seed. Keep that score separate from the completed five-seed comparison.
 
 ## Launch once per PC
 
 1. If the old comparison is running, press Ctrl+C in its terminal and wait for the worker and queue to exit. Keep all existing files. Use the same revision of `main` on all PCs.
 2. Keep the two [verified cache files](../../results/provenance/cifar10dvs-full-v1-data.json) in the repository-relative locations below. They are outside Git. Each launcher checks the split manifest, frame hash, CUDA availability and resolved configurations before training.
-3. From the repository root, run only the matching line in [command.txt](../../command.txt). Append `--check-only` for preflight without training, inference, ranking or result writes. The normal command is user-launched. Keep its terminal open.
+3. The original commands for this revision appear below. Run the matching line from the repository root. Append `--check-only` for preflight without training, inference, ranking or result writes. The normal command is user-launched. Keep its terminal open.
 
 ```text
 data/CIFAR10DVS/PILOT_DATA_MANIFEST.json
