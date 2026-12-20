@@ -184,7 +184,7 @@ def _collect(directory, dataset, dry_run=False):
             logical='Matrix operations plus scalar operations, nonlinearities/comparisons each counted as one; not hardware FLOPs'),
         measurements=metrics)
     if dataset == 'CIFAR10DVS':
-        record['version'] = 'runner_test_costs_cifar10dvs_mixup_v1'
+        record['version'] = f'runner_test_costs_{cfg.cifar10dvs_comparison}'
         record['scopes'].update(
             compute='Full forward including both convolutions, ReLUs and max pooling',
             synops='Hidden-driven SynOps only. Convolutions and analog first projection counted as dense MACs.')

@@ -1,5 +1,7 @@
 # CIFAR10-DVS model-specific validation search
 
+**Completed on 20 December 2026.** All three queues finished 60 jobs each. The 180 run records and 360 checkpoints were verified. The [five-seed comparison](cifar10dvs-selected-v1.md) uses the frozen selections. The instructions below document the search at revision `411d7687`.
+
 The [earlier 35-run comparison](cifar10dvs-mixup-v1.md) was discontinued. Keep its artifacts in place. PC2 completed six jobs and stopped during MT seed 1011. Confirm the old processes have exited on each PC. The new search reads no weights or scores from that comparison.
 
 DTH is excluded from further tuning. Its [selected configuration](../../results/experiments/cifar10dvs_search_input_v1/mixup005/DTH_SE_adLIF/CIFAR10DVS/seed_123/FULL_RUN_CONFIG.json) reached [61.28% validation accuracy](../../results/experiments/cifar10dvs_search_input_v1/mixup005/DTH_SE_adLIF/CIFAR10DVS/seed_123/SPATIAL_SHIFT_RESULT.json) on one training seed. Keep this score separate from the new search. DTH still needs a matched final evaluation before drawing performance conclusions.

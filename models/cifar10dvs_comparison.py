@@ -2,13 +2,15 @@
 
 from functional.temporal_consistency import temporal_js_loss
 from scripts.run_cifar10dvs_input_search import DTHWithMixup
+from scripts.run_cifar10dvs_optimization_search import OptimizedPooledDTH
 
 
-class ComparisonModel(DTHWithMixup):
+class ComparisonModel(DTHWithMixup, OptimizedPooledDTH):
     # Despite the historical name, the stem delegates both cell choices to MLPSNN.
     # Preserve the exact PC3 initialization, dropout, pairing and weighted CE.
     def __init__(self, cfg):
-        if (cfg.cifar10dvs_comparison != 'cifar10dvs_mixup_v1'
+        from cifar10dvs_comparison import VERSION
+        if (cfg.cifar10dvs_comparison != VERSION
                 or cfg.dataset._target_ != 'datasets.cifar10dvs_comparison.ComparisonCIFAR10DVS'
                 or cfg.get('training_objective', 'classification') not in
                 ('classification', 'mt_temporal_consistency_v1')):

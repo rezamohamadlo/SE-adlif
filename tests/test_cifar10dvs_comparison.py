@@ -38,11 +38,29 @@ class ComparisonTests(unittest.TestCase):
             cfg = configuration(model)
             self.assertTrue(cfg.run_test)
             self.assertEqual(cfg.dataset.split_seed, 42)
-            self.assertEqual(cfg.cifar10dvs_mixup_alpha, 0.05)
+            self.assertEqual(cfg.cifar10dvs_comparison, 'cifar10dvs_selected_v1')
+            self.assertEqual(cfg.n_epochs, 40 if model == study.DTH else 60)
+            self.assertEqual(cfg.lr, 0.005 if model in (study.REFERENCE, study.TC, 'SA_MT_SE_adLIF') else 0.003)
+            self.assertEqual(cfg.cifar10dvs_mixup_alpha,
+                             {'AMT_SE_adLIF': 0.1, 'LT_DTH_SE_adLIF': 0.2}.get(model, 0.05))
+            self.assertIsNone(cfg.init_ckpt_path)
+            self.assertIsNone(cfg.ckpt_path)
+            self.assertFalse(cfg.early_stopping)
+            self.assertEqual(cfg.dataset.batch_size, 128)
             self.assertEqual(cfg.dataset.augmentation_seed, 123)
             with redirect_stdout(io.StringIO()):
                 network = build_training_model(cfg)
             self.assertIsInstance(network, DTHWithMixup)
+            setup = network.configure_optimizers()
+            opt = setup['optimizer']
+            self.assertIs(setup['lr_scheduler']['scheduler'].optimizer, opt)
+            if model == study.MT:
+                self.assertIsInstance(opt, torch.optim.AdamW)
+                self.assertEqual([group['weight_decay'] for group in opt.param_groups], [0.02, 0.0])
+                self.assertEqual({id(p) for p in opt.param_groups[0]['params']},
+                                 {id(network.spatial_stem[i].weight) for i in (0, 2)})
+            else:
+                self.assertIsInstance(opt, torch.optim.Adam)
             self.assertEqual(network.stem_macs_per_frame(), 16**2 * 9 * (2*16 + 16*32))
             cfg.lr *= 2
             with self.assertRaises(ValueError):

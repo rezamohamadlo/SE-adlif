@@ -1,9 +1,9 @@
-# CIFAR10-DVS validation search. Stop the old comparison with Ctrl+C if still running.
-# Run ONE matching line from the project root. Append --check-only for a read-only preflight.
-# Each PC has 18 hours from its first start. Repeat the same line to resume within that window.
-# PC1 - AMT and LT-DTH
-.\.venv\Scripts\python.exe -m scripts.run_cifar10dvs_model_search --pc 1
-# PC2 - MT and MT-TC
-.\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_model_search --pc 2
-# PC3 - SE-adLIF and SA-MT
-.\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_model_search --pc 3
+# CIFAR10-DVS | 7 validation-selected recipes x 5 seeds | 35 fresh runs
+# From the project root, run only the line for this PC. Repeat it to resume.
+# Append --dry-run to check the data and plans without starting training.
+# PC1 - 12 runs
+.\.venv\Scripts\python.exe runner.py --cifar10dvs-pc 1 --study cifar10dvs_selected_v1
+# PC2 - 12 runs
+.\.ven\Scripts\python.exe runner.py --cifar10dvs-pc 2 --study cifar10dvs_selected_v1
+# PC3 - 11 runs
+.\.ven\Scripts\python.exe runner.py --cifar10dvs-pc 3 --study cifar10dvs_selected_v1

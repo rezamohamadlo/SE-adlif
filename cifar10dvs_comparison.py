@@ -26,7 +26,9 @@ from scripts.run_cifar10dvs_pilot import (
     DATASET, METRICS, atomic_text, pilot_settings, recover_finished_test, saved_metrics, source_identity,
 )
 
-VERSION = 'cifar10dvs_mixup_v1'
+VERSION = 'cifar10dvs_selected_v1'
+DEFINITION = f'config/studies/{VERSION}.json'
+DEFINITION_SHA = '4170d254abbc3973553306e272ef55e65959d595168f9943468832e8546c8153'
 OUTPUT = f'results/experiments/{VERSION}'
 TARGET = 'datasets.cifar10dvs_comparison.ComparisonCIFAR10DVS'
 PC3 = ROOT / 'results/experiments/cifar10dvs_search_input_v1/mixup005/DTH_SE_adLIF/CIFAR10DVS/seed_123'
@@ -56,7 +58,8 @@ def jobs(pc=None):
 
 def source_digest():
     return source_identity(normalized=True, extra=(
-        *SOURCES, 'cifar10dvs_comparison.py', 'models/cifar10dvs_comparison.py',
+        *SOURCES, DEFINITION, 'cifar10dvs_comparison.py', 'models/cifar10dvs_comparison.py',
+        'scripts/run_cifar10dvs_optimization_search.py',
         'datasets/cifar10dvs_comparison.py', 'datasets/cifar10dvs_spatial_shift.py',
         'scripts/run_cifar10dvs_input_search.py', 'scripts/run_cifar10dvs_dth_channel_dropout.py',
         'scripts/run_cifar10dvs_dth_screen.py', 'models/ours/amt_adlif.py', 'models/ours/sa_mt_adlif.py',
@@ -75,11 +78,33 @@ def frozen_config():
     return read_json(path)
 
 
+def selections():
+    path = ROOT / DEFINITION
+    if hashlib.sha256(path.read_bytes().replace(b'\r\n', b'\n')).hexdigest() != DEFINITION_SHA:
+        raise ValueError('Frozen model selections changed. Register a new comparison version.')
+    index = read_json(path)
+    if (index['version'] != VERSION or index['dataset'] != DATASET or set(index['models']) != set(MODELS)
+            or index['split_seed'] != 42 or index['manifest_sha256'] != frozen_config()['dataset']['manifest_sha256']):
+        raise ValueError('Unexpected model roster or CIFAR10-DVS split')
+    return index['models']
+
+
+def selected_settings(model):
+    from scripts.run_cifar10dvs_optimization_search import DEFAULT_OPTIMIZATION
+    choice = selections()[model]
+    recipe = choice['recipe']
+    return dict(lr=recipe['lr'], n_epochs=recipe['epochs'], dropout=recipe['dropout'],
+                cifar10dvs_mixup_alpha=recipe['mixup'], cifar10dvs_channel_dropout=recipe['channel'],
+                cifar10dvs_optimization={**DEFAULT_OPTIMIZATION, 'stem_weight_decay': recipe['stem_decay']},
+                cifar10dvs_selected_trial=choice['trial'],
+                cifar10dvs_selection_record_sha256=choice['selection_record_sha256'],
+                cifar10dvs_definition_sha256=DEFINITION_SHA)
+
+
 @contextmanager
 def protocol(runner, frozen):
     original = runner.SEEDS, runner.EVALUATION, runner.PROTOCOL, runner.RUN_LOGDIR
-    settings = {k: v for k, v in frozen.items() if k.startswith('cifar10dvs_')
-                and k != 'cifar10dvs_pilot_source_sha256'}
+    settings = {'cifar10dvs_stem': frozen['cifar10dvs_stem']}
     settings.update({'dataset._target_': TARGET, 'dataset.max_shift': frozen['dataset']['max_shift'],
                      'dataset.manifest_sha256': frozen['dataset']['manifest_sha256'],
                      'cifar10dvs_comparison': VERSION, 'cifar10dvs_source_sha256': source_digest(),
@@ -94,21 +119,24 @@ def protocol(runner, frozen):
 
 
 def validate_plan(config, frozen, model, seed):
-    """Match PC3 outside routing, test access, seed and declared cell/objective differences."""
+    """Match the selected recipe and PC3's common data and architecture settings."""
     if model not in MODELS or seed not in SEEDS or config.get('cifar10dvs_comparison') != VERSION:
         raise ValueError('Unregistered CIFAR10-DVS job')
     ignored = {'logdir', 'launcher_logdir', 'launcher_script', 'model_variant', 'run_mode', 'exp_name',
                'paper_baseline_deviations', 'evaluation_protocol', 'cifar10dvs_pilot_source_sha256',
                'cifar10dvs_comparison', 'cifar10dvs_source_sha256', 'cifar10dvs_selection_config_sha256',
                'training_objective', 'temporal_consistency', 'l1', 'l2'}
-    expected = {**frozen, 'random_seed': seed, 'run_test': True,
+    expected = {**frozen, **selected_settings(model), 'random_seed': seed, 'run_test': True,
                 'dataset': {**frozen['dataset'], '_target_': TARGET, 'augmentation_seed': seed}}
+    for key in ('cifar10dvs_input_variant', 'cifar10dvs_screen_variant'):
+        expected.pop(key)
     if ({k: v for k, v in config.items() if k not in ignored}
             != {k: v for k, v in expected.items() if k not in ignored}):
-        raise ValueError(f'Shared settings differ from PC3 for {model} seed {seed}')
+        raise ValueError(f'Settings differ from the frozen selection for {model} seed {seed}')
     objective = 'mt_temporal_consistency_v1' if model == TC else 'classification'
     if (config.get('training_objective', 'classification') != objective
             or config.get('temporal_consistency') != ({'weight': 0.1, 'window': 5} if model == TC else None)
+            or config['cifar10dvs_selection_config_sha256'] != PC3_CONFIG_SHA
             or config['model_variant'] != model or config['exp_name'] != f'{DATASET}_{model}'
             or config['logdir'] != f'{OUTPUT}/{model}/{DATASET}/seed_{seed}'
             or config['evaluation_protocol'] != (VERSION + '_' + objective if model == TC else VERSION)):
@@ -124,10 +152,19 @@ def validate_plan(config, frozen, model, seed):
 
 
 def plan_job(runner, settings, frozen, model, seed, *, inspect=True):
+    # runner.run composes the job again. Keep its active settings identical to preflight.
+    selected = selected_settings(model)
+    options = selected.pop('cifar10dvs_optimization')
+    settings.update(selected)
+    settings.update({f'cifar10dvs_optimization.{key}': value for key, value in options.items()})
     settings['dataset.augmentation_seed'] = seed
     settings['paper_baseline_deviations'] = [
-        f'model_variant={model}', 'Local CIFAR10-DVS protocol selected on DTH seed 123',
-        *(v for v in frozen['paper_baseline_deviations'] if v != 'test disabled' and not v.startswith('model_variant=')),
+        f'model_variant={model}', f"Validation selection {selected['cifar10dvs_selected_trial']}",
+        'DTH selected on seed 123' if model == DTH else 'Selected on repeat seeds 3037 and 4049',
+        f"lr={selected['lr']}, epochs={selected['n_epochs']}, dropout={selected['dropout']}",
+        'Pooled convolutional stem and training-only two-pixel shift',
+        f"Channel dropout={selected['cifar10dvs_channel_dropout']}, recording Mixup alpha={selected['cifar10dvs_mixup_alpha']}",
+        f"AdamW stem-only decay={options['stem_weight_decay']}" if options['stem_weight_decay'] else 'Adam',
         'Ordinary fixed-split test after validation selection, previously used in pilot studies',
     ]
     plan, = runner.build_plan(model, seeds=(seed,), datasets=(DATASET,), inspect_existing=inspect)
@@ -231,7 +268,7 @@ def verify_job(model, plan):
     cost = read_json(directory / 'COST_RESULTS.json')
     metrics = cost['measurements']
     saved = {**cost['saved_config'], 'ckpt_path': None}
-    if (cost['version'] != 'runner_test_costs_cifar10dvs_mixup_v1' or cost['status'] != 'complete'
+    if (cost['version'] != f'runner_test_costs_{VERSION}' or cost['status'] != 'complete'
             or cost['dataset'] != DATASET or cost['seed'] != plan['seed'] or saved != cfg
             or cost['checkpoint_sha256'] != result['checkpoint_sha256']
             or cost['checkpoint'] != result['checkpoint'] or cost['best_epoch'] != result['best_epoch']
@@ -260,7 +297,9 @@ def write_summary(records, output, source, full):
             or len({r['test_data_sha256'] for r in records}) != 1):
         raise ValueError('Incomplete, repeated or mismatched comparison data')
     lines = ['# CIFAR10-DVS ' + ('five-seed comparison' if full else 'partial queue results'), '',
-             'Fresh training with the PC3 configuration selected on DTH seed 123. '
+             'Fresh training with model-specific validation selections. DTH uses 40 epochs and the other '
+             'models use 60. DTH selection used seed 123, which also appears in this grid. '
+             'Differences reflect model and training choices together. '
              'Ordinary test after validation selection. Earlier pilots used this same test split. '
              'Timing is descriptive across GPUs.', '',
              '| Model | Seed | Best epoch (1-based) | Validation (%) | Validation CE | Test (%) | Test CE | Spikes/sample | Forward ms/sample |',
@@ -307,7 +346,8 @@ def write_summary(records, output, source, full):
     output.mkdir(parents=True, exist_ok=True)
     atomic_text(output / 'SUMMARY.md', '\n'.join(lines) + '\n')
     atomic_json(output / 'SUMMARY.json', dict(study=VERSION, status='complete' if full else 'partial',
-                                             source_sha256=source, runs=records, statistics=stats))
+                                             source_sha256=source, selections=selections(),
+                                             runs=records, statistics=stats))
 
 
 def main(argv, runner):
@@ -315,11 +355,15 @@ def main(argv, runner):
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument('--cifar10dvs-pc', type=int, choices=(1, 2, 3))
     mode.add_argument('--cifar10dvs-report', action='store_true', help='Verify and aggregate all 35 local runs')
+    parser.add_argument('--study', choices=(VERSION,), help='Pin the study on all PCs before the first launch')
     parser.add_argument('--dry-run', action='store_true', help='Check inputs and plans without execution or writes')
     args = parser.parse_args(argv)
     pc = args.cifar10dvs_pc
     selected = jobs(pc)
     root = local_path(OUTPUT)
+    # Old checkouts reject --study. The standard runner resume hint omits it.
+    if pc and not args.study and not args.dry_run and not (root / 'queues').is_dir():
+        parser.error(f'Use --study {VERSION} for the first launch. The shared Mixup grid is discontinued.')
     try:
         frozen = frozen_config()
         if pc:
@@ -339,7 +383,11 @@ def main(argv, runner):
                 if not pc and plan['status'] != 'complete':
                     raise ValueError(f'Full report requires all completed seed directories including {plan["directory"]}')
                 plans.append((model, plan))
-                print(f'{MODELS[model]} | {seed} | {plan["status"]} | {portable_path(plan["directory"])}', flush=True)
+                cfg = plan['config']
+                print(f'{MODELS[model]} | {seed} | {plan["status"]} | epochs={cfg["n_epochs"]} '
+                      f'lr={cfg["lr"]} mixup={cfg["cifar10dvs_mixup_alpha"]} '
+                      f'stem_decay={cfg["cifar10dvs_optimization"]["stem_weight_decay"]} | '
+                      f'{portable_path(plan["directory"])}', flush=True)
             source = settings['cifar10dvs_source_sha256']
             print(f'{VERSION} | {source}', flush=True)
             if args.dry_run:
