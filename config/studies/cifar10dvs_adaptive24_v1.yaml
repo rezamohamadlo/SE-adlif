@@ -1,0 +1,32 @@
+version: cifar10dvs_adaptive24_v1
+controls: cifar10dvs_selected_v1
+hours: 24
+screen_seed: 11003
+repeat_seeds: [12007, 13009, 14011]
+stages: [24, 40, 60]
+survivors: [3, 2, 1]
+stability_window: 5
+# Each item changes only the named settings from that model's selected recipe.
+# The shared control budget is 60 epochs, including DTH.
+tracks:
+  augmentation:
+    - {mixup: 0.075}
+    - {mixup: 0.15}
+    - {event_drop: 0.10}
+    - {scale: 0.10}
+    - {event_mix: 0.5, mixup: 0.0}
+    - {event_mix: 1.0, mixup: 0.0}
+  regularization:
+    - {dropout: 0.25}
+    - {channel: 0.20}
+    - {dropout: 0.20, channel: 0.15}
+    - {stem_decay: 0.01}
+    - {smoothing: 0.05}
+    - {stem_decay: 0.02, smoothing: 0.025, dropout: 0.20}
+  optimization:
+    - {cosine: true}
+    - {cosine: true, warmup: 5}
+    - {cosine: true, warmup: 3, lr: 0.004}
+    - {width: 240}
+    - {width: 288, dropout: 0.20}
+    - {cosine: true, warmup: 5, width: 288, stem_decay: 0.02, channel: 0.15}

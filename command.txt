@@ -1,9 +1,9 @@
-# CIFAR10-DVS | 7 models x 3 budgets | 189 jobs per PC | validation only
-# Run one matching line at the repository root. Repeat to resume.
-# Append --check-only for preflight. See docs/experiments/cifar10dvs-seven-search-v1.md
-# PC1
-.\.venv\Scripts\python.exe -m scripts.run_cifar10dvs_seven_search --pc 1
-# PC2
-.\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_seven_search --pc 2
-# PC3
-.\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_seven_search --pc 3
+# CIFAR10-DVS | adaptive 24-hour validation search | all 7 models per PC
+# Run one matching line from the project root. Repeat to resume within the original window.
+# Append --check-only for preflight. See docs/experiments/cifar10dvs-adaptive24-v1.md
+# PC1 - event augmentation
+.\.venv\Scripts\python.exe -m scripts.cifar10dvs_adaptive.run --pc 1
+# PC2 - regularization
+.\.ven\Scripts\python.exe -m scripts.cifar10dvs_adaptive.run --pc 2
+# PC3 - optimization and capacity
+.\.ven\Scripts\python.exe -m scripts.cifar10dvs_adaptive.run --pc 3

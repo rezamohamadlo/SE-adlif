@@ -13,7 +13,7 @@ data/CIFAR10DVS/pilot_frames_packed.npy
 
 Append `--check-only` to the matching command to validate the input hashes, CUDA environment, model plans and existing artifacts without starting workers or ranking results. Check that the source hashes agree. The launcher checks all initial settings, representative refinements and repeats, and any frozen choices on resume.
 
-Run only the matching line in [command.txt](../../command.txt). The existing PC2 and PC3 installations use `.ven`. PC1 uses `.venv`.
+Use only the matching line below for the 567-job study. The current [24-hour search](cifar10dvs-adaptive24-v1.md) uses a separate launcher and fresh seeds. The existing PC2 and PC3 installations use `.ven`. PC1 uses `.venv`.
 
 ```powershell
 # PC1
