@@ -1,9 +1,9 @@
-# CIFAR10-DVS | adaptive 24-hour validation search | all 7 models per PC
-# Run one matching line from the project root. Repeat to resume within the original window.
-# Append --check-only for preflight. See docs/experiments/cifar10dvs-adaptive24-v1.md
-# PC1 - event augmentation
-.\.venv\Scripts\python.exe -m scripts.cifar10dvs_adaptive.run --pc 1
-# PC2 - regularization
-.\.ven\Scripts\python.exe -m scripts.cifar10dvs_adaptive.run --pc 2
-# PC3 - optimization and capacity
-.\.ven\Scripts\python.exe -m scripts.cifar10dvs_adaptive.run --pc 3
+# CIFAR10-DVS | EventMix | SE-adLIF, DTH and MT-TC | 24 h per track
+# From the project root, run only the matching line. Repeat to resume.
+# Append --check-only for preflight. See docs/experiments/cifar10dvs-eventmix-v1.md
+# PC1 - spatial augmentation and event counts. Needs event_counts_v1 or the original archive.
+.\.venv\Scripts\python.exe -m scripts.cifar10dvs_eventmix.run --pc 1
+# PC2 - residual encoder
+.\.ven\Scripts\python.exe -m scripts.cifar10dvs_eventmix.run --pc 2
+# PC3 - temporal consistency, EMA and learning-rate schedule
+.\.ven\Scripts\python.exe -m scripts.cifar10dvs_eventmix.run --pc 3

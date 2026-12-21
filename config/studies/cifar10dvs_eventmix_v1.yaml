@@ -1,0 +1,30 @@
+version: cifar10dvs_eventmix_v1
+hours: 24
+screen_seeds: [15013, 16033]
+repeat_seeds: [17011, 18013, 19001]
+parent: results/experiments/cifar10dvs_adaptive24_v1/queues/augmentation/TRACK.json
+parent_sha256: 78f24f78ecd816ad059bc2543725cd726cb11e987f9ce2e123071173addc4bae
+count_manifest_sha256: dd9613c4d765546212a0b6a489870385efbfe200114cb8a59b8114821c0dc0ac
+# Reconstruct the frozen parent recipes from the previous registration.
+controls:
+  SE_adLIF: {trial: 830ddc8ce7c5cccc, event_mix: 1.0}
+  DTH_SE_adLIF: {trial: df538b79e00b7910, event_mix: 0.5}
+  MT_TC_SE_adLIF: {trial: 830ddc8ce7c5cccc, event_mix: 1.0}
+tracks:
+  input:
+    - {angle: 12, zoom: 0.15}
+    - {angle: 12, zoom: 0.15, flip: true}
+    - {counts: true}
+    - {counts: true, angle: 12, zoom: 0.15}
+    - {counts: true, angle: 12, zoom: 0.15, flip: true}
+  encoder:
+    - {blocks: 1}
+    - {blocks: 2}
+    - {blocks: 1, before_pool: true}
+    - {blocks: 2, before_pool: true}
+  temporal:
+    - {ema: 0.99}
+    - {extra_js: 0.1}
+    - {ema: 0.99, cosine: true, warmup: 5}
+    - {ema: 0.99, extra_js: 0.1}
+    - {ema: 0.99, extra_js: 0.1, cosine: true, warmup: 5}
