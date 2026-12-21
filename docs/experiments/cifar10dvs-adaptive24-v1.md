@@ -11,7 +11,7 @@ data/CIFAR10DVS/PILOT_DATA_MANIFEST.json
 data/CIFAR10DVS/pilot_frames_packed.npy
 ```
 
-The current [command.txt](../../command.txt) points to the [EventMix follow-up](cifar10dvs-eventmix-v1.md). For this earlier study, append `--check-only` to the matching line below to check data, CUDA, plans and available evidence without starting the clock, executing tests, training, inference or ranking. Compare the printed source hash across PCs. Start the three tracks close together. Use only one matching line per PC.
+For this earlier study, append `--check-only` to the matching line below to check data, CUDA, plans and available evidence without starting the clock, executing tests, training, inference or ranking. Compare the printed source hash across PCs. Start the three tracks close together. Use only one matching line per PC.
 
 ```powershell
 # PC1

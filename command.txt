@@ -1,9 +1,25 @@
-# CIFAR10-DVS | EventMix | SE-adLIF, DTH and MT-TC | 24 h per track
-# From the project root, run only the matching line. Repeat to resume.
-# Append --check-only for preflight. See docs/experiments/cifar10dvs-eventmix-v1.md
-# PC1 - spatial augmentation and event counts. Needs event_counts_v1 or the original archive.
-.\.venv\Scripts\python.exe -m scripts.cifar10dvs_eventmix.run --pc 1
-# PC2 - residual encoder
-.\.ven\Scripts\python.exe -m scripts.cifar10dvs_eventmix.run --pc 2
-# PC3 - temporal consistency, EMA and learning-rate schedule
-.\.ven\Scripts\python.exe -m scripts.cifar10dvs_eventmix.run --pc 3
+# DTH first | CIFAR10-DVS | 3 matched recipes | up to 24 h per PC
+# Read docs/experiments/cifar10dvs-dth48-v1.md before launching.
+# Run ONE section at a time from the project root. Use your existing .venv or .ven environment.
+# Once on the archive PC only, with CIFAR10DVS.zip, the original pilot cache and aedat==2.2.0
+.\.venv\Scripts\python.exe -m scripts.cifar10dvs_dth48.run --prepare-data
+# Copy data/CIFAR10DVS/dth48_v1/ unchanged to the two other PCs. Keep the original cache on all three.
+# Check the printed source and cache hashes on all PCs before starting any queue.
+# PC1
+.\.venv\Scripts\python.exe -m scripts.cifar10dvs_dth48.run --pc 1 --check-only
+# PC2
+.\.ven\Scripts\python.exe -m scripts.cifar10dvs_dth48.run --pc 2 --check-only
+# PC3
+.\.ven\Scripts\python.exe -m scripts.cifar10dvs_dth48.run --pc 3 --check-only
+
+# Start only the matching line. Repeat within the same 24-hour window for full resume.
+# PC1
+.\.venv\Scripts\python.exe -m scripts.cifar10dvs_dth48.run --pc 1
+# PC2
+.\.ven\Scripts\python.exe -m scripts.cifar10dvs_dth48.run --pc 2
+# PC3
+.\.ven\Scripts\python.exe -m scripts.cifar10dvs_dth48.run --pc 3
+
+# After all nine runs and consolidation including the ignored checkpoints and logs, on PC2 only
+.\.ven\Scripts\python.exe -m scripts.cifar10dvs_dth48.run --report --check-only
+.\.ven\Scripts\python.exe -m scripts.cifar10dvs_dth48.run --report

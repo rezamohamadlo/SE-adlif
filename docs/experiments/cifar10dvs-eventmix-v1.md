@@ -6,7 +6,7 @@ The [registration](../../config/studies/cifar10dvs_eventmix_v1.yaml) records the
 
 ## Launch from the project root
 
-Use the same revision of `main` on all three PCs. Git does not transfer the dataset. Every PC needs the previous `data/CIFAR10DVS/PILOT_DATA_MANIFEST.json` and `pilot_frames_packed.npy`. Each command in [command.txt](../../command.txt) runs a single queue. Append `--check-only` for preflight without a budget, training, inference, tests, cache creation or ranking. Check that the printed source hashes agree. The optional `--plans-only` skips the count data check and cannot establish PC1 readiness.
+Use the same revision of `main` on all three PCs. Git does not transfer the dataset. Every PC needs the previous `data/CIFAR10DVS/PILOT_DATA_MANIFEST.json` and `pilot_frames_packed.npy`. The PC2 queue was discontinued and its outputs removed at the researcher’s request. The active [commands](../../command.txt) now cover the [DTH pilot](cifar10dvs-dth48-v1.md). The historical commands below each run a single EventMix queue. Append `--check-only` for preflight without a budget, training, inference, tests, cache creation or ranking. Check that the printed source hashes agree. The optional `--plans-only` skips the count data check and cannot establish PC1 readiness.
 
 ```powershell
 # PC1
