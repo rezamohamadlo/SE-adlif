@@ -1,7 +1,10 @@
-# DTH first | CIFAR10-DVS | 3 matched recipes | up to 24 h per PC
+# DTH first | CIFAR10-DVS | 84-86% mean validation target | up to 24 h per PC
 # Read docs/experiments/cifar10dvs-dth48-v1.md before launching.
 # Run ONE section at a time from the project root. Use your existing .venv or .ven environment.
-# Once on the archive PC only, with CIFAR10DVS.zip, the original pilot cache and aedat==2.2.0
+# PC2 has the verified archive and aedat 2.2.0. Prepare the count cache only here.
+# Optional read-only check before preparation
+.\.venv\Scripts\python.exe -m scripts.cifar10dvs_dth48.run --prepare-data --check-only
+# Build the cache once, outside the 24-hour training window
 .\.venv\Scripts\python.exe -m scripts.cifar10dvs_dth48.run --prepare-data
 # Copy data/CIFAR10DVS/dth48_v1/ unchanged to the two other PCs. Keep the original cache on all three.
 # Check the printed source and cache hashes on all PCs before starting any queue.

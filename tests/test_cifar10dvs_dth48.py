@@ -13,6 +13,10 @@ from scripts.cifar10dvs_dth48 import data, model, run, study
 
 
 class Pilot(unittest.TestCase):
+    def test_validation_target_includes_both_endpoints(self):
+        for score, expected in ((.8399, 'below'), (.84, 'within'), (.86, 'within'), (.8601, 'above')):
+            self.assertEqual(run.target_status(score), expected)
+
     def test_schedule_and_guards(self):
         jobs = [study.assignments(track) for track in study.TRACKS]
         self.assertCountEqual([job for queue in jobs for job in queue],

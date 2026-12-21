@@ -31,7 +31,12 @@ def open_cache(root, manifest_sha, expected=None):
     folder = root / CACHE
     index = folder / 'MANIFEST.json'
     if not index.is_file():
-        raise ValueError(f'Missing {CACHE}. Run --prepare-data on the archive PC or copy the prepared folder.')
+        if folder.exists():
+            raise ValueError(f'Incomplete {CACHE} folder. Check the original transfer before retrying.')
+        if (root / 'CIFAR10DVS.zip').is_file():
+            raise ValueError(f'Missing {CACHE}. The original archive is here. Prepare it once with\n'
+                             r'.\.venv\Scripts\python.exe -m scripts.cifar10dvs_dth48.run --prepare-data')
+        raise ValueError(f'Copy the prepared {CACHE} folder into data/CIFAR10DVS/ from the archive PC.')
     digest = sha256(index)
     path = folder / 'frames.npy'
     if ((expected is not None and digest != expected)
@@ -43,22 +48,40 @@ def open_cache(root, manifest_sha, expected=None):
     return frames, digest
 
 
-def prepare(root, manifest, digest, packed):
-    if (root / CACHE).exists():
-        return open_cache(root, digest)[1]
+def check_archive(root, manifest):
+    """Verify decoder, archive and class names without decoding recordings or writing files."""
     archive = root / 'CIFAR10DVS.zip'
     if not archive.is_file():
         raise ValueError('Missing CIFAR10DVS.zip. See docs/experiments/cifar10dvs-dth48-v1.md')
     from importlib.metadata import version
-    if version('aedat') != '2.2.0':
+    try:
+        from aedat import Decoder
+    except ImportError as exc:
+        raise ValueError('Install aedat==2.2.0 in the project environment before preparation') from exc
+    if not callable(Decoder) or version('aedat') != '2.2.0':
         raise ValueError('Use aedat==2.2.0 for the archive decoder')
+    with archive.open('rb') as stream:
+        if hashlib.file_digest(stream, 'md5').hexdigest() != manifest['source_md5']:
+            raise ValueError('Raw archive differs from the original pilot')
+    groups = {s['id'].split('/', 1)[0] + '.zip' for s in training_validation_samples(manifest)}
+    with ZipFile(archive) as source:
+        if len(groups) != 10 or not groups.issubset(source.namelist()):
+            raise ValueError('Missing CIFAR10-DVS class archives')
+    return archive
+
+
+def prepare(root, manifest, digest, packed, *, check_only=False):
+    if (root / CACHE).exists():
+        print('Verified count cache', open_cache(root, digest)[1])
+        return
+    archive = check_archive(root, manifest)
+    if check_only:
+        print('Verified original archive and aedat 2.2.0. Run --prepare-data to build the count cache.')
+        return
     from tonic.io import read_aedat4
     from scripts.prepare_cifar10dvs import encode_record
     from scripts.prepare_cifar10dvs_event_counts import encode_counts
 
-    with archive.open('rb') as stream:
-        if hashlib.file_digest(stream, 'md5').hexdigest() != manifest['source_md5']:
-            raise ValueError('Raw archive differs from the original pilot')
     groups = {}
     offset = 0
     for i, sample in enumerate(manifest['samples']):
@@ -97,7 +120,7 @@ def prepare(root, manifest, digest, packed):
             del frames
         atomic_json(stage / 'MANIFEST.json', metadata(digest, sha256(path)))
         stage.rename(root / CACHE)
-    return open_cache(root, digest)[1]
+    print('Verified count cache', open_cache(root, digest)[1])
 
 
 class CountSplit(torch.utils.data.Dataset):

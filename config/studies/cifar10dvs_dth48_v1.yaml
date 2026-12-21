@@ -11,7 +11,7 @@ channels: [64, 128, 256, 256]
 current_gain: 5.0
 roll: 5
 flip: 0.5
-validation_goal: 0.82
+validation_target: [0.84, 0.86]
 recipes:
   mean_ce: {tet: false, mse_weight: 0.0, event_mix: 0.0}
   tet: {tet: true, mse_weight: 0.001, event_mix: 0.0}

@@ -6,12 +6,14 @@ Use [the registration](../../config/studies/cifar10dvs_dth48_v1.yaml) and [the c
 
 Each PC needs the original `data/CIFAR10DVS/PILOT_DATA_MANIFEST.json` and `pilot_frames_packed.npy`. Git excludes both. Use the same files as in the previous seven-model study. The 32×32 occupancy cache cannot recover the new event counts.
 
-Choose one PC with the original 11.2 GB `data/CIFAR10DVS/CIFAR10DVS.zip`. If needed, use the [original archive download instructions](cifar10dvs-manuscript-pilot-v1.md). Run from the repository root with its project Python. Only the decoding PC needs the extra package.
+PC2 has the verified archive and decoder. For a fresh setup, choose one PC with the original 11.2 GB `data/CIFAR10DVS/CIFAR10DVS.zip`. If needed, use the [original archive download instructions](cifar10dvs-manuscript-pilot-v1.md). Run from the repository root with its project Python. Only the decoding PC needs the extra package.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install --only-binary=:all: --no-deps aedat==2.2.0
 .\.venv\Scripts\python.exe -m scripts.cifar10dvs_dth48.run --prepare-data
 ```
+
+Use `--prepare-data --check-only` to verify the decoder, archive checksum and class names without building the cache. If the prepared folder exists, this checks the count cache instead.
 
 Preparation verifies the archive against the original manifest, decodes only training and validation recordings and checks each original binary encoding before rebinning. The input has two polarities, 48×48 pixels, 10 equal time bins over the first 1.3 seconds and raw unsigned event counts. Spatial indices use floor scaling from the original 128×128 sensor. The split seed stays 42 with 7,200 training and 1,800 validation records. The remaining 1,000 records stay out of the pilot.
 
@@ -49,6 +51,6 @@ Repeat the same command within the original window to resume from that job's own
 
 After the queues complete, consolidate the study under the same relative path on PC2. Preserve each rotation folder and every recipe/model/dataset/seed folder. Use Git for suitable records and copy ignored checkpoint and log files separately, including `stages/300/`. Use only trusted checkpoints from these runs. Run the two report commands in [command.txt](../../command.txt). The check verifies config and file hashes. The report additionally replays checkpoint selection and epoch histories. A missing run blocks selection.
 
-Read `SUMMARY.md` for the mean and sample SD of validation accuracy, clean training accuracy at the same best validation checkpoint, and the training minus validation gap in percentage points. The report ranks by mean validation accuracy, then lower mean validation cross-entropy and recipe name. `SELECTION.json` retains the full evidence and an example resolved config. The 82% validation milestone is a review target. There is no test evaluation or automatic transfer.
+Read `SUMMARY.md` for the mean and sample SD of validation accuracy, clean training accuracy at the same best validation checkpoint, and the training minus validation gap in percentage points. The report ranks by mean validation accuracy, then lower mean validation cross-entropy and recipe name. `SELECTION.json` retains the full evidence and an example resolved config. The review target is 84–86% mean validation accuracy across the selected recipe’s three seeds. The report uses the unrounded mean and includes both endpoints. A mean above 86% exceeds the target. The target does not affect training, checkpoint selection or ranking. There is no test evaluation or automatic transfer.
 
 If the recipe is promising, freeze the encoder, preprocessing, augmentation, optimizer, budget and supervised loss. Register the transfer for the other six models and rerun DTH on fresh matched seeds with the shared comparison runner. Document model-specific changes such as MT-TC's auxiliary loss. Keep the exploratory DTH selection advantage explicit. Reserve the held-out test for the frozen comparison.

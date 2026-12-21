@@ -194,15 +194,24 @@ def rank(rows):
                                            x['stats']['validation_ce']['mean'], x['name']))
 
 
+def target_status(score):
+    low, high = STUDY['validation_target']
+    if score < low:
+        return 'below'
+    return 'above' if score > high else 'within'
+
+
 def publish(queues):
     results = rank([evidence.verify_stage(plan, EPOCHS) for plans in queues.values() for plan in plans])
     best = results[0]
-    goal = STUDY['validation_goal']
-    reached = best['stats']['validation_accuracy']['mean'] >= goal
+    low, high = STUDY['validation_target']
+    score = best['stats']['validation_accuracy']['mean']
+    status = target_status(score)
     root = local_path(OUTPUT)
     selected = next(p for plans in queues.values() for p in plans if p['identity']['trial'] == best['name'])
     engine.freeze(root / 'SELECTION.json', dict(study=VERSION, selected=best['name'], ranking=results,
-                  example_config=selected['config'], validation_goal=goal, goal_reached=reached,
+                  example_config=selected['config'], validation_target=[low, high],
+                  target_status=status, goal_reached=score >= low,
                   transfer_status='pending review', test_evaluated=False))
     lines = ['# DTH validation pilot', '', 'Mean ± sample SD across three matched training seeds. '
              'Clean training and validation use the same validation-selected weights. No test evaluation.',
@@ -214,8 +223,8 @@ def publish(queues):
             stat = item['stats'][key]
             cells.append(f"{scale*stat['mean']:.2f} ± {scale*stat['sample_sd']:.2f}")
         lines.append('| ' + ' | '.join([item['name'], *cells]) + ' |')
-    lines += ['', f"Selected {best['name']}. The {goal:.0%} validation goal was "
-              f"{'reached' if reached else 'missed'}. Transfer to six other models awaits review.",
+    lines += ['', f"Selected {best['name']} with {score:.2%} mean validation accuracy, "
+              f"{status} the {low:.0%}–{high:.0%} target. Transfer to six other models awaits review.",
               '', '[Selection, configuration and evidence](SELECTION.json)']
     atomic_text(root / 'SUMMARY.md', '\n'.join(lines) + '\n')
     print('\n'.join(lines))
@@ -231,8 +240,8 @@ def main(argv=None):
     checks.add_argument('--plans-only', action='store_true')
     checks.add_argument('--check-only', '--dry-run', action='store_true')
     args = parser.parse_args(argv)
-    if (args.plans_only and not args.pc) or (args.prepare_data and args.check_only):
-        parser.error('Use --plans-only with --pc and --check-only with --pc or --report')
+    if args.plans_only and not args.pc:
+        parser.error('Use --plans-only with --pc')
     root = local_path(OUTPUT)
     try:
         for module in (engine.MODULE, 'scripts.run_cifar10dvs_dth_search', 'scripts.run_cifar10dvs_seven_search',
@@ -242,9 +251,12 @@ def main(argv=None):
         with study_context(), patch.object(adaptive, 'STARTED', STARTED):
             if args.prepare_data:
                 data, original = inputs()
+                if args.check_only:
+                    prepare(data, *original, check_only=True)
+                    return
                 with study_lock(root), study_lock(data), engine.attempt(
                         root, phase='prepare_data', model=MODEL, seeds=list(SEEDS)):
-                    print('Verified count cache', prepare(data, *original))
+                    prepare(data, *original)
                 return
             tracks = TRACKS if args.report else (TRACKS[args.pc - 1],)
             queues = preflight(tracks, report=args.report, plans_only=args.plans_only)
