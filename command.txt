@@ -1,28 +1,28 @@
-# DTH first | CIFAR10-DVS | 84-86% mean validation target | up to 24 h per PC
-# Read docs/experiments/cifar10dvs-dth48-v1.md before launching.
-# Run ONE section at a time from the project root. Use your existing .venv or .ven environment.
-# PC2 has the verified archive and aedat 2.2.0. Prepare the count cache only here.
-# Optional read-only check before preparation
-.\.venv\Scripts\python.exe -m scripts.cifar10dvs_dth48.run --prepare-data --check-only
-# Build the cache once, outside the 24-hour training window
-.\.venv\Scripts\python.exe -m scripts.cifar10dvs_dth48.run --prepare-data
-# Copy data/CIFAR10DVS/dth48_v1/ unchanged to the two other PCs. Keep the original cache on all three.
-# Check the printed source and cache hashes on all PCs before starting any queue.
-# PC1
-.\.venv\Scripts\python.exe -m scripts.cifar10dvs_dth48.run --pc 1 --check-only
-# PC2
-.\.ven\Scripts\python.exe -m scripts.cifar10dvs_dth48.run --pc 2 --check-only
-# PC3
-.\.ven\Scripts\python.exe -m scripts.cifar10dvs_dth48.run --pc 3 --check-only
+# DTH generalization search | 85% minimum mean validation | up to 48 hours per PC
+# From the repository root, use one matching PC line per section. No new data preparation.
+# docs/experiments/cifar10dvs-dth85-v1.md
+# Update each checkout before launch and keep it unchanged while training.
+git pull --ff-only
 
-# Start only the matching line. Repeat within the same 24-hour window for full resume.
-# PC1
-.\.venv\Scripts\python.exe -m scripts.cifar10dvs_dth48.run --pc 1
-# PC2
-.\.ven\Scripts\python.exe -m scripts.cifar10dvs_dth48.run --pc 2
-# PC3
-.\.ven\Scripts\python.exe -m scripts.cifar10dvs_dth48.run --pc 3
+# Optional user contract tests on PC2, including synthetic forward/backward
+.\.ven\Scripts\python.exe -m unittest discover -s tests -p test_cifar10dvs_dth85.py
 
-# After all nine runs and consolidation including the ignored checkpoints and logs, on PC2 only
-.\.ven\Scripts\python.exe -m scripts.cifar10dvs_dth48.run --report --check-only
-.\.ven\Scripts\python.exe -m scripts.cifar10dvs_dth48.run --report
+# Check the matching PC first. All three must print identical source and cache hashes.
+# PC1
+.\.venv\Scripts\python.exe -m scripts.cifar10dvs_dth85.run --pc 1 --check-only
+# PC2
+.\.ven\Scripts\python.exe -m scripts.cifar10dvs_dth85.run --pc 2 --check-only
+# PC3
+.\.ven\Scripts\python.exe -m scripts.cifar10dvs_dth85.run --pc 3 --check-only
+
+# Launch ONE queue per PC. Repeat the same line to resume within the original window.
+# PC1 - spatial augmentation and mixing
+.\.venv\Scripts\python.exe -m scripts.cifar10dvs_dth85.run --pc 1
+# PC2 - event representations
+.\.ven\Scripts\python.exe -m scripts.cifar10dvs_dth85.run --pc 2
+# PC3 - residual connections and regularization
+.\.ven\Scripts\python.exe -m scripts.cifar10dvs_dth85.run --pc 3
+
+# PC2 only, after merging all three completed result trees including ignored checkpoints and logs
+.\.ven\Scripts\python.exe -m scripts.cifar10dvs_dth85.run --report --check-only
+.\.ven\Scripts\python.exe -m scripts.cifar10dvs_dth85.run --report

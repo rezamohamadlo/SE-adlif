@@ -1,0 +1,31 @@
+version: cifar10dvs_dth85_v1
+pilot_source_sha256: 44295f715effd2fe59ea658c85c28c72f31e5a1cfcced214473b3d85fb0d1937
+cache_sha256: 2bc25ce2262c4377653cc27c0e3aabb0d8745713f03a0c613e859b6c19f00834
+hours: 48
+minimum_validation: 0.85
+screen_seed: 31013
+confirm_seeds: [32003, 33013, 34019]
+finalists_per_track: 2
+# Three training policies crossed with each of the nine rows below.
+policies:
+  ce_event: {tet: false, event_mix: 0.5, cutmix: 0.0}
+  tet_mix: {tet: true, event_mix: 0.35, cutmix: 0.35}
+  tet_event: {tet: true, event_mix: 0.75, cutmix: 0.0}
+# Each recording shares its geometric transform across time and polarity.
+geometry:
+  none: {degrees: 0, shear: 0.0, zoom: 0.0, cutout: 0}
+  mild: {degrees: 15, shear: 0.15, zoom: 0.10, cutout: 8}
+  strong: {degrees: 25, shear: 0.25, zoom: 0.20, cutout: 14}
+tracks:
+  augmentation:
+    roll: {geometry: none}
+    mild: {geometry: mild}
+    strong: {geometry: strong}
+  input:
+    log: {encoding: log}
+    sqrt: {encoding: sqrt}
+    context: {encoding: context}
+  encoder:
+    residual: {residual: true}
+    channel: {channel_drop: 0.10}
+    combined: {residual: true, channel_drop: 0.10, encoding: log, weight_decay: 0.02}
