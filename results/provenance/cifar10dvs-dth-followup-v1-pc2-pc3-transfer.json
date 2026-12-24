@@ -1,0 +1,234 @@
+{
+  "study": "cifar10dvs_dth_followup_v1",
+  "pcs": [
+    2,
+    3
+  ],
+  "started_utc": "2026-12-24T10:50:31.036217+00:00",
+  "verified_utc": "2026-12-24T10:50:32.325300+00:00",
+  "elapsed_seconds": 1.281,
+  "status": "verified_transfer",
+  "copied_file_count": 49,
+  "verified_file_count": 49,
+  "excluded": [
+    ".extension.lock"
+  ],
+  "tracks": {
+    "control": {
+      "receipt": "results/experiments/cifar10dvs_dth_followup_v1/control/DTH_SE_adLIF/CIFAR10DVS/seed_35023/stages/300/RESULT.json",
+      "receipt_sha256": "adb1fcefdcde994030731408426744fc9044fdab7262b6124ead0cb0e0781384",
+      "source_sha256": "88e167acdee422f1ec10089fb050f21f6b22afe9174890d53322ccc5b1f53406",
+      "completed_runs": 1
+    },
+    "twenty_bins": {
+      "receipt": "results/experiments/cifar10dvs_dth_followup_v1/twenty_bins/DTH_SE_adLIF/CIFAR10DVS/seed_35023/stages/300/RESULT.json",
+      "receipt_sha256": "30acc727364c58e8f79dbc54cd64ffee3a5eaf08827a0a07bc02c11ae7c55468",
+      "source_sha256": "88e167acdee422f1ec10089fb050f21f6b22afe9174890d53322ccc5b1f53406",
+      "completed_runs": 1
+    },
+    "label_smoothing": {
+      "receipt": "results/experiments/cifar10dvs_dth_followup_v1/label_smoothing/DTH_SE_adLIF/CIFAR10DVS/seed_35023/stages/300/RESULT.json",
+      "receipt_sha256": "1db1e5da3e357665fc27b3dbe932adcbd06441315379dfea6e9ce73358d6e707",
+      "source_sha256": "88e167acdee422f1ec10089fb050f21f6b22afe9174890d53322ccc5b1f53406",
+      "completed_runs": 1
+    }
+  },
+  "files": {
+    "results/experiments/cifar10dvs_dth_followup_v1/label_smoothing/DTH_SE_adLIF/CIFAR10DVS/seed_35023/.hydra/config.yaml": {
+      "bytes": 5858,
+      "sha256": "299e4eeb488b742ecaf9dd9610a98a7337f81ddb0555544ecc31923b86c725d6"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/label_smoothing/DTH_SE_adLIF/CIFAR10DVS/seed_35023/.hydra/hydra.yaml": {
+      "bytes": 8873,
+      "sha256": "2ba3a0df453129f58765e8cfdd5c6043a737d7fa908e6b86886e29da46af056e"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/label_smoothing/DTH_SE_adLIF/CIFAR10DVS/seed_35023/.hydra/overrides.yaml": {
+      "bytes": 2723,
+      "sha256": "dfaa3995cd0b02286c54dd2f3a04b300ae15bc870c6e85ddf545c2393e1b0620"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/label_smoothing/DTH_SE_adLIF/CIFAR10DVS/seed_35023/ckpt/epoch=266-step=60075.ckpt": {
+      "bytes": 42787078,
+      "sha256": "7f2e700441ebb5eda62a56d961f710b9365fb4344bb26f978b7b8c3869726c68"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/label_smoothing/DTH_SE_adLIF/CIFAR10DVS/seed_35023/ckpt/last.ckpt": {
+      "bytes": 42787078,
+      "sha256": "e4ca8e873c31bfc72417b07856b83c3e9457ff0e6c3b0cc22d74dc9b69df2bc3"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/label_smoothing/DTH_SE_adLIF/CIFAR10DVS/seed_35023/FULL_RUN_CONFIG.json": {
+      "bytes": 7539,
+      "sha256": "8001b50ba7bbfa9162df915c59266b23173e7da69df97743b0088e344b863ac0"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/label_smoothing/DTH_SE_adLIF/CIFAR10DVS/seed_35023/LAUNCH_ENVIRONMENTS.json": {
+      "bytes": 710,
+      "sha256": "3837ca21ad022305ffeffaf74aec37ffa9ac31bd8e8f3a0a672023b1c31c7a19"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/label_smoothing/DTH_SE_adLIF/CIFAR10DVS/seed_35023/logs/mlp_snn/version_0/hparams.yaml": {
+      "bytes": 6396,
+      "sha256": "e3616f92c273a8c4127b53db4447af97caf145d9662222b569cd383d5f11aa59"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/label_smoothing/DTH_SE_adLIF/CIFAR10DVS/seed_35023/logs/mlp_snn/version_0/metrics.csv": {
+      "bytes": 171012,
+      "sha256": "6cc230d2407b780d316d7755c2c6272cc40b225d7eeef99df72dc5d94f014a84"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/label_smoothing/DTH_SE_adLIF/CIFAR10DVS/seed_35023/out.log": {
+      "bytes": 42,
+      "sha256": "8043cea1a7c26f10fcba73bab23739877ede62ce7b9d2ea075f3dad4cd2caa7f"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/label_smoothing/DTH_SE_adLIF/CIFAR10DVS/seed_35023/stages/300/best.ckpt": {
+      "bytes": 42787078,
+      "sha256": "7f2e700441ebb5eda62a56d961f710b9365fb4344bb26f978b7b8c3869726c68"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/label_smoothing/DTH_SE_adLIF/CIFAR10DVS/seed_35023/stages/300/CLEAN_TRAIN.json": {
+      "bytes": 328,
+      "sha256": "0fff1a6812f53c1489044655dbf1ce51f8fc1ea916dfc5f350ae0966913e091d"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/label_smoothing/DTH_SE_adLIF/CIFAR10DVS/seed_35023/stages/300/environment.json": {
+      "bytes": 710,
+      "sha256": "3837ca21ad022305ffeffaf74aec37ffa9ac31bd8e8f3a0a672023b1c31c7a19"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/label_smoothing/DTH_SE_adLIF/CIFAR10DVS/seed_35023/stages/300/last.ckpt": {
+      "bytes": 42787078,
+      "sha256": "e4ca8e873c31bfc72417b07856b83c3e9457ff0e6c3b0cc22d74dc9b69df2bc3"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/label_smoothing/DTH_SE_adLIF/CIFAR10DVS/seed_35023/stages/300/logs/mlp_snn/version_0/metrics.csv": {
+      "bytes": 171012,
+      "sha256": "6cc230d2407b780d316d7755c2c6272cc40b225d7eeef99df72dc5d94f014a84"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/label_smoothing/DTH_SE_adLIF/CIFAR10DVS/seed_35023/stages/300/RESULT.json": {
+      "bytes": 2074,
+      "sha256": "1db1e5da3e357665fc27b3dbe932adcbd06441315379dfea6e9ce73358d6e707"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/label_smoothing/DTH_SE_adLIF/CIFAR10DVS/seed_35023/stages/300/SUMMARY.md": {
+      "bytes": 248,
+      "sha256": "ee145fee770067247b9ed5561e18e1fb6e0ea6321bdff856d7e7f118648fe482"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/label_smoothing/DTH_SE_adLIF/CIFAR10DVS/seed_35023/timing/417e07f843cc4c80875d580ff63ed185.json": {
+      "bytes": 582,
+      "sha256": "24bc33ede623c86a197f8ba879086cf596f5e77d1e89df771a61c079ae5f8be4"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/label_smoothing/DTH_SE_adLIF/CIFAR10DVS/seed_35023/timing/6fa76eda2cff48ba88dae6bb635efd3f.json": {
+      "bytes": 568,
+      "sha256": "1a8076d150227b359c67b7c12be2cd233b0468577cffae2708bbccf1c359d10b"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/label_smoothing/DTH_SE_adLIF/CIFAR10DVS/seed_35023/timing/9d2b2266978340db950aef0fe06e49cc.json": {
+      "bytes": 672,
+      "sha256": "f72a0fb7ab5e5e20d79c75be76d197fb53ef96e883ed411897311b54d7a4a6b8"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/queues/label_smoothing/BUDGET.json": {
+      "bytes": 374,
+      "sha256": "979cfcece4937abee35f103fbea141c244e68d91564ca93d44e29fb8cf80ebfa"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/queues/label_smoothing/INPUT.json": {
+      "bytes": 182,
+      "sha256": "abb2cd827552a64058bafd1d14ad2ce529fc1c43d38048c88104cbe6d7f03927"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/queues/label_smoothing/PROGRESS.json": {
+      "bytes": 616,
+      "sha256": "83f72f588e1f486f6b7892f81107d6cd771fbfaea2414f7a3c26b93d29409a5e"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/queues/label_smoothing/timing/325842fe56db4831b75c53d155a43ead.json": {
+      "bytes": 568,
+      "sha256": "e0d09d903d9a41353f52ff0e8d3ee6c7a060f05e20a04380b8429907850041ff"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/queues/twenty_bins/BUDGET.json": {
+      "bytes": 370,
+      "sha256": "4b2ad0cae1bd1cb4d1199ed4e07e8b0c1013a77ee69bacca2cadd546f4175354"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/queues/twenty_bins/INPUT.json": {
+      "bytes": 182,
+      "sha256": "248d2a4476117a157acf27db696a2c5f11a56267ed07aaefb236bd2f422f9334"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/queues/twenty_bins/PROGRESS.json": {
+      "bytes": 608,
+      "sha256": "773f2961f123db27995b9b0a8068ad80fdede3bc827dccabaa0c6d81b12d43f1"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/queues/twenty_bins/timing/20e2bf3d40454ee19b2e43da79192cee.json": {
+      "bytes": 569,
+      "sha256": "1fd9491da7d985f8bb9c60d7561690fa34722ca3effac5ee829cabe5d2b60a5c"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/timing/7b12fedb71824cd186a2ec0a1df8bd36.json": {
+      "bytes": 536,
+      "sha256": "595ca0c77efca5ccc004312c73c523cc9933d9d43bbde1e036e8af16b98c2f03"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/twenty_bins/DTH_SE_adLIF/CIFAR10DVS/seed_35023/.hydra/config.yaml": {
+      "bytes": 5838,
+      "sha256": "8634c79a4585b9e82b3aa13d3a6bd6f97d92a627cf5210eaa5b84ab220752a26"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/twenty_bins/DTH_SE_adLIF/CIFAR10DVS/seed_35023/.hydra/hydra.yaml": {
+      "bytes": 8920,
+      "sha256": "e40336b07f2c702124e31d585e3503d1856e660d10317bbc8ed7c41d292462b5"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/twenty_bins/DTH_SE_adLIF/CIFAR10DVS/seed_35023/.hydra/overrides.yaml": {
+      "bytes": 2703,
+      "sha256": "43a1d445c99508f0eb0dcf0b17cd0017d6adb65341251d9fe08cd869453df968"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/twenty_bins/DTH_SE_adLIF/CIFAR10DVS/seed_35023/ckpt/epoch=256-step=57825.ckpt": {
+      "bytes": 42787014,
+      "sha256": "dde1d0f4627d77cf1a0b35475cd87f9186ebc8629399f0a95a4bd6bcc9c5e142"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/twenty_bins/DTH_SE_adLIF/CIFAR10DVS/seed_35023/ckpt/last.ckpt": {
+      "bytes": 42787078,
+      "sha256": "0ef0ca93628fe52c14ff6d5fbba7e239e8e9a2cf5819b3ad3f7552a5ec742b09"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/twenty_bins/DTH_SE_adLIF/CIFAR10DVS/seed_35023/FULL_RUN_CONFIG.json": {
+      "bytes": 7519,
+      "sha256": "c6c13f61ab7651c4bcb21020690c8ea39f08140185215d64b581c824b741e1e8"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/twenty_bins/DTH_SE_adLIF/CIFAR10DVS/seed_35023/LAUNCH_ENVIRONMENTS.json": {
+      "bytes": 694,
+      "sha256": "b5a9c10c0476fa2a9c0a72912a518af3b49193426ed9718cc09716e7b84b4b8d"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/twenty_bins/DTH_SE_adLIF/CIFAR10DVS/seed_35023/logs/mlp_snn/version_0/hparams.yaml": {
+      "bytes": 6376,
+      "sha256": "f4fd5b820aa7641505563cb264ae83f63486169fe238e6573b890239c826ad39"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/twenty_bins/DTH_SE_adLIF/CIFAR10DVS/seed_35023/logs/mlp_snn/version_0/metrics.csv": {
+      "bytes": 171499,
+      "sha256": "46ce4b90117669973c59f1cf6a954459bfe9268437457a40f48c5ef971353f10"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/twenty_bins/DTH_SE_adLIF/CIFAR10DVS/seed_35023/out.log": {
+      "bytes": 42,
+      "sha256": "8043cea1a7c26f10fcba73bab23739877ede62ce7b9d2ea075f3dad4cd2caa7f"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/twenty_bins/DTH_SE_adLIF/CIFAR10DVS/seed_35023/stages/300/best.ckpt": {
+      "bytes": 42787014,
+      "sha256": "dde1d0f4627d77cf1a0b35475cd87f9186ebc8629399f0a95a4bd6bcc9c5e142"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/twenty_bins/DTH_SE_adLIF/CIFAR10DVS/seed_35023/stages/300/CLEAN_TRAIN.json": {
+      "bytes": 328,
+      "sha256": "c25406bc21824b1c88e76ecd8333f091fd81cd82519f152fb5473d032edcb4d5"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/twenty_bins/DTH_SE_adLIF/CIFAR10DVS/seed_35023/stages/300/environment.json": {
+      "bytes": 694,
+      "sha256": "b5a9c10c0476fa2a9c0a72912a518af3b49193426ed9718cc09716e7b84b4b8d"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/twenty_bins/DTH_SE_adLIF/CIFAR10DVS/seed_35023/stages/300/last.ckpt": {
+      "bytes": 42787078,
+      "sha256": "0ef0ca93628fe52c14ff6d5fbba7e239e8e9a2cf5819b3ad3f7552a5ec742b09"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/twenty_bins/DTH_SE_adLIF/CIFAR10DVS/seed_35023/stages/300/logs/mlp_snn/version_0/metrics.csv": {
+      "bytes": 171499,
+      "sha256": "46ce4b90117669973c59f1cf6a954459bfe9268437457a40f48c5ef971353f10"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/twenty_bins/DTH_SE_adLIF/CIFAR10DVS/seed_35023/stages/300/RESULT.json": {
+      "bytes": 2061,
+      "sha256": "30acc727364c58e8f79dbc54cd64ffee3a5eaf08827a0a07bc02c11ae7c55468"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/twenty_bins/DTH_SE_adLIF/CIFAR10DVS/seed_35023/stages/300/SUMMARY.md": {
+      "bytes": 248,
+      "sha256": "bd51bda9bf83e53e49a2ca0cc6e54871177a0191274ab3da56c6e72e381c195b"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/twenty_bins/DTH_SE_adLIF/CIFAR10DVS/seed_35023/timing/aef7a3fff0ad4f2db2b3902dd57ea694.json": {
+      "bytes": 576,
+      "sha256": "c59bd95e6c8524e956ae4e7c7ce00b46e98c176019ea4e419c6f68a92201b569"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/twenty_bins/DTH_SE_adLIF/CIFAR10DVS/seed_35023/timing/c079c9ab8f124978bbeed9c8a007969b.json": {
+      "bytes": 669,
+      "sha256": "8f79c65baa25da0dadd3b32ff47e794b72947dc3fac2c9be55c76f28f7e0a7d3"
+    },
+    "results/experiments/cifar10dvs_dth_followup_v1/twenty_bins/DTH_SE_adLIF/CIFAR10DVS/seed_35023/timing/e559a4e7fd084035845bf199be9eb9e7.json": {
+      "bytes": 579,
+      "sha256": "5705ff2825aae1badf5e8f3b19408a828da0ca8d79f62381093ce202521d08ed"
+    }
+  }
+}
