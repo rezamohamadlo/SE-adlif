@@ -4,10 +4,16 @@ The [completed pilot](../../results/experiments/cifar10dvs_dth48_v1/SUMMARY.md) 
 
 ## Launch
 
-Use [command.txt](../../command.txt) from each repository root. Keep the original binary pilot files and the verified `data/CIFAR10DVS/dth48_v1/` directory on each PC. No new archive processing or checkpoint transfer is needed before launch. If a machine is missing data, copy the cache from PC2 at the same relative path. The [pilot guide](cifar10dvs-dth48-v1.md) describes the files.
+Run the matching line below from each repository root. Keep the original binary pilot files and the verified `data/CIFAR10DVS/dth48_v1/` directory on each PC. If a machine is missing data, copy the cache from PC2 at the same relative path. The [pilot guide](cifar10dvs-dth48-v1.md) describes the files.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.cifar10dvs_dth85.run --pc 1
+.\.ven\Scripts\python.exe -m scripts.cifar10dvs_dth85.run --pc 2
+.\.ven\Scripts\python.exe -m scripts.cifar10dvs_dth85.run --pc 3
+```
 
 1. Pull the same revision of `main` on the three machines. Use a separate checkout per machine. Preserve any unrelated work if Git reports conflicts.
-2. The user can run the synthetic [contract tests](../../tests/test_cifar10dvs_dth85.py) on PC2 using the command in [command.txt](../../command.txt). The tests include forward and backward passes.
+2. The user can run the synthetic [contract tests](../../tests/test_cifar10dvs_dth85.py) on PC2 with `.\.ven\Scripts\python.exe -m unittest discover -s tests -p test_cifar10dvs_dth85.py`. The tests include forward and backward passes.
 3. Run the matching `--check-only` line. Check that all source and cache hashes agree. The cache SHA-256 starts with `2bc25ce2262c`. Preflight composes 37 possible plans per track, checks the data and any existing receipts, and opens no training budget.
 4. Launch only the matching training line. All three queues are independent. Each has a fixed 48-hour window starting at its first training command. Leave the revision and tracked edits unchanged. Repeating a command within its window restores the run's own `ckpt/last.ckpt`, optimizer, scheduler and epoch. Data order and dropout can differ after interruption. A startup with no checkpoint needs a fresh start after preserving any partial files.
 
@@ -39,6 +45,6 @@ Rank each screen by the mean validation accuracy over its last five epochs, then
 
 The new study root is `results/experiments/cifar10dvs_dth85_v1/`. Watch `queues/<track>/PROGRESS.json` and the active seed's `logs/mlp_snn/version_0/metrics.csv`. Timing, resolved configs, environment records and snapshots stay in the study. After all tracks finish, merge their folders at the same relative paths on PC2. Keep unique seed directories under `control/`, all three queues, logs and checkpoints including `stages/300/`. Use Git for suitable records and transfer ignored evidence separately. Load only trusted study checkpoints.
 
-Run the report preflight and report commands in [command.txt](../../command.txt) on PC2. The [report](../../scripts/cifar10dvs_dth85/run.py) requires all 48 receipts, replays the three screening decisions and ranks the six finalists plus the fresh control using only the three confirmation seeds. The primary score is the mean of the three best-checkpoint validation accuracies. Equal scores use lower mean validation CE and then name. The minimum requires at least 4,590 correct predictions in the three passes over the same 1,800 records. This avoids rounding errors at exactly 85%. These are repeated measurements on the same validation split.
+Run `.\.ven\Scripts\python.exe -m scripts.cifar10dvs_dth85.run --report --check-only` on PC2, then repeat without `--check-only`. The [report](../../scripts/cifar10dvs_dth85/run.py) requires all 48 receipts, replays the three screening decisions and ranks the six finalists plus the fresh control using only the three confirmation seeds. The primary score is the mean of the three best-checkpoint validation accuracies. Equal scores use lower mean validation CE and then name. The minimum requires at least 4,590 correct predictions in the three passes over the same 1,800 records. This avoids rounding errors at exactly 85%. These are repeated measurements on the same validation split.
 
 `SUMMARY.md` shows means and sample SDs for validation, clean training and gap. `SELECTION.json` preserves the selection and evidence. The screen seed never enters the reported means. If the minimum is missed, keep the six-model transfer pending. If met, review the gap and variability before freezing the recipe for a new matched comparison. The search never starts the six other models or evaluates the test split.

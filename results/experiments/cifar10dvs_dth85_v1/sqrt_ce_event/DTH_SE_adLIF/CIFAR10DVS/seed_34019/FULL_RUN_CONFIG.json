@@ -1,0 +1,301 @@
+{
+  "alpha": 5.0,
+  "batch_size": 32,
+  "c": 0.4,
+  "cachedir": "data/cache",
+  "cifar10dvs_pilot_source_sha256": "2c7ac8c601debfab1baea3fbfcfed22119c6e56eb82b5db0aa855cdb1f8f1948",
+  "ckpt_path": null,
+  "datadir": "data",
+  "dataset": {
+    "_target_": "scripts.cifar10dvs_dth48.data.Count48Data",
+    "batch_size": 32,
+    "cache_sha256": "2bc25ce2262c4377653cc27c0e3aabb0d8745713f03a0c613e859b6c19f00834",
+    "data_path": "data/CIFAR10DVS",
+    "duration_us": 1300000,
+    "frames": 10,
+    "manifest_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+    "num_classes": 10,
+    "num_workers": 0,
+    "spatial_size": 48,
+    "split_seed": 42
+  },
+  "device": "cuda:0",
+  "dropout": 0.2,
+  "dt": 1.0,
+  "dth48": {
+    "channel_drop": 0.0,
+    "channels": [
+      64,
+      128,
+      256,
+      256
+    ],
+    "current_gain": 5.0,
+    "cutmix": 0.0,
+    "cutout": 8,
+    "degrees": 15,
+    "encoding": "sqrt",
+    "event_mix": 0.5,
+    "flip": 0.5,
+    "geometry": "mild",
+    "mse_weight": 0.0,
+    "name": "sqrt_ce_event",
+    "residual": false,
+    "roll": 5,
+    "shear": 0.15,
+    "tet": false,
+    "weight_decay": 0.0,
+    "zoom": 0.1
+  },
+  "early_stopping": false,
+  "early_stopping_min_delta": 0.001,
+  "early_stopping_patience": 50,
+  "evaluation_protocol": "cifar10dvs_dth85_v1",
+  "exp_name": "CIFAR10DVS_DTH_SE_adLIF",
+  "factor": 0.9,
+  "gradient_clip_val": 1.5,
+  "init_ckpt_path": null,
+  "l1": {
+    "alpha": 5.0,
+    "c": 0.4,
+    "cell": "dth_se_adlif",
+    "dt": 1.0,
+    "input_size": 2304,
+    "n_neurons": 360,
+    "q": 120,
+    "rho_fast": 0.9,
+    "rho_slow": 0.99,
+    "target_rate": 0.05,
+    "tau_u_range": [
+      5,
+      25
+    ],
+    "tau_w_range": [
+      60,
+      300
+    ],
+    "theta_max": 1.5,
+    "theta_min": 0.5
+  },
+  "l2": {
+    "alpha": 5.0,
+    "c": 0.4,
+    "cell": "dth_se_adlif",
+    "dt": 1.0,
+    "input_size": 360,
+    "n_neurons": 360,
+    "q": 120,
+    "rho_fast": 0.9,
+    "rho_slow": 0.99,
+    "target_rate": 0.05,
+    "tau_u_range": [
+      5,
+      25
+    ],
+    "tau_w_range": [
+      60,
+      300
+    ],
+    "theta_max": 1.5,
+    "theta_min": 0.5
+  },
+  "l_out": {
+    "dt": 1.0,
+    "input_size": 360,
+    "n_neurons": 10,
+    "tau_u_range": [
+      15,
+      15
+    ]
+  },
+  "launcher_logdir": "results/experiments/cifar10dvs_dth85_v1/sqrt_ce_event",
+  "launcher_script": "scripts/cifar10dvs_dth85/run.py",
+  "logdir": "results/experiments/cifar10dvs_dth85_v1/sqrt_ce_event/DTH_SE_adLIF/CIFAR10DVS/seed_34019",
+  "loss_agg": "mean_membrane_potentials",
+  "lr": 0.001,
+  "model_variant": "DTH_SE_adLIF",
+  "n_epochs": 300,
+  "paper_baseline": {
+    "common": {
+      "adam_betas": [
+        0.9,
+        0.999
+      ],
+      "adam_eps": 1e-08,
+      "alpha": 5.0,
+      "dropout": 0.15,
+      "dt": 1.0,
+      "gradient_clip_val": 1.5,
+      "lr_optimizer": "Adam",
+      "tracking_metric": "val_acc",
+      "tracking_mode": "max"
+    },
+    "datasets": {
+      "CIFAR10DVS": {
+        "batch_size": 128,
+        "duration_us": 1300000,
+        "frames": 48,
+        "input_size": 2048,
+        "lr": 0.003,
+        "n_epochs": 40,
+        "reference_architecture": {
+          "c": 0.4,
+          "neurons_per_layer": 360,
+          "output_tau": 15,
+          "q": 120,
+          "tau_u_range": [
+            5,
+            25
+          ],
+          "tau_w_range": [
+            60,
+            300
+          ]
+        },
+        "spatial_size": 32
+      },
+      "ECG": {
+        "batch_size": 64,
+        "lr": 0.01,
+        "n_epochs": 400,
+        "reference_architecture": {
+          "c": 0.2,
+          "layers": 2,
+          "neurons_per_layer": 36,
+          "output_tau": 3,
+          "q": 120,
+          "tau_u_range": [
+            5,
+            25
+          ],
+          "tau_w_range": [
+            60,
+            300
+          ]
+        },
+        "valid_fraction": 0.05
+      },
+      "SHD": {
+        "batch_size": 256,
+        "ignore_first_timesteps": 10,
+        "lr": 0.01,
+        "n_epochs": 300,
+        "pad_to_min_size": 250,
+        "reference_architecture": {
+          "c": 0.4,
+          "layers": 2,
+          "neurons_per_layer": 360,
+          "output_tau": 15,
+          "q": 120,
+          "tau_u_range": [
+            5,
+            25
+          ],
+          "tau_w_range": [
+            60,
+            300
+          ]
+        },
+        "report_label": "SHD*",
+        "spatial_factor": 0.2,
+        "time_factor": 0.001,
+        "validate_on": 0.2,
+        "window_size": 4
+      },
+      "SSC": {
+        "batch_size": 256,
+        "ignore_first_timesteps": 10,
+        "lr": 0.006,
+        "n_epochs": 40,
+        "pad_to_min_size": 300,
+        "reference_architecture": {
+          "c": 0.4,
+          "layers": 2,
+          "neurons_per_layer": 720,
+          "output_tau": 15,
+          "q": 120,
+          "tau_u_range": [
+            5,
+            25
+          ],
+          "tau_w_range": [
+            60,
+            300
+          ]
+        },
+        "spatial_factor": 0.2,
+        "time_factor": 0.001,
+        "validation": "official",
+        "window_size": 4
+      }
+    },
+    "reproduction_policy": {
+      "cache_namespace": "controlled_v2",
+      "early_stopping": false,
+      "factor": 0.9,
+      "num_workers": 0,
+      "patience": 9999,
+      "scheduler": "plateau",
+      "split_seed": 42,
+      "training_seeds": [
+        42,
+        123,
+        456
+      ]
+    },
+    "source": {
+      "document": "reference_paper.pdf",
+      "doi": "10.1038/s41467-025-60878-z",
+      "locations": "Table 7 (page 35); training/preprocessing methods (pages 28-29)"
+    },
+    "version": "paper_classification_v1"
+  },
+  "paper_baseline_dataset": "CIFAR10DVS",
+  "paper_baseline_deviations": [
+    "DTH validation tuning from scratch with raw count input",
+    "Eight Conv-BN-LIF layers, normalized DTH currents and per-frame linear readout",
+    "dataset._target_=scripts.cifar10dvs_dth48.data.Count48Data",
+    "dataset.cache_sha256=2bc25ce2262c4377653cc27c0e3aabb0d8745713f03a0c613e859b6c19f00834",
+    "dataset.spatial_size=48",
+    "dataset.frames=10",
+    "dataset.num_workers=0",
+    "l1.input_size=2304",
+    "scheduler=cosine",
+    "scheduler_min_lr=0.0",
+    "n_epochs=300",
+    "lr=0.001",
+    "batch_size=32",
+    "dropout=0.2",
+    "run_test=False",
+    "early_stopping=False",
+    "dth48.name=sqrt_ce_event",
+    "dth48.channels=[64, 128, 256, 256]",
+    "dth48.current_gain=5.0",
+    "dth48.roll=5",
+    "dth48.flip=0.5",
+    "dth48.tet=False",
+    "dth48.mse_weight=0.0",
+    "dth48.event_mix=0.5",
+    "dth48.encoding=sqrt",
+    "dth48.geometry=mild",
+    "dth48.residual=False",
+    "dth48.channel_drop=0.0",
+    "dth48.weight_decay=0.0",
+    "dth48.cutmix=0.0",
+    "dth48.degrees=15",
+    "dth48.shear=0.15",
+    "dth48.zoom=0.1",
+    "dth48.cutout=8"
+  ],
+  "paper_baseline_version": "paper_classification_v1",
+  "patience": 9999,
+  "random_seed": 34019,
+  "run_mode": "ours",
+  "run_test": false,
+  "scheduler": "cosine",
+  "scheduler_min_lr": 0.0,
+  "search_trial": "sqrt_ce_event",
+  "tracking_metric": "val_acc",
+  "tracking_mode": "max",
+  "two_layers": true
+}

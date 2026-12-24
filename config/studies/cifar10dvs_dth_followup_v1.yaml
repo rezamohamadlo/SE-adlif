@@ -1,0 +1,10 @@
+version: cifar10dvs_dth_followup_v1
+parent_selection_sha256: d9e999be483fdf061704f845bc4e4612aaec76e13c722ec06398c2edeaf06f2b
+parent_recipe: strong_ce_event
+seed: 35023
+hours: 24
+pc_trials: [control, twenty_bins, label_smoothing]
+trials:
+  control: {frames: 10, label_smoothing: 0.0}
+  twenty_bins: {frames: 20, label_smoothing: 0.0}
+  label_smoothing: {frames: 10, label_smoothing: 0.10}

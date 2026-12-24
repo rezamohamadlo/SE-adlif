@@ -1,0 +1,47 @@
+{
+  "best_checkpoint": "results/experiments/cifar10dvs_dth48_v1/mean_ce/DTH_SE_adLIF/CIFAR10DVS/seed_23003/stages/300/best.ckpt",
+  "cache_sha256": "2bc25ce2262c4377653cc27c0e3aabb0d8745713f03a0c613e859b6c19f00834",
+  "clean_train_accuracy": 1.0,
+  "completed_epochs": 300,
+  "dataset": "CIFAR10DVS",
+  "epoch_index_base": 0,
+  "gap_pp": 29.38888669013977,
+  "hashes": {
+    "CLEAN_TRAIN.json": "3649f02429803db60b487b1663882b3fc666deb0c90489423621053dc53f4938",
+    "best.ckpt": "bd1fb7b081e0ba0255a74db9e3269e4ae0aa5140c875914b8851440a77dcb803",
+    "config": "5a081111bb96c33b961800a8e9cdaebf949d7dd7ca9eca77ec18291112b3d8cf",
+    "environment.json": "f737474c53093b64fc9a61bb2ba8f327add79666fa73813d5d3051b65d40e0a7",
+    "last.ckpt": "54cee86700924517cb753c90035cb468f8e671a1ac80038b302cc363cc0e684c",
+    "logs/mlp_snn/version_0/metrics.csv": "ae44b9a987a37f42e019a57c7fd03b3f33ea6fefa5042bf3bde0895946c90a53"
+  },
+  "manifest_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+  "model": "DTH_SE_adLIF",
+  "online_accuracy": 0.9986110925674438,
+  "previous_stage_sha256": null,
+  "recipe": {
+    "channels": [
+      64,
+      128,
+      256,
+      256
+    ],
+    "current_gain": 5.0,
+    "event_mix": 0.0,
+    "flip": 0.5,
+    "mse_weight": 0.0,
+    "name": "mean_ce",
+    "roll": 5,
+    "tet": false
+  },
+  "seed": 23003,
+  "selected_epoch": 273,
+  "source_sha256": "44295f715effd2fe59ea658c85c28c72f31e5a1cfcced214473b3d85fb0d1937",
+  "status": "verified",
+  "study": "cifar10dvs_dth48_v1",
+  "tail_ce": 2.520878458023071,
+  "tail_mean": 0.6926666617393493,
+  "tail_sd": 0.0023040516326789445,
+  "trial": "mean_ce",
+  "validation_accuracy": 0.7061111330986023,
+  "validation_ce": 2.467495918273926
+}
