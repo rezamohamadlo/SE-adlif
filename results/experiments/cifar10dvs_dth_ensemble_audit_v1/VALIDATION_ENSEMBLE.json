@@ -1,0 +1,112 @@
+{
+  "exploratory": true,
+  "families": {
+    "convnext": {
+      "correct": 1531,
+      "members": [
+        {
+          "cache_sha256": "afa778c521ab4c1be8112ea3277aac862b59180b7dd77b6dc7ca47c1f912df79",
+          "checkpoint": "results/experiments/cifar10dvs_dth_convnext_transfer_v1/convnext_eight/CIFAR10DVS/seed_36007/ckpt/best-epoch-120.ckpt",
+          "correct": 1480,
+          "receipt": "results/experiments/cifar10dvs_dth_convnext_transfer_v1/convnext_eight/CIFAR10DVS/seed_36007/RESULT.json",
+          "seed": 36007,
+          "sha256": "74994025b19474af0b490449b9929a7ebf5e0cd8d1825f3eeba8a3cc4b2bdb9e",
+          "trial": "convnext_eight"
+        },
+        {
+          "cache_sha256": "bbb7e5cffbbe621633a02ab1472d4cb849abbb50ac4b8ba1935bebb2118310e7",
+          "checkpoint": "results/experiments/cifar10dvs_dth_convnext_transfer_v1/convnext_twenty_five/CIFAR10DVS/seed_36007/ckpt/best-epoch-103.ckpt",
+          "correct": 1439,
+          "receipt": "results/experiments/cifar10dvs_dth_convnext_transfer_v1/convnext_twenty_five/CIFAR10DVS/seed_36007/RESULT.json",
+          "seed": 36007,
+          "sha256": "a4fb018635cdba3fc293911104c3dbde0d9f1925fd009ad026c7db34f7c4e720",
+          "trial": "convnext_twenty_five"
+        },
+        {
+          "cache_sha256": "afa778c521ab4c1be8112ea3277aac862b59180b7dd77b6dc7ca47c1f912df79",
+          "checkpoint": "results/experiments/cifar10dvs_dth_convnext_transfer_v1/convnext_eight_temporal/CIFAR10DVS/seed_36007/ckpt/best-epoch-131.ckpt",
+          "correct": 1500,
+          "receipt": "results/experiments/cifar10dvs_dth_convnext_transfer_v1/convnext_eight_temporal/CIFAR10DVS/seed_36007/RESULT.json",
+          "seed": 36007,
+          "sha256": "c79e25448cd225ed82bd93c8157791a8b9cc2c82f2206ace5eb99c6fdb4f48d1",
+          "trial": "convnext_eight_temporal"
+        },
+        {
+          "cache_sha256": "b542eb1e7c0c95ee35288304082952c1ba154c136e22249632d6d7c6937727cc",
+          "checkpoint": "results/experiments/cifar10dvs_dth_convnext_detail_v1/convnext_detail96_fine/CIFAR10DVS/seed_36007/ckpt/best-epoch-101.ckpt",
+          "correct": 1490,
+          "receipt": "results/experiments/cifar10dvs_dth_convnext_detail_v1/convnext_detail96_fine/CIFAR10DVS/seed_36007/RESULT.json",
+          "seed": 36007,
+          "sha256": "56dcc9768f112d27df6dc9f8fc93b0890bef7cbee35891f4d68136b559fa1138",
+          "trial": "convnext_detail96_fine"
+        }
+      ]
+    },
+    "resnet_detail": {
+      "correct": 1444,
+      "members": [
+        {
+          "cache_sha256": "3ecacd871691742ddf29625a59f2974e77a2799804a5752121a87138fbbe77fc",
+          "checkpoint": "results/experiments/cifar10dvs_dth_spatial_detail_v1/detail64_fine/CIFAR10DVS/seed_37003/ckpt/best-epoch-149.ckpt",
+          "correct": 1425,
+          "receipt": "results/experiments/cifar10dvs_dth_spatial_detail_v1/detail64_fine/CIFAR10DVS/seed_37003/RESULT.json",
+          "seed": 37003,
+          "sha256": "39b3a81d5873b8faf4782511f2cdd959b9676fead820b897438ab0de8232923b",
+          "trial": "detail64_fine"
+        },
+        {
+          "cache_sha256": "3ecacd871691742ddf29625a59f2974e77a2799804a5752121a87138fbbe77fc",
+          "checkpoint": "results/experiments/cifar10dvs_dth_spatial_detail_v1/detail64_fine/CIFAR10DVS/seed_38011/ckpt/best-epoch-150.ckpt",
+          "correct": 1422,
+          "receipt": "results/experiments/cifar10dvs_dth_spatial_detail_v1/detail64_fine/CIFAR10DVS/seed_38011/RESULT.json",
+          "seed": 38011,
+          "sha256": "795465d30eb3554bd2efce1c89e08093a3c1d5720e0790fc588215d0fa593534",
+          "trial": "detail64_fine"
+        },
+        {
+          "cache_sha256": "3ecacd871691742ddf29625a59f2974e77a2799804a5752121a87138fbbe77fc",
+          "checkpoint": "results/experiments/cifar10dvs_dth_spatial_detail_v1/detail64_fine/CIFAR10DVS/seed_39019/ckpt/best-epoch-136.ckpt",
+          "correct": 1435,
+          "receipt": "results/experiments/cifar10dvs_dth_spatial_detail_v1/detail64_fine/CIFAR10DVS/seed_39019/RESULT.json",
+          "seed": 39019,
+          "sha256": "fcf19c4ab8ee3af8537734c6cb919e8a63e913e2233252666020fa41718fb613",
+          "trial": "detail64_fine"
+        }
+      ]
+    },
+    "resnet_eight": {
+      "correct": 1460,
+      "members": [
+        {
+          "checkpoint": "results/experiments/cifar10dvs_dth_visual_transfer_v1/transfer_eight/CIFAR10DVS/seed_37003/ckpt/best-epoch-160.ckpt",
+          "receipt": "results/experiments/cifar10dvs_dth_visual_transfer_v1/transfer_eight/CIFAR10DVS/seed_37003/RESULT.json",
+          "seed": 37003,
+          "sha256": "921888ac851858f54b7183ffe725b8b5de637cdf6014a8ca25e4e7010bdbd4f5",
+          "validation_correct": 1422
+        },
+        {
+          "checkpoint": "results/experiments/cifar10dvs_dth_visual_transfer_v1/transfer_eight/CIFAR10DVS/seed_38011/ckpt/best-epoch-112.ckpt",
+          "receipt": "results/experiments/cifar10dvs_dth_visual_transfer_v1/transfer_eight/CIFAR10DVS/seed_38011/RESULT.json",
+          "seed": 38011,
+          "sha256": "63ea450c3690ad792f322fa1858faf07d713eaef2a436b88630ba12cd01a693f",
+          "validation_correct": 1404
+        },
+        {
+          "checkpoint": "results/experiments/cifar10dvs_dth_visual_transfer_v1/transfer_eight/CIFAR10DVS/seed_39019/ckpt/best-epoch-140.ckpt",
+          "receipt": "results/experiments/cifar10dvs_dth_visual_transfer_v1/transfer_eight/CIFAR10DVS/seed_39019/RESULT.json",
+          "seed": 39019,
+          "sha256": "a7859ac979b8c6c1c65b5cad77b703e6293a5b4caf8f2ea1ff442f6248a2bfa2",
+          "validation_correct": 1443
+        }
+      ]
+    }
+  },
+  "policy": "Equal mean of temporal mean logits within each family, then equal mean across families",
+  "source_sha256": "dfee1e7e9df0fb117efa77c48f5012f6f0a1671c19f8c23072befd87ccc10f13",
+  "split_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+  "test_evaluated": false,
+  "validation_accuracy": 0.8416666666666667,
+  "validation_correct": 1515,
+  "validation_count": 1800,
+  "validation_order_sha256": "6361e4d764f30251e6155b88853e04474c82d3f24438ce81f3636133cc046d7c"
+}

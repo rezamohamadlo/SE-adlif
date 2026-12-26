@@ -1,0 +1,107 @@
+{
+  "cache_sha256": "afa778c521ab4c1be8112ea3277aac862b59180b7dd77b6dc7ca47c1f912df79",
+  "dth": [
+    {
+      "alpha": 5.0,
+      "c": 0.4,
+      "cell": "dth_se_adlif",
+      "dt": 1.0,
+      "input_size": 2304,
+      "n_neurons": 360,
+      "q": 120,
+      "rho_fast": 0.9,
+      "rho_slow": 0.99,
+      "target_rate": 0.1,
+      "tau_u_range": [
+        7.5,
+        37.5
+      ],
+      "tau_w_range": [
+        21.0,
+        105.0
+      ],
+      "theta_max": 1.5,
+      "theta_min": 0.5
+    },
+    {
+      "alpha": 5.0,
+      "c": 0.4,
+      "cell": "dth_se_adlif",
+      "dt": 1.0,
+      "input_size": 360,
+      "n_neurons": 360,
+      "q": 120,
+      "rho_fast": 0.9,
+      "rho_slow": 0.99,
+      "target_rate": 0.1,
+      "tau_u_range": [
+        7.5,
+        37.5
+      ],
+      "tau_w_range": [
+        21.0,
+        105.0
+      ],
+      "theta_max": 1.5,
+      "theta_min": 0.5
+    }
+  ],
+  "dtype": "bfloat16_autocast_float32_dth",
+  "initial_weights": "fresh",
+  "manifest_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+  "model": "dth",
+  "paper_baseline": {
+    "dataset": "CIFAR10DVS",
+    "file": "config/paper_baseline.yaml",
+    "version": "paper_classification_v1"
+  },
+  "recipe": {
+    "adaptation_time_scale": 0.35,
+    "batch_size": 32,
+    "cache": "equal_events",
+    "dropout": 0.4,
+    "encoding": "raw",
+    "epochs": 200,
+    "event_mix": 0.5,
+    "frames": 8,
+    "geometry": true,
+    "head": "dth",
+    "initial": 0.5,
+    "lr": 0.1,
+    "membrane_time_scale": 1.5,
+    "momentum": 0.9,
+    "optimizer": "sgd",
+    "slope": 1.0,
+    "smoothing": 0.01,
+    "stages": [
+      [
+        64
+      ],
+      [
+        128
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        512,
+        512
+      ],
+      [
+        512,
+        512
+      ]
+    ],
+    "target_firing_rate": 0.1,
+    "tet": true,
+    "warmup": 0,
+    "weight_decay": 0.0005
+  },
+  "seed": 36007,
+  "source_sha256": "d3da07dcdb1e3fc6342643ed21b65d21215b66f91a22138db2d9327d04325c23",
+  "split_seed": 42,
+  "study": "cifar10dvs_dth_refinement_v1",
+  "test_evaluated": false,
+  "trial": "spiking_scratch_009"
+}

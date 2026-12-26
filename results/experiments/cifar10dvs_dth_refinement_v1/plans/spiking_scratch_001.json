@@ -1,0 +1,49 @@
+{
+  "family": "spiking_scratch",
+  "parent": "imp_dth_augmented",
+  "recipe": {
+    "adaptation_time_scale": 0.35,
+    "batch_size": 32,
+    "cache": "equal_events",
+    "dropout": 0.1,
+    "encoding": "raw",
+    "epochs": 200,
+    "event_mix": 0.5,
+    "frames": 8,
+    "geometry": true,
+    "head": "dth",
+    "initial": 0.5,
+    "lr": 0.1,
+    "membrane_time_scale": 1.0,
+    "momentum": 0.9,
+    "optimizer": "sgd",
+    "slope": 1.0,
+    "smoothing": 0.01,
+    "stages": [
+      [
+        64
+      ],
+      [
+        128
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        512,
+        512
+      ],
+      [
+        512,
+        512
+      ]
+    ],
+    "target_firing_rate": 0.05,
+    "tet": true,
+    "warmup": 0,
+    "weight_decay": 0.0005
+  },
+  "seed": 36007,
+  "trial": "spiking_scratch_001"
+}

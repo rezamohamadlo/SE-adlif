@@ -1,0 +1,146 @@
+{
+  "best_checkpoint": "results/experiments/cifar10dvs_dth_transfer_distill_v1/transfer_distilled/CIFAR10DVS/seed_36007/ckpt/best-epoch-184.ckpt",
+  "best_checkpoint_sha256": "aab356b7621be59db76934cac5c6596cfabc09860630203324f9ff0616ebb5e7",
+  "clean_train_accuracy": 0.9998611111111111,
+  "completed_epochs": 200,
+  "config": {
+    "cache_sha256": "afa778c521ab4c1be8112ea3277aac862b59180b7dd77b6dc7ca47c1f912df79",
+    "dth": [
+      {
+        "alpha": 5.0,
+        "c": 0.4,
+        "cell": "dth_se_adlif",
+        "dt": 1.0,
+        "input_size": 2304,
+        "n_neurons": 360,
+        "q": 120,
+        "rho_fast": 0.9,
+        "rho_slow": 0.99,
+        "target_rate": 0.05,
+        "tau_u_range": [
+          5,
+          25
+        ],
+        "tau_w_range": [
+          60,
+          300
+        ],
+        "theta_max": 1.5,
+        "theta_min": 0.5
+      },
+      {
+        "alpha": 5.0,
+        "c": 0.4,
+        "cell": "dth_se_adlif",
+        "dt": 1.0,
+        "input_size": 360,
+        "n_neurons": 360,
+        "q": 120,
+        "rho_fast": 0.9,
+        "rho_slow": 0.99,
+        "target_rate": 0.05,
+        "tau_u_range": [
+          5,
+          25
+        ],
+        "tau_w_range": [
+          60,
+          300
+        ],
+        "theta_max": 1.5,
+        "theta_min": 0.5
+      }
+    ],
+    "dtype": "bfloat16_autocast_float32_dth",
+    "initial_weights": "fresh",
+    "manifest_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+    "model": "dth",
+    "paper_baseline": {
+      "dataset": "CIFAR10DVS",
+      "file": "config/paper_baseline.yaml",
+      "version": "paper_classification_v1"
+    },
+    "recipe": {
+      "batch_size": 32,
+      "cache": "equal_events",
+      "dropout": 0.1,
+      "encoding": "raw",
+      "epochs": 200,
+      "event_mix": 0.5,
+      "frames": 8,
+      "geometry": true,
+      "head": "dth",
+      "initial": 0.5,
+      "lr": 0.1,
+      "momentum": 0.9,
+      "optimizer": "sgd",
+      "slope": 1.0,
+      "smoothing": 0.01,
+      "stages": [
+        [
+          64
+        ],
+        [
+          128
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "teacher": {
+        "initialization": "ImageNet-1K ResNet-18 with recurrent DTH readout",
+        "members": [
+          {
+            "checkpoint": "results/experiments/cifar10dvs_dth_visual_transfer_v1/transfer_eight/CIFAR10DVS/seed_37003/ckpt/best-epoch-160.ckpt",
+            "receipt": "results/experiments/cifar10dvs_dth_visual_transfer_v1/transfer_eight/CIFAR10DVS/seed_37003/RESULT.json",
+            "seed": 37003,
+            "sha256": "921888ac851858f54b7183ffe725b8b5de637cdf6014a8ca25e4e7010bdbd4f5",
+            "validation_correct": 1422
+          },
+          {
+            "checkpoint": "results/experiments/cifar10dvs_dth_visual_transfer_v1/transfer_eight/CIFAR10DVS/seed_38011/ckpt/best-epoch-112.ckpt",
+            "receipt": "results/experiments/cifar10dvs_dth_visual_transfer_v1/transfer_eight/CIFAR10DVS/seed_38011/RESULT.json",
+            "seed": 38011,
+            "sha256": "63ea450c3690ad792f322fa1858faf07d713eaef2a436b88630ba12cd01a693f",
+            "validation_correct": 1404
+          },
+          {
+            "checkpoint": "results/experiments/cifar10dvs_dth_visual_transfer_v1/transfer_eight/CIFAR10DVS/seed_39019/ckpt/best-epoch-140.ckpt",
+            "receipt": "results/experiments/cifar10dvs_dth_visual_transfer_v1/transfer_eight/CIFAR10DVS/seed_39019/RESULT.json",
+            "seed": 39019,
+            "sha256": "a7859ac979b8c6c1c65b5cad77b703e6293a5b4caf8f2ea1ff442f6248a2bfa2",
+            "validation_correct": 1443
+          }
+        ],
+        "rule": "equal mean of each member\u2019s temporal mean logits"
+      },
+      "teacher_weight": 0.45,
+      "temperature": 2.0,
+      "tet": true,
+      "warmup": 0,
+      "weight_decay": 0.0005
+    },
+    "seed": 36007,
+    "source_sha256": "20dfe319d50be2f2c499f5ef992ffbd84cb8023b39c8b192e4c549709b438042",
+    "split_seed": 42,
+    "study": "cifar10dvs_dth_transfer_distill_v1",
+    "test_evaluated": false,
+    "trial": "transfer_distilled"
+  },
+  "gap_pp": 20.763888888888882,
+  "metrics_sha256": "b3732570d5a9dcc3e1a41f76f4c3e1ee2cea926d555c827a636696510e273f84",
+  "selected_epoch": 184,
+  "status": "complete",
+  "validation_accuracy": 0.7922222222222223,
+  "validation_ce": 0.7264975992838542,
+  "validation_correct": 1426
+}

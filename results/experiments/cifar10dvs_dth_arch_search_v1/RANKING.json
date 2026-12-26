@@ -1,0 +1,85 @@
+{
+  "confirmations": [],
+  "cutoff": "2026-12-26T07:00:00+03:30",
+  "screens": [
+    {
+      "clean_train_accuracy": 1.0,
+      "head": "dth",
+      "trial": "imp_dth_augmented",
+      "validation_accuracy": 0.7677777777777778,
+      "validation_ce": 0.77198974609375
+    },
+    {
+      "clean_train_accuracy": 1.0,
+      "head": "hybrid",
+      "trial": "imp_dth_hybrid",
+      "validation_accuracy": 0.7594444444444445,
+      "validation_ce": 0.8119550238715277
+    },
+    {
+      "clean_train_accuracy": 1.0,
+      "head": "dth",
+      "trial": "imp_dth_wide",
+      "validation_accuracy": 0.7594444444444445,
+      "validation_ce": 0.8321013726128472
+    },
+    {
+      "clean_train_accuracy": 1.0,
+      "head": "dth",
+      "trial": "imp_dth_mean_ce",
+      "validation_accuracy": 0.755,
+      "validation_ce": 0.8332537163628472
+    },
+    {
+      "clean_train_accuracy": 1.0,
+      "head": "dth",
+      "trial": "imp_dth_high_decay",
+      "validation_accuracy": 0.7533333333333333,
+      "validation_ce": 0.8192808702256944
+    },
+    {
+      "clean_train_accuracy": 1.0,
+      "head": "dth",
+      "trial": "imp_dth_high_mix",
+      "validation_accuracy": 0.7533333333333333,
+      "validation_ce": 0.8288168674045139
+    },
+    {
+      "clean_train_accuracy": 1.0,
+      "head": "linear",
+      "trial": "imp_reference",
+      "validation_accuracy": 0.7527777777777778,
+      "validation_ce": 0.9016238064236111
+    },
+    {
+      "clean_train_accuracy": 1.0,
+      "head": "dth",
+      "trial": "imp_dth_sqrt",
+      "validation_accuracy": 0.7522222222222222,
+      "validation_ce": 0.8369030083550347
+    },
+    {
+      "clean_train_accuracy": 1.0,
+      "head": "dth",
+      "trial": "imp_dth_adamw",
+      "validation_accuracy": 0.75,
+      "validation_ce": 0.8226430257161458
+    },
+    {
+      "clean_train_accuracy": 1.0,
+      "head": "dth",
+      "trial": "imp_dth_high_dropout",
+      "validation_accuracy": 0.7427777777777778,
+      "validation_ce": 0.8789037407769097
+    },
+    {
+      "clean_train_accuracy": 1.0,
+      "head": "dth",
+      "trial": "imp_dth",
+      "validation_accuracy": 0.735,
+      "validation_ce": 1.1884524197048612
+    }
+  ],
+  "study": "cifar10dvs_dth_arch_search_v1",
+  "test_evaluated": false
+}

@@ -1,0 +1,615 @@
+{
+  "confirmed": [
+    {
+      "above_85": false,
+      "accuracy": 0.8407407407407408,
+      "clean_train": 1.0,
+      "kind": "DTH with ImageNet initialization",
+      "receipts": [
+        "results/experiments/cifar10dvs_dth_convnext_transfer_v1/convnext_eight_temporal/CIFAR10DVS/seed_37003/RESULT.json",
+        "results/experiments/cifar10dvs_dth_convnext_transfer_v1/convnext_eight_temporal/CIFAR10DVS/seed_38011/RESULT.json",
+        "results/experiments/cifar10dvs_dth_convnext_transfer_v1/convnext_eight_temporal/CIFAR10DVS/seed_39019/RESULT.json"
+      ],
+      "sd": 0.0036146706103598503,
+      "study": "cifar10dvs_dth_convnext_transfer_v1",
+      "trial": "convnext_eight_temporal"
+    },
+    {
+      "above_85": false,
+      "accuracy": 0.792962962962963,
+      "clean_train": 1.0,
+      "kind": "DTH with ImageNet initialization",
+      "receipts": [
+        "results/experiments/cifar10dvs_dth_spatial_detail_v1/detail64_fine/CIFAR10DVS/seed_37003/RESULT.json",
+        "results/experiments/cifar10dvs_dth_spatial_detail_v1/detail64_fine/CIFAR10DVS/seed_38011/RESULT.json",
+        "results/experiments/cifar10dvs_dth_spatial_detail_v1/detail64_fine/CIFAR10DVS/seed_39019/RESULT.json"
+      ],
+      "sd": 0.0037815884919744926,
+      "study": "cifar10dvs_dth_spatial_detail_v1",
+      "trial": "detail64_fine"
+    },
+    {
+      "above_85": false,
+      "accuracy": 0.7914814814814815,
+      "clean_train": 1.0,
+      "kind": "DTH with ImageNet initialization",
+      "receipts": [
+        "results/experiments/cifar10dvs_dth_temporal_context_v1/context8_recording/CIFAR10DVS/seed_37003/RESULT.json",
+        "results/experiments/cifar10dvs_dth_temporal_context_v1/context8_recording/CIFAR10DVS/seed_38011/RESULT.json",
+        "results/experiments/cifar10dvs_dth_temporal_context_v1/context8_recording/CIFAR10DVS/seed_39019/RESULT.json"
+      ],
+      "sd": 0.0104280801668897,
+      "study": "cifar10dvs_dth_temporal_context_v1",
+      "trial": "context8_recording"
+    },
+    {
+      "above_85": false,
+      "accuracy": 0.7905555555555556,
+      "clean_train": 1.0,
+      "kind": "DTH with ImageNet initialization",
+      "receipts": [
+        "results/experiments/cifar10dvs_dth_visual_transfer_v1/transfer_eight/CIFAR10DVS/seed_37003/RESULT.json",
+        "results/experiments/cifar10dvs_dth_visual_transfer_v1/transfer_eight/CIFAR10DVS/seed_38011/RESULT.json",
+        "results/experiments/cifar10dvs_dth_visual_transfer_v1/transfer_eight/CIFAR10DVS/seed_39019/RESULT.json"
+      ],
+      "sd": 0.01084401183107949,
+      "study": "cifar10dvs_dth_visual_transfer_v1",
+      "trial": "transfer_eight"
+    },
+    {
+      "above_85": false,
+      "accuracy": 0.7862962962962963,
+      "clean_train": 1.0,
+      "kind": "DTH with ImageNet initialization",
+      "receipts": [
+        "results/experiments/cifar10dvs_dth_temporal_context_v1/context8_cumulative/CIFAR10DVS/seed_37003/RESULT.json",
+        "results/experiments/cifar10dvs_dth_temporal_context_v1/context8_cumulative/CIFAR10DVS/seed_38011/RESULT.json",
+        "results/experiments/cifar10dvs_dth_temporal_context_v1/context8_cumulative/CIFAR10DVS/seed_39019/RESULT.json"
+      ],
+      "sd": 0.004315251925085553,
+      "study": "cifar10dvs_dth_temporal_context_v1",
+      "trial": "context8_cumulative"
+    },
+    {
+      "above_85": false,
+      "accuracy": 0.7738888888888888,
+      "clean_train": 1.0,
+      "kind": "DTH with ImageNet initialization",
+      "receipts": [
+        "results/experiments/cifar10dvs_dth_visual_transfer_v1/transfer_twenty_four/CIFAR10DVS/seed_37003/RESULT.json",
+        "results/experiments/cifar10dvs_dth_visual_transfer_v1/transfer_twenty_four/CIFAR10DVS/seed_38011/RESULT.json",
+        "results/experiments/cifar10dvs_dth_visual_transfer_v1/transfer_twenty_four/CIFAR10DVS/seed_39019/RESULT.json"
+      ],
+      "sd": 0.013822061449583048,
+      "study": "cifar10dvs_dth_visual_transfer_v1",
+      "trial": "transfer_twenty_four"
+    },
+    {
+      "above_85": false,
+      "accuracy": 0.6435185185185185,
+      "clean_train": 0.8703240740740741,
+      "kind": "ImageNet frozen features, dth",
+      "receipts": [
+        "results/experiments/cifar10dvs_dth_frozen_features_v1/frozen_dth_high_dropout/CIFAR10DVS/seed_37003/RESULT.json",
+        "results/experiments/cifar10dvs_dth_frozen_features_v1/frozen_dth_high_dropout/CIFAR10DVS/seed_38011/RESULT.json",
+        "results/experiments/cifar10dvs_dth_frozen_features_v1/frozen_dth_high_dropout/CIFAR10DVS/seed_39019/RESULT.json"
+      ],
+      "sd": 0.0031590226128207235,
+      "study": "cifar10dvs_dth_frozen_features_v1",
+      "trial": "frozen_dth_high_dropout"
+    },
+    {
+      "above_85": false,
+      "accuracy": 0.6409259259259259,
+      "clean_train": 0.8980092592592592,
+      "kind": "ImageNet frozen features, dth",
+      "receipts": [
+        "results/experiments/cifar10dvs_dth_frozen_features_v1/frozen_dth_high_mix/CIFAR10DVS/seed_37003/RESULT.json",
+        "results/experiments/cifar10dvs_dth_frozen_features_v1/frozen_dth_high_mix/CIFAR10DVS/seed_38011/RESULT.json",
+        "results/experiments/cifar10dvs_dth_frozen_features_v1/frozen_dth_high_mix/CIFAR10DVS/seed_39019/RESULT.json"
+      ],
+      "sd": 0.008057151821410017,
+      "study": "cifar10dvs_dth_frozen_features_v1",
+      "trial": "frozen_dth_high_mix"
+    }
+  ],
+  "cutoff": "2026-12-26T07:00:00+03:30",
+  "exploratory_ensembles": [
+    {
+      "accuracy": 0.8588888888888889,
+      "correct": 1546,
+      "count": 1800,
+      "members": 6,
+      "receipt": "results/experiments/cifar10dvs_dth_ensemble_audit_v1/VALIDATION_CONVNEXT_6.json"
+    },
+    {
+      "accuracy": 0.8544444444444445,
+      "correct": 1538,
+      "count": 1800,
+      "members": 5,
+      "receipt": "results/experiments/cifar10dvs_dth_ensemble_audit_v1/VALIDATION_CONVNEXT_5.json"
+    },
+    {
+      "accuracy": 0.8505555555555555,
+      "correct": 1531,
+      "count": 1800,
+      "members": 4,
+      "receipt": "results/experiments/cifar10dvs_dth_ensemble_audit_v1/VALIDATION_ENSEMBLE.json"
+    }
+  ],
+  "screening": [
+    {
+      "accuracy": 0.8477777777777777,
+      "clean_train": 1.0,
+      "kind": "DTH with ImageNet initialization",
+      "receipt": "results/experiments/cifar10dvs_dth_convnext_temporal_detail_v1/convnext_eight_temporal96/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_convnext_temporal_detail_v1",
+      "trial": "convnext_eight_temporal96"
+    },
+    {
+      "accuracy": 0.8461111111111111,
+      "clean_train": 1.0,
+      "kind": "DTH with ImageNet initialization",
+      "receipt": "results/experiments/cifar10dvs_dth_convnext_ema_v1/convnext_eight_temporal96_ema/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_convnext_ema_v1",
+      "trial": "convnext_eight_temporal96_ema"
+    },
+    {
+      "accuracy": 0.8427777777777777,
+      "clean_train": 1.0,
+      "kind": "DTH weights-only continuation",
+      "receipt": "results/experiments/cifar10dvs_dth_convnext_continuation_v1/convnext_eight_temporal96_continued/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_convnext_continuation_v1",
+      "trial": "convnext_eight_temporal96_continued"
+    },
+    {
+      "accuracy": 0.8333333333333334,
+      "clean_train": 1.0,
+      "kind": "DTH with ImageNet initialization",
+      "receipt": "results/experiments/cifar10dvs_dth_convnext_transfer_v1/convnext_eight_temporal/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_convnext_transfer_v1",
+      "trial": "convnext_eight_temporal"
+    },
+    {
+      "accuracy": 0.8277777777777777,
+      "clean_train": 1.0,
+      "kind": "DTH with ImageNet initialization",
+      "receipt": "results/experiments/cifar10dvs_dth_convnext_detail_v1/convnext_detail96_fine/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_convnext_detail_v1",
+      "trial": "convnext_detail96_fine"
+    },
+    {
+      "accuracy": 0.8222222222222222,
+      "clean_train": 1.0,
+      "kind": "DTH with ImageNet initialization",
+      "receipt": "results/experiments/cifar10dvs_dth_convnext_transfer_v1/convnext_eight/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_convnext_transfer_v1",
+      "trial": "convnext_eight"
+    },
+    {
+      "accuracy": 0.8083333333333333,
+      "clean_train": 1.0,
+      "kind": "DTH with ImageNet initialization",
+      "receipt": "results/experiments/cifar10dvs_dth_fine_resolution_v1/detail128_fine/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_fine_resolution_v1",
+      "trial": "detail128_fine"
+    },
+    {
+      "accuracy": 0.8066666666666666,
+      "clean_train": 1.0,
+      "kind": "DTH with ImageNet initialization",
+      "receipt": "results/experiments/cifar10dvs_dth_spatial_detail_v1/detail64_fine/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_spatial_detail_v1",
+      "trial": "detail64_fine"
+    },
+    {
+      "accuracy": 0.7994444444444444,
+      "clean_train": 1.0,
+      "kind": "DTH with ImageNet initialization",
+      "receipt": "results/experiments/cifar10dvs_dth_convnext_transfer_v1/convnext_twenty_five/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_convnext_transfer_v1",
+      "trial": "convnext_twenty_five"
+    },
+    {
+      "accuracy": 0.7944444444444444,
+      "clean_train": 1.0,
+      "kind": "DTH with ImageNet initialization",
+      "receipt": "results/experiments/cifar10dvs_dth_spatial_detail_v1/detail64/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_spatial_detail_v1",
+      "trial": "detail64"
+    },
+    {
+      "accuracy": 0.7944444444444444,
+      "clean_train": 1.0,
+      "kind": "DTH with ImageNet initialization",
+      "receipt": "results/experiments/cifar10dvs_dth_fine_resolution_v1/detail96_fine/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_fine_resolution_v1",
+      "trial": "detail96_fine"
+    },
+    {
+      "accuracy": 0.7933333333333333,
+      "clean_train": 1.0,
+      "kind": "DTH with ImageNet initialization",
+      "receipt": "results/experiments/cifar10dvs_dth_refinement_v1/visual_transfer_004/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_refinement_v1",
+      "trial": "visual_transfer_004"
+    },
+    {
+      "accuracy": 0.7922222222222223,
+      "clean_train": 0.9998611111111111,
+      "kind": "DTH with frozen-teacher distillation",
+      "receipt": "results/experiments/cifar10dvs_dth_transfer_distill_v1/transfer_distilled/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_transfer_distill_v1",
+      "trial": "transfer_distilled"
+    },
+    {
+      "accuracy": 0.7888888888888889,
+      "clean_train": 1.0,
+      "kind": "DTH with ImageNet initialization",
+      "receipt": "results/experiments/cifar10dvs_dth_refinement_v1/visual_transfer_008/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_refinement_v1",
+      "trial": "visual_transfer_008"
+    },
+    {
+      "accuracy": 0.7883333333333333,
+      "clean_train": 1.0,
+      "kind": "DTH with ImageNet initialization",
+      "receipt": "results/experiments/cifar10dvs_dth_temporal_context_v1/context8_cumulative/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_temporal_context_v1",
+      "trial": "context8_cumulative"
+    },
+    {
+      "accuracy": 0.7872222222222223,
+      "clean_train": 1.0,
+      "kind": "DTH with ImageNet initialization",
+      "receipt": "results/experiments/cifar10dvs_dth_visual_transfer_v1/transfer_eight/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_visual_transfer_v1",
+      "trial": "transfer_eight"
+    },
+    {
+      "accuracy": 0.7866666666666666,
+      "clean_train": 1.0,
+      "kind": "DTH with frozen-teacher distillation",
+      "receipt": "results/experiments/cifar10dvs_dth_distillation_v1/distill_20/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_distillation_v1",
+      "trial": "distill_20"
+    },
+    {
+      "accuracy": 0.7866666666666666,
+      "clean_train": 1.0,
+      "kind": "DTH with ImageNet initialization",
+      "receipt": "results/experiments/cifar10dvs_dth_refinement_v1/visual_transfer_002/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_refinement_v1",
+      "trial": "visual_transfer_002"
+    },
+    {
+      "accuracy": 0.7861111111111111,
+      "clean_train": 1.0,
+      "kind": "DTH with ImageNet initialization",
+      "receipt": "results/experiments/cifar10dvs_dth_temporal_context_v1/context8_recording/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_temporal_context_v1",
+      "trial": "context8_recording"
+    },
+    {
+      "accuracy": 0.7855555555555556,
+      "clean_train": 1.0,
+      "kind": "teacher",
+      "receipt": "results/experiments/cifar10dvs_dth_distillation_v1/volume_teacher/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_distillation_v1",
+      "trial": "volume_teacher"
+    },
+    {
+      "accuracy": 0.785,
+      "clean_train": 1.0,
+      "kind": "DTH with ImageNet initialization",
+      "receipt": "results/experiments/cifar10dvs_dth_spatial_detail_v1/detail48_fine/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_spatial_detail_v1",
+      "trial": "detail48_fine"
+    },
+    {
+      "accuracy": 0.785,
+      "clean_train": 1.0,
+      "kind": "dth",
+      "receipt": "results/experiments/cifar10dvs_dth_refinement_v1/spiking_scratch_007/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_refinement_v1",
+      "trial": "spiking_scratch_007"
+    },
+    {
+      "accuracy": 0.7827777777777778,
+      "clean_train": 0.9995833333333334,
+      "kind": "DTH with frozen-teacher distillation",
+      "receipt": "results/experiments/cifar10dvs_dth_distillation_v1/distill_40/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_distillation_v1",
+      "trial": "distill_40"
+    },
+    {
+      "accuracy": 0.7811111111111111,
+      "clean_train": 1.0,
+      "kind": "DTH with ImageNet initialization",
+      "receipt": "results/experiments/cifar10dvs_dth_refinement_v1/visual_transfer_006/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_refinement_v1",
+      "trial": "visual_transfer_006"
+    },
+    {
+      "accuracy": 0.7794444444444445,
+      "clean_train": 0.9997222222222222,
+      "kind": "DTH with frozen-teacher distillation",
+      "receipt": "results/experiments/cifar10dvs_dth_distillation_v1/distill_60/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_distillation_v1",
+      "trial": "distill_60"
+    },
+    {
+      "accuracy": 0.7772222222222223,
+      "clean_train": 1.0,
+      "kind": "dth",
+      "receipt": "results/experiments/cifar10dvs_dth_refinement_v1/spiking_scratch_005/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_refinement_v1",
+      "trial": "spiking_scratch_005"
+    },
+    {
+      "accuracy": 0.7761111111111111,
+      "clean_train": 1.0,
+      "kind": "DTH with ImageNet initialization",
+      "receipt": "results/experiments/cifar10dvs_dth_temporal_context_v1/context4_recording/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_temporal_context_v1",
+      "trial": "context4_recording"
+    },
+    {
+      "accuracy": 0.7755555555555556,
+      "clean_train": 1.0,
+      "kind": "DTH with ImageNet initialization",
+      "receipt": "results/experiments/cifar10dvs_dth_visual_transfer_v1/transfer_twenty_four/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_visual_transfer_v1",
+      "trial": "transfer_twenty_four"
+    },
+    {
+      "accuracy": 0.775,
+      "clean_train": 0.9998611111111111,
+      "kind": "dth",
+      "receipt": "results/experiments/cifar10dvs_dth_refinement_v1/spiking_scratch_001/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_refinement_v1",
+      "trial": "spiking_scratch_001"
+    },
+    {
+      "accuracy": 0.7716666666666666,
+      "clean_train": 1.0,
+      "kind": "DTH with ImageNet initialization",
+      "receipt": "results/experiments/cifar10dvs_dth_visual_transfer_v1/transfer_wider_input/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_visual_transfer_v1",
+      "trial": "transfer_wider_input"
+    },
+    {
+      "accuracy": 0.7677777777777778,
+      "clean_train": 1.0,
+      "kind": "dth",
+      "receipt": "results/experiments/cifar10dvs_dth_arch_search_v1/imp_dth_augmented/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_arch_search_v1",
+      "trial": "imp_dth_augmented"
+    },
+    {
+      "accuracy": 0.7672222222222222,
+      "clean_train": 1.0,
+      "kind": "DTH with ImageNet initialization",
+      "receipt": "results/experiments/cifar10dvs_dth_visual_transfer_v1/transfer_four/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_visual_transfer_v1",
+      "trial": "transfer_four"
+    },
+    {
+      "accuracy": 0.7611111111111111,
+      "clean_train": 1.0,
+      "kind": "DTH with ImageNet initialization",
+      "receipt": "results/experiments/cifar10dvs_dth_visual_transfer_v1/transfer_strong_mix/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_visual_transfer_v1",
+      "trial": "transfer_strong_mix"
+    },
+    {
+      "accuracy": 0.76,
+      "clean_train": 0.9995833333333334,
+      "kind": "dth",
+      "receipt": "results/experiments/cifar10dvs_dth_refinement_v1/spiking_scratch_003/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_refinement_v1",
+      "trial": "spiking_scratch_003"
+    },
+    {
+      "accuracy": 0.7594444444444445,
+      "clean_train": 1.0,
+      "kind": "hybrid",
+      "receipt": "results/experiments/cifar10dvs_dth_arch_search_v1/imp_dth_hybrid/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_arch_search_v1",
+      "trial": "imp_dth_hybrid"
+    },
+    {
+      "accuracy": 0.7594444444444445,
+      "clean_train": 1.0,
+      "kind": "dth",
+      "receipt": "results/experiments/cifar10dvs_dth_arch_search_v1/imp_dth_wide/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_arch_search_v1",
+      "trial": "imp_dth_wide"
+    },
+    {
+      "accuracy": 0.7555555555555555,
+      "clean_train": 1.0,
+      "kind": "DTH with teacher-guided mixing",
+      "receipt": "results/experiments/cifar10dvs_dth_cached_saliency_v1/cached_light_pack/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_cached_saliency_v1",
+      "trial": "cached_light_pack"
+    },
+    {
+      "accuracy": 0.755,
+      "clean_train": 1.0,
+      "kind": "dth",
+      "receipt": "results/experiments/cifar10dvs_dth_arch_search_v1/imp_dth_mean_ce/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_arch_search_v1",
+      "trial": "imp_dth_mean_ce"
+    },
+    {
+      "accuracy": 0.7533333333333333,
+      "clean_train": 0.9998611111111111,
+      "kind": "DTH with teacher-guided mixing",
+      "receipt": "results/experiments/cifar10dvs_dth_cached_saliency_v1/cached_late_pack/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_cached_saliency_v1",
+      "trial": "cached_late_pack"
+    },
+    {
+      "accuracy": 0.7533333333333333,
+      "clean_train": 1.0,
+      "kind": "dth",
+      "receipt": "results/experiments/cifar10dvs_dth_arch_search_v1/imp_dth_high_decay/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_arch_search_v1",
+      "trial": "imp_dth_high_decay"
+    },
+    {
+      "accuracy": 0.7533333333333333,
+      "clean_train": 1.0,
+      "kind": "dth",
+      "receipt": "results/experiments/cifar10dvs_dth_arch_search_v1/imp_dth_high_mix/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_arch_search_v1",
+      "trial": "imp_dth_high_mix"
+    },
+    {
+      "accuracy": 0.7533333333333333,
+      "clean_train": 1.0,
+      "kind": "DTH with ImageNet initialization",
+      "receipt": "results/experiments/cifar10dvs_dth_visual_transfer_v1/transfer_tet/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_visual_transfer_v1",
+      "trial": "transfer_tet"
+    },
+    {
+      "accuracy": 0.7527777777777778,
+      "clean_train": 1.0,
+      "kind": "dth",
+      "receipt": "results/experiments/cifar10dvs_dth_arch_search_v1/imp_dth_sharp_surrogate/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_arch_search_v1",
+      "trial": "imp_dth_sharp_surrogate"
+    },
+    {
+      "accuracy": 0.7527777777777778,
+      "clean_train": 1.0,
+      "kind": "linear",
+      "receipt": "results/experiments/cifar10dvs_dth_arch_search_v1/imp_reference/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_arch_search_v1",
+      "trial": "imp_reference"
+    },
+    {
+      "accuracy": 0.7522222222222222,
+      "clean_train": 1.0,
+      "kind": "dth",
+      "receipt": "results/experiments/cifar10dvs_dth_arch_search_v1/imp_dth_sqrt/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_arch_search_v1",
+      "trial": "imp_dth_sqrt"
+    },
+    {
+      "accuracy": 0.75,
+      "clean_train": 1.0,
+      "kind": "dth",
+      "receipt": "results/experiments/cifar10dvs_dth_arch_search_v1/imp_dth_adamw/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_arch_search_v1",
+      "trial": "imp_dth_adamw"
+    },
+    {
+      "accuracy": 0.7483333333333333,
+      "clean_train": 1.0,
+      "kind": "DTH with teacher-guided mixing",
+      "receipt": "results/experiments/cifar10dvs_dth_cached_saliency_v1/cached_no_pack/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_cached_saliency_v1",
+      "trial": "cached_no_pack"
+    },
+    {
+      "accuracy": 0.7472222222222222,
+      "clean_train": 1.0,
+      "kind": "DTH with teacher-guided mixing",
+      "receipt": "results/experiments/cifar10dvs_dth_cached_saliency_v1/cached_quick_membrane/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_cached_saliency_v1",
+      "trial": "cached_quick_membrane"
+    },
+    {
+      "accuracy": 0.7438888888888889,
+      "clean_train": 1.0,
+      "kind": "DTH with ImageNet initialization",
+      "receipt": "results/experiments/cifar10dvs_dth_visual_transfer_v1/transfer_gentle/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_visual_transfer_v1",
+      "trial": "transfer_gentle"
+    },
+    {
+      "accuracy": 0.7427777777777778,
+      "clean_train": 1.0,
+      "kind": "dth",
+      "receipt": "results/experiments/cifar10dvs_dth_arch_search_v1/imp_dth_high_dropout/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_arch_search_v1",
+      "trial": "imp_dth_high_dropout"
+    },
+    {
+      "accuracy": 0.735,
+      "clean_train": 1.0,
+      "kind": "dth",
+      "receipt": "results/experiments/cifar10dvs_dth_arch_search_v1/imp_dth/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_arch_search_v1",
+      "trial": "imp_dth"
+    },
+    {
+      "accuracy": 0.73,
+      "clean_train": 0.9993055555555556,
+      "kind": "dth",
+      "receipt": "results/experiments/cifar10dvs_dth_visual_transfer_v1/scratch_twenty_four/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_visual_transfer_v1",
+      "trial": "scratch_twenty_four"
+    },
+    {
+      "accuracy": 0.7288888888888889,
+      "clean_train": 0.9998611111111111,
+      "kind": "dth",
+      "receipt": "results/experiments/cifar10dvs_dth_visual_transfer_v1/scratch_four/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_visual_transfer_v1",
+      "trial": "scratch_four"
+    },
+    {
+      "accuracy": 0.6483333333333333,
+      "clean_train": 0.9569444444444445,
+      "kind": "ImageNet frozen features, dth",
+      "receipt": "results/experiments/cifar10dvs_dth_frozen_features_v1/frozen_dth_high_mix/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_frozen_features_v1",
+      "trial": "frozen_dth_high_mix"
+    },
+    {
+      "accuracy": 0.6466666666666666,
+      "clean_train": 0.8475,
+      "kind": "ImageNet frozen features, dth",
+      "receipt": "results/experiments/cifar10dvs_dth_frozen_features_v1/frozen_dth_high_dropout/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_frozen_features_v1",
+      "trial": "frozen_dth_high_dropout"
+    },
+    {
+      "accuracy": 0.64,
+      "clean_train": 0.9576388888888889,
+      "kind": "ImageNet frozen features, dth",
+      "receipt": "results/experiments/cifar10dvs_dth_frozen_features_v1/frozen_dth/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_frozen_features_v1",
+      "trial": "frozen_dth"
+    },
+    {
+      "accuracy": 0.6233333333333333,
+      "clean_train": 0.8483333333333334,
+      "kind": "ImageNet frozen features, dth",
+      "receipt": "results/experiments/cifar10dvs_dth_frozen_features_v1/frozen_dth_bare/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_frozen_features_v1",
+      "trial": "frozen_dth_bare"
+    },
+    {
+      "accuracy": 0.6227777777777778,
+      "clean_train": 0.6856944444444445,
+      "kind": "ImageNet frozen features, linear",
+      "receipt": "results/experiments/cifar10dvs_dth_frozen_features_v1/frozen_linear/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_frozen_features_v1",
+      "trial": "frozen_linear"
+    },
+    {
+      "accuracy": 0.5422222222222223,
+      "clean_train": 0.64375,
+      "kind": "DTH with ImageNet initialization",
+      "receipt": "results/experiments/cifar10dvs_dth_visual_transfer_v1/transfer_frozen/CIFAR10DVS/seed_36007/RESULT.json",
+      "study": "cifar10dvs_dth_visual_transfer_v1",
+      "trial": "transfer_frozen"
+    }
+  ],
+  "test_evaluated": false
+}

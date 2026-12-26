@@ -1,0 +1,54 @@
+{
+  "confirmations": [
+    {
+      "above_target": false,
+      "seeds": [
+        37003,
+        38011,
+        39019
+      ],
+      "trial": "context8_cumulative",
+      "validation_accuracy": 0.7862962962962963,
+      "validation_correct": 4246,
+      "validation_count": 5400
+    },
+    {
+      "above_target": false,
+      "seeds": [
+        37003,
+        38011,
+        39019
+      ],
+      "trial": "context8_recording",
+      "validation_accuracy": 0.7914814814814815,
+      "validation_correct": 4274,
+      "validation_count": 5400
+    }
+  ],
+  "cutoff": "2026-12-26T07:00:00+03:30",
+  "screens": [
+    {
+      "clean_train_accuracy": 1.0,
+      "head": "dth",
+      "trial": "context8_cumulative",
+      "validation_accuracy": 0.7883333333333333,
+      "validation_ce": 0.7341259765625
+    },
+    {
+      "clean_train_accuracy": 1.0,
+      "head": "dth",
+      "trial": "context8_recording",
+      "validation_accuracy": 0.7861111111111111,
+      "validation_ce": 0.7249039035373264
+    },
+    {
+      "clean_train_accuracy": 1.0,
+      "head": "dth",
+      "trial": "context4_recording",
+      "validation_accuracy": 0.7761111111111111,
+      "validation_ce": 0.7866986762152778
+    }
+  ],
+  "study": "cifar10dvs_dth_temporal_context_v1",
+  "test_evaluated": false
+}

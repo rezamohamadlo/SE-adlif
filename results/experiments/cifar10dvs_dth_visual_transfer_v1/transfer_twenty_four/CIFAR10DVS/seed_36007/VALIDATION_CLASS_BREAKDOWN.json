@@ -1,0 +1,222 @@
+{
+  "cache_sha256": "bbb7e5cffbbe621633a02ab1472d4cb849abbb50ac4b8ba1935bebb2118310e7",
+  "checkpoint_accuracy_agrees": true,
+  "checkpoint_sha256": "fda4bf46f7d70399cfe173acad547fa3a590b6d51f7c447b154cadece6bacca1",
+  "class_order": {
+    "0": "airplane",
+    "1": "automobile",
+    "2": "bird",
+    "3": "cat",
+    "4": "deer",
+    "5": "dog",
+    "6": "frog",
+    "7": "horse",
+    "8": "ship",
+    "9": "truck"
+  },
+  "classes": [
+    {
+      "correct": 138,
+      "label": 0,
+      "most_confused_with": "ship",
+      "name": "airplane",
+      "total": 180
+    },
+    {
+      "correct": 169,
+      "label": 1,
+      "most_confused_with": "airplane",
+      "name": "automobile",
+      "total": 180
+    },
+    {
+      "correct": 118,
+      "label": 2,
+      "most_confused_with": "deer",
+      "name": "bird",
+      "total": 180
+    },
+    {
+      "correct": 94,
+      "label": 3,
+      "most_confused_with": "dog",
+      "name": "cat",
+      "total": 180
+    },
+    {
+      "correct": 131,
+      "label": 4,
+      "most_confused_with": "horse",
+      "name": "deer",
+      "total": 180
+    },
+    {
+      "correct": 128,
+      "label": 5,
+      "most_confused_with": "cat",
+      "name": "dog",
+      "total": 180
+    },
+    {
+      "correct": 150,
+      "label": 6,
+      "most_confused_with": "bird",
+      "name": "frog",
+      "total": 180
+    },
+    {
+      "correct": 149,
+      "label": 7,
+      "most_confused_with": "cat",
+      "name": "horse",
+      "total": 180
+    },
+    {
+      "correct": 162,
+      "label": 8,
+      "most_confused_with": "airplane",
+      "name": "ship",
+      "total": 180
+    },
+    {
+      "correct": 157,
+      "label": 9,
+      "most_confused_with": "automobile",
+      "name": "truck",
+      "total": 180
+    }
+  ],
+  "completed_utc": "2026-12-24T16:48:39.814118+00:00",
+  "confusion_true_by_predicted": [
+    [
+      138,
+      2,
+      4,
+      3,
+      4,
+      2,
+      0,
+      3,
+      16,
+      8
+    ],
+    [
+      4,
+      169,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      2,
+      3
+    ],
+    [
+      10,
+      0,
+      118,
+      12,
+      13,
+      8,
+      9,
+      5,
+      5,
+      0
+    ],
+    [
+      4,
+      1,
+      10,
+      94,
+      8,
+      31,
+      16,
+      8,
+      6,
+      2
+    ],
+    [
+      11,
+      0,
+      6,
+      5,
+      131,
+      4,
+      5,
+      13,
+      2,
+      3
+    ],
+    [
+      1,
+      0,
+      6,
+      20,
+      10,
+      128,
+      4,
+      10,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      7,
+      6,
+      7,
+      5,
+      150,
+      1,
+      4,
+      0
+    ],
+    [
+      6,
+      0,
+      4,
+      7,
+      6,
+      7,
+      0,
+      149,
+      0,
+      1
+    ],
+    [
+      6,
+      2,
+      5,
+      1,
+      0,
+      0,
+      2,
+      0,
+      162,
+      2
+    ],
+    [
+      5,
+      8,
+      0,
+      3,
+      1,
+      0,
+      1,
+      1,
+      4,
+      157
+    ]
+  ],
+  "correct": 1396,
+  "receipt": "results/experiments/cifar10dvs_dth_visual_transfer_v1/transfer_twenty_four/CIFAR10DVS/seed_36007/RESULT.json",
+  "receipt_sha256": "7981d08ff5787b301a96f9a5a2db19db77c0cf8f2b74e604790f9e96036181c9",
+  "saved_correct": 1396,
+  "seed": 36007,
+  "split": "validation",
+  "started_utc": "2026-12-24T16:48:38.086519+00:00",
+  "test_evaluated": false,
+  "total": 1800,
+  "trial": "transfer_twenty_four"
+}

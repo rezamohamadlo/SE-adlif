@@ -1,0 +1,38 @@
+version: cifar10dvs_dth_arch_search_v1
+cutoff: '2026-12-26T07:00:00+03:30'
+screen_seed: 36007
+confirmation_seeds: [37003, 38011, 39019]
+minimum_mean_validation: 0.85
+defaults:
+  frames: 8
+  cache: equal_events
+  stages: [[64], [128], [256, 256], [512, 512], [512, 512]]
+  head: linear
+  encoding: raw
+  initial: 0.5
+  slope: 1.0
+  dropout: 0.1
+  optimizer: sgd
+  lr: 0.1
+  momentum: 0.9
+  weight_decay: 0.0005
+  warmup: 0
+  smoothing: 0.01
+  tet: true
+  event_mix: 0.0
+  geometry: false
+  batch_size: 32
+  epochs: 200
+trials:
+  imp_reference: {}
+  imp_dth: {head: dth}
+  imp_dth_augmented: {head: dth, event_mix: 0.5, geometry: true}
+  imp_dth_adamw: {head: dth, encoding: log, optimizer: adamw, lr: 0.001, weight_decay: 0.02, warmup: 5, event_mix: 0.5, geometry: true}
+  imp_dth_hybrid: {head: hybrid, encoding: log, optimizer: adamw, lr: 0.001, weight_decay: 0.02, warmup: 5, event_mix: 0.5, geometry: true}
+  imp_dth_wide: {head: dth, stages: [[64], [128], [256, 256], [512, 512]], encoding: log, optimizer: adamw, lr: 0.001, weight_decay: 0.02, warmup: 5, event_mix: 0.5, geometry: true}
+  imp_dth_sqrt: {head: dth, encoding: sqrt, optimizer: adamw, lr: 0.001, weight_decay: 0.02, warmup: 5, event_mix: 0.5, geometry: true}
+  imp_dth_mean_ce: {head: dth, encoding: log, optimizer: adamw, lr: 0.001, weight_decay: 0.02, warmup: 5, event_mix: 0.5, geometry: true, tet: false}
+  imp_dth_high_mix: {head: dth, encoding: log, optimizer: adamw, lr: 0.001, weight_decay: 0.02, warmup: 5, event_mix: 0.8, geometry: true}
+  imp_dth_high_decay: {head: dth, encoding: log, optimizer: adamw, lr: 0.001, weight_decay: 0.08, warmup: 5, event_mix: 0.5, geometry: true}
+  imp_dth_high_dropout: {head: dth, encoding: log, optimizer: adamw, lr: 0.001, weight_decay: 0.02, warmup: 5, event_mix: 0.5, geometry: true, dropout: 0.3}
+  imp_dth_sharp_surrogate: {head: dth, encoding: log, optimizer: adamw, lr: 0.001, weight_decay: 0.02, warmup: 5, event_mix: 0.5, geometry: true, slope: 2.0}

@@ -1,0 +1,6 @@
+{
+  "change": "Expose ResNet child modules to the existing parameter grouping function. The teacher has no temporal gains and keeps ordinary dimensional decay groups.",
+  "original_failure": "TypeError: 'ResNet' object is not iterable",
+  "script": "scripts/cifar10dvs_dth_arch_search/distill_resume.py",
+  "sha256": "a3cd22c2c427e2a90a767782b83bcb0261ab26f30f79d75221c1b8f0a5fb6f1c"
+}

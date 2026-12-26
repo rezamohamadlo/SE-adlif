@@ -1,0 +1,36 @@
+{
+  "confirmations": [],
+  "cutoff": "2026-12-26T07:00:00+03:30",
+  "screens": [
+    {
+      "clean_train_accuracy": 1.0,
+      "head": "dth",
+      "trial": "cached_light_pack",
+      "validation_accuracy": 0.7555555555555555,
+      "validation_ce": 0.814061754014757
+    },
+    {
+      "clean_train_accuracy": 0.9998611111111111,
+      "head": "dth",
+      "trial": "cached_late_pack",
+      "validation_accuracy": 0.7533333333333333,
+      "validation_ce": 0.7995570882161458
+    },
+    {
+      "clean_train_accuracy": 1.0,
+      "head": "dth",
+      "trial": "cached_no_pack",
+      "validation_accuracy": 0.7483333333333333,
+      "validation_ce": 0.8737241617838541
+    },
+    {
+      "clean_train_accuracy": 1.0,
+      "head": "dth",
+      "trial": "cached_quick_membrane",
+      "validation_accuracy": 0.7472222222222222,
+      "validation_ce": 0.8311015489366319
+    }
+  ],
+  "study": "cifar10dvs_dth_cached_saliency_v1",
+  "test_evaluated": false
+}

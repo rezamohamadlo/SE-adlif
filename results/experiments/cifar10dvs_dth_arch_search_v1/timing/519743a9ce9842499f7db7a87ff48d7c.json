@@ -1,0 +1,36 @@
+{
+  "attempt": "519743a9ce9842499f7db7a87ff48d7c",
+  "cutoff": "2026-12-26T07:00:00+03:30",
+  "dataset": "CIFAR10DVS",
+  "elapsed_seconds": 67700.377183,
+  "end_time_precision": "second",
+  "ended_utc": "2026-12-25T08:49:46+00:00",
+  "error": "NativeCudaException",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "host": "Pc-1139",
+  "phase": "queue",
+  "seeds": [
+    36007,
+    37003,
+    38011,
+    39019
+  ],
+  "source_sha256": "fec007c11f63839769b6103b10712fbcbeb819064a31718b2f97000c77a7e06c",
+  "started_utc": "2026-12-24T14:01:25.622817+00:00",
+  "status": "failed",
+  "study": "cifar10dvs_dth_arch_search_v1",
+  "trials": [
+    "imp_reference",
+    "imp_dth",
+    "imp_dth_augmented",
+    "imp_dth_adamw",
+    "imp_dth_hybrid",
+    "imp_dth_wide",
+    "imp_dth_sqrt",
+    "imp_dth_mean_ce",
+    "imp_dth_high_mix",
+    "imp_dth_high_decay",
+    "imp_dth_high_dropout",
+    "imp_dth_sharp_surrogate"
+  ]
+}

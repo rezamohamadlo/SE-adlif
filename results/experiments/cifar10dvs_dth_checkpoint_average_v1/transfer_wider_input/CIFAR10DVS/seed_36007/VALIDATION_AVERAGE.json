@@ -1,0 +1,51 @@
+{
+  "cache_sha256": "afa778c521ab4c1be8112ea3277aac862b59180b7dd77b6dc7ca47c1f912df79",
+  "checkpoint_evidence": {
+    "last": {
+      "path": "results/experiments/cifar10dvs_dth_visual_transfer_v1/transfer_wider_input/CIFAR10DVS/seed_36007/ckpt/last.ckpt",
+      "sha256": "74797ca680c0debfa82dde7b0ab738831a0db4f048937b738c57d0dcc56e03b2"
+    },
+    "selected": {
+      "path": "results/experiments/cifar10dvs_dth_visual_transfer_v1/transfer_wider_input/CIFAR10DVS/seed_36007/ckpt/best-epoch-110.ckpt",
+      "sha256": "2dfb4584ea40f73841db1dd5103ac6681cf891774aa0231f0cf3b2c896218919"
+    }
+  },
+  "rows": [
+    {
+      "final_fraction": 0.0,
+      "validation_accuracy": 0.7716666666666666,
+      "validation_ce": 0.802029554578993,
+      "validation_correct": 1389
+    },
+    {
+      "final_fraction": 0.25,
+      "validation_accuracy": 0.7755555555555556,
+      "validation_ce": 0.7826359727647569,
+      "validation_correct": 1396
+    },
+    {
+      "final_fraction": 0.5,
+      "validation_accuracy": 0.77,
+      "validation_ce": 0.77810546875,
+      "validation_correct": 1386
+    },
+    {
+      "final_fraction": 0.75,
+      "validation_accuracy": 0.7722222222222223,
+      "validation_ce": 0.7800472005208333,
+      "validation_correct": 1390
+    },
+    {
+      "final_fraction": 1.0,
+      "validation_accuracy": 0.7644444444444445,
+      "validation_ce": 0.7879346381293403,
+      "validation_correct": 1376
+    }
+  ],
+  "seed": 36007,
+  "source_sha256": "0a7c4c593913c15fbacd6ae0e63d2e7bb07de2312af9f082ad65b15802bf2431",
+  "split_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+  "test_evaluated": false,
+  "trial": "transfer_wider_input",
+  "validation_count": 1800
+}

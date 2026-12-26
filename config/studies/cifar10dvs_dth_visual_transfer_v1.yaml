@@ -1,0 +1,35 @@
+version: cifar10dvs_dth_visual_transfer_v1
+cutoff: '2026-12-26T07:00:00+03:30'
+weights: data/CIFAR10DVS/reference_weights/resnet18-f37072fd.pth
+weights_sha256: f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec
+fixed_twenty_cache_sha256: bbb7e5cffbbe621633a02ab1472d4cb849abbb50ac4b8ba1935bebb2118310e7
+defaults:
+  head: dth
+  frames: 8
+  cache: equal_events
+  temporal_groups: 4
+  spatial_size: 96
+  dropout: 0.2
+  optimizer: adamw
+  lr: 0.0003
+  weight_decay: 0.015
+  warmup: 5
+  tet: false
+  smoothing: 0.05
+  event_mix: 0.35
+  geometry: true
+  batch_size: 32
+  epochs: 160
+  pretrained: true
+  freeze_encoder: false
+trials:
+  transfer_four: {}
+  scratch_four: {pretrained: false}
+  transfer_twenty_four: {cache: fixed_twenty, frames: 20}
+  scratch_twenty_four: {cache: fixed_twenty, frames: 20, pretrained: false}
+  transfer_eight: {temporal_groups: 8}
+  transfer_frozen: {freeze_encoder: true, lr: 0.001}
+  transfer_tet: {tet: true}
+  transfer_gentle: {lr: 0.00015, event_mix: 0.15}
+  transfer_wider_input: {spatial_size: 128, batch_size: 24}
+  transfer_strong_mix: {event_mix: 0.65}

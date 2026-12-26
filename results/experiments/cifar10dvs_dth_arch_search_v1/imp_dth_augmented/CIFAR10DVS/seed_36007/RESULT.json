@@ -1,0 +1,117 @@
+{
+  "best_checkpoint": "results/experiments/cifar10dvs_dth_arch_search_v1/imp_dth_augmented/CIFAR10DVS/seed_36007/ckpt/best-epoch-186.ckpt",
+  "best_checkpoint_sha256": "e31b58ff9115df5ca90d839f4f5856f31bba424686e02825ba84506c4dc15415",
+  "clean_train_accuracy": 1.0,
+  "completed_epochs": 200,
+  "config": {
+    "cache_sha256": "afa778c521ab4c1be8112ea3277aac862b59180b7dd77b6dc7ca47c1f912df79",
+    "dth": [
+      {
+        "alpha": 5.0,
+        "c": 0.4,
+        "cell": "dth_se_adlif",
+        "dt": 1.0,
+        "input_size": 2304,
+        "n_neurons": 360,
+        "q": 120,
+        "rho_fast": 0.9,
+        "rho_slow": 0.99,
+        "target_rate": 0.05,
+        "tau_u_range": [
+          5,
+          25
+        ],
+        "tau_w_range": [
+          60,
+          300
+        ],
+        "theta_max": 1.5,
+        "theta_min": 0.5
+      },
+      {
+        "alpha": 5.0,
+        "c": 0.4,
+        "cell": "dth_se_adlif",
+        "dt": 1.0,
+        "input_size": 360,
+        "n_neurons": 360,
+        "q": 120,
+        "rho_fast": 0.9,
+        "rho_slow": 0.99,
+        "target_rate": 0.05,
+        "tau_u_range": [
+          5,
+          25
+        ],
+        "tau_w_range": [
+          60,
+          300
+        ],
+        "theta_max": 1.5,
+        "theta_min": 0.5
+      }
+    ],
+    "dtype": "bfloat16_autocast_float32_dth",
+    "initial_weights": "fresh",
+    "manifest_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+    "model": "dth",
+    "paper_baseline": {
+      "dataset": "CIFAR10DVS",
+      "file": "config/paper_baseline.yaml",
+      "version": "paper_classification_v1"
+    },
+    "recipe": {
+      "batch_size": 32,
+      "cache": "equal_events",
+      "dropout": 0.1,
+      "encoding": "raw",
+      "epochs": 200,
+      "event_mix": 0.5,
+      "frames": 8,
+      "geometry": true,
+      "head": "dth",
+      "initial": 0.5,
+      "lr": 0.1,
+      "momentum": 0.9,
+      "optimizer": "sgd",
+      "slope": 1.0,
+      "smoothing": 0.01,
+      "stages": [
+        [
+          64
+        ],
+        [
+          128
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "tet": true,
+      "warmup": 0,
+      "weight_decay": 0.0005
+    },
+    "seed": 36007,
+    "source_sha256": "fec007c11f63839769b6103b10712fbcbeb819064a31718b2f97000c77a7e06c",
+    "split_seed": 42,
+    "study": "cifar10dvs_dth_arch_search_v1",
+    "test_evaluated": false,
+    "trial": "imp_dth_augmented"
+  },
+  "gap_pp": 23.22222222222222,
+  "metrics_sha256": "016533e26bb8c59fd7f1f5dd1e152664e1be932a52cd5f7bd15dc2ad7d22d15d",
+  "selected_epoch": 186,
+  "status": "complete",
+  "validation_accuracy": 0.7677777777777778,
+  "validation_ce": 0.77198974609375,
+  "validation_correct": 1382
+}

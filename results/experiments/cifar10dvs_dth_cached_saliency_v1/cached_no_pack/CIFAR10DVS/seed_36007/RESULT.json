@@ -1,0 +1,99 @@
+{
+  "best_checkpoint": "results/experiments/cifar10dvs_dth_cached_saliency_v1/cached_no_pack/CIFAR10DVS/seed_36007/ckpt/best-epoch-200.ckpt",
+  "best_checkpoint_sha256": "73c985a4dbf7537ed6583f159988b72f54f8a9ef70c166d051a281e89f29fafc",
+  "clean_train_accuracy": 1.0,
+  "completed_epochs": 200,
+  "config": {
+    "cache_sha256": "bbb7e5cffbbe621633a02ab1472d4cb849abbb50ac4b8ba1935bebb2118310e7",
+    "dth": [
+      {
+        "alpha": 5.0,
+        "c": 0.4,
+        "cell": "dth_se_adlif",
+        "dt": 1.0,
+        "input_size": 2304,
+        "n_neurons": 360,
+        "q": 120,
+        "rho_fast": 0.9,
+        "rho_slow": 0.99,
+        "target_rate": 0.05,
+        "tau_u_range": [
+          5.0,
+          25.0
+        ],
+        "tau_w_range": [
+          60,
+          300
+        ],
+        "theta_max": 1.5,
+        "theta_min": 0.5
+      },
+      {
+        "alpha": 5.0,
+        "c": 0.4,
+        "cell": "dth_se_adlif",
+        "dt": 1.0,
+        "input_size": 360,
+        "n_neurons": 360,
+        "q": 120,
+        "rho_fast": 0.9,
+        "rho_slow": 0.99,
+        "target_rate": 0.05,
+        "tau_u_range": [
+          5.0,
+          25.0
+        ],
+        "tau_w_range": [
+          60,
+          300
+        ],
+        "theta_max": 1.5,
+        "theta_min": 0.5
+      }
+    ],
+    "dtype": "bfloat16_autocast_float32_dth",
+    "initial_weights": "fresh",
+    "manifest_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+    "model": "dth",
+    "paper_baseline": {
+      "dataset": "CIFAR10DVS",
+      "file": "config/paper_baseline.yaml",
+      "version": "paper_classification_v1"
+    },
+    "recipe": {
+      "batch_size": 32,
+      "cache": "fixed_twenty",
+      "epochs": 200,
+      "event_mix": 0.5,
+      "frames": 20,
+      "head": "dth",
+      "lr": 0.001,
+      "optimizer": "adamw",
+      "pack_probability": 0.0,
+      "pack_warmup": 0,
+      "relevance_sha256": "6e79d843dd7dc309f52225037e48876f0ba0596b72b3ed1559a57013dc35fb5d",
+      "teacher": {
+        "checkpoint": "results/experiments/cifar10dvs_dth_followup_v1/twenty_bins/DTH_SE_adLIF/CIFAR10DVS/seed_35023/stages/300/best.ckpt",
+        "sha256": "dde1d0f4627d77cf1a0b35475cd87f9186ebc8629399f0a95a4bd6bcc9c5e142",
+        "trial": "twenty_bins"
+      },
+      "teacher_weight": 0.0,
+      "time_scale": 1.0,
+      "warmup": 4,
+      "weight_decay": 0.015
+    },
+    "seed": 36007,
+    "source_sha256": "7259e23fd5ac2d5f5e7e0243eeac4acce367b53e71b8cc2c364f152e07b9dbe8",
+    "split_seed": 42,
+    "study": "cifar10dvs_dth_cached_saliency_v1",
+    "test_evaluated": false,
+    "trial": "cached_no_pack"
+  },
+  "gap_pp": 25.16666666666667,
+  "metrics_sha256": "efa945d134b07a8c64e48b2e6b9c15c8bd97704db40e2854596785344af46de7",
+  "selected_epoch": 200,
+  "status": "complete",
+  "validation_accuracy": 0.7483333333333333,
+  "validation_ce": 0.8737241617838541,
+  "validation_correct": 1347
+}

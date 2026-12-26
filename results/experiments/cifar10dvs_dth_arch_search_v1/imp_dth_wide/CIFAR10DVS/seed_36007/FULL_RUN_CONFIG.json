@@ -1,0 +1,100 @@
+{
+  "cache_sha256": "afa778c521ab4c1be8112ea3277aac862b59180b7dd77b6dc7ca47c1f912df79",
+  "dth": [
+    {
+      "alpha": 5.0,
+      "c": 0.4,
+      "cell": "dth_se_adlif",
+      "dt": 1.0,
+      "input_size": 2304,
+      "n_neurons": 360,
+      "q": 120,
+      "rho_fast": 0.9,
+      "rho_slow": 0.99,
+      "target_rate": 0.05,
+      "tau_u_range": [
+        5,
+        25
+      ],
+      "tau_w_range": [
+        60,
+        300
+      ],
+      "theta_max": 1.5,
+      "theta_min": 0.5
+    },
+    {
+      "alpha": 5.0,
+      "c": 0.4,
+      "cell": "dth_se_adlif",
+      "dt": 1.0,
+      "input_size": 360,
+      "n_neurons": 360,
+      "q": 120,
+      "rho_fast": 0.9,
+      "rho_slow": 0.99,
+      "target_rate": 0.05,
+      "tau_u_range": [
+        5,
+        25
+      ],
+      "tau_w_range": [
+        60,
+        300
+      ],
+      "theta_max": 1.5,
+      "theta_min": 0.5
+    }
+  ],
+  "dtype": "bfloat16_autocast_float32_dth",
+  "initial_weights": "fresh",
+  "manifest_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+  "model": "dth",
+  "paper_baseline": {
+    "dataset": "CIFAR10DVS",
+    "file": "config/paper_baseline.yaml",
+    "version": "paper_classification_v1"
+  },
+  "recipe": {
+    "batch_size": 32,
+    "cache": "equal_events",
+    "dropout": 0.1,
+    "encoding": "log",
+    "epochs": 200,
+    "event_mix": 0.5,
+    "frames": 8,
+    "geometry": true,
+    "head": "dth",
+    "initial": 0.5,
+    "lr": 0.001,
+    "momentum": 0.9,
+    "optimizer": "adamw",
+    "slope": 1.0,
+    "smoothing": 0.01,
+    "stages": [
+      [
+        64
+      ],
+      [
+        128
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        512,
+        512
+      ]
+    ],
+    "tet": true,
+    "warmup": 5,
+    "weight_decay": 0.02
+  },
+  "seed": 36007,
+  "source_sha256": "fec007c11f63839769b6103b10712fbcbeb819064a31718b2f97000c77a7e06c",
+  "split_seed": 42,
+  "study": "cifar10dvs_dth_arch_search_v1",
+  "test_evaluated": false,
+  "trial": "imp_dth_wide"
+}

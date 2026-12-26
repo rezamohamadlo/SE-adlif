@@ -1,0 +1,27 @@
+{
+  "initialization": "ImageNet-1K ResNet-18 with recurrent DTH readout",
+  "members": [
+    {
+      "checkpoint": "results/experiments/cifar10dvs_dth_visual_transfer_v1/transfer_eight/CIFAR10DVS/seed_37003/ckpt/best-epoch-160.ckpt",
+      "receipt": "results/experiments/cifar10dvs_dth_visual_transfer_v1/transfer_eight/CIFAR10DVS/seed_37003/RESULT.json",
+      "seed": 37003,
+      "sha256": "921888ac851858f54b7183ffe725b8b5de637cdf6014a8ca25e4e7010bdbd4f5",
+      "validation_correct": 1422
+    },
+    {
+      "checkpoint": "results/experiments/cifar10dvs_dth_visual_transfer_v1/transfer_eight/CIFAR10DVS/seed_38011/ckpt/best-epoch-112.ckpt",
+      "receipt": "results/experiments/cifar10dvs_dth_visual_transfer_v1/transfer_eight/CIFAR10DVS/seed_38011/RESULT.json",
+      "seed": 38011,
+      "sha256": "63ea450c3690ad792f322fa1858faf07d713eaef2a436b88630ba12cd01a693f",
+      "validation_correct": 1404
+    },
+    {
+      "checkpoint": "results/experiments/cifar10dvs_dth_visual_transfer_v1/transfer_eight/CIFAR10DVS/seed_39019/ckpt/best-epoch-140.ckpt",
+      "receipt": "results/experiments/cifar10dvs_dth_visual_transfer_v1/transfer_eight/CIFAR10DVS/seed_39019/RESULT.json",
+      "seed": 39019,
+      "sha256": "a7859ac979b8c6c1c65b5cad77b703e6293a5b4caf8f2ea1ff442f6248a2bfa2",
+      "validation_correct": 1443
+    }
+  ],
+  "rule": "equal mean of each member\u2019s temporal mean logits"
+}

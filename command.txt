@@ -1,12 +1,8 @@
-# DTH one-seed follow-up | run the matching section from each project root
-# Append --check-only to a training line for preflight.
+# CIFAR10-DVS ConvNeXt pilot | run the matching command from each project root.
+# Append --check-only to verify prerequisites before launching.
 
-# PC1 - 10-bin control
-.\.venv\Scripts\python.exe -m scripts.run_cifar10dvs_dth_followup --pc 1
+# PC1 - SE-adLIF, DTH and LT-DTH
+.\.venv\Scripts\python.exe -m scripts.cifar10dvs_dth_arch_search.seven_model_pilot --pc 1
 
-# PC2 - build the 20-bin cache once, then run the 20-bin trial
-.\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_dth_followup --prepare-data
-.\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_dth_followup --pc 2
-
-# PC3 - 10-bin label smoothing
-.\.ven\Scripts\python.exe -m scripts.run_cifar10dvs_dth_followup --pc 3
+# PC2 - MT, MT-TC, AMT and SA-MT
+.\.ven\Scripts\python.exe -m scripts.cifar10dvs_dth_arch_search.seven_model_pilot --pc 2

@@ -1,0 +1,79 @@
+{
+  "cache_sha256": "e694127de965401715112af82cc08084d0447dbf7e63b5a1548b6d17c9868c58",
+  "dth": [
+    {
+      "alpha": 5.0,
+      "c": 0.4,
+      "cell": "dth_se_adlif",
+      "dt": 1.0,
+      "input_size": 2304,
+      "n_neurons": 360,
+      "q": 120,
+      "rho_fast": 0.9,
+      "rho_slow": 0.99,
+      "target_rate": 0.05,
+      "tau_u_range": [
+        5,
+        25
+      ],
+      "tau_w_range": [
+        60,
+        300
+      ],
+      "theta_max": 1.5,
+      "theta_min": 0.5
+    },
+    {
+      "alpha": 5.0,
+      "c": 0.4,
+      "cell": "dth_se_adlif",
+      "dt": 1.0,
+      "input_size": 360,
+      "n_neurons": 360,
+      "q": 120,
+      "rho_fast": 0.9,
+      "rho_slow": 0.99,
+      "target_rate": 0.05,
+      "tau_u_range": [
+        5,
+        25
+      ],
+      "tau_w_range": [
+        60,
+        300
+      ],
+      "theta_max": 1.5,
+      "theta_min": 0.5
+    }
+  ],
+  "dtype": "bfloat16_autocast_float32_dth",
+  "initial_weights": "fresh",
+  "manifest_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+  "model": "dth",
+  "paper_baseline": {
+    "dataset": "CIFAR10DVS",
+    "file": "config/paper_baseline.yaml",
+    "version": "paper_classification_v1"
+  },
+  "recipe": {
+    "backbone_sha256": "983f1562536e84ff750a1576fb08e54de751dbf2e17c0d8a4a13704341fdcd3d",
+    "batch_size": 128,
+    "dropout": 0.45,
+    "epochs": 110,
+    "feature_mix": 0.4,
+    "frozen_backbone": true,
+    "head": "dth",
+    "lr": 0.002,
+    "optimizer": "adamw",
+    "pretrained": true,
+    "smoothing": 0.02,
+    "warmup": 5,
+    "weight_decay": 0.025
+  },
+  "seed": 37003,
+  "source_sha256": "40bb72d75bfd1787e3cba931d9a4fcde10bc342cdbb3b4fb65a324c11e7b5a9a",
+  "split_seed": 42,
+  "study": "cifar10dvs_dth_frozen_features_v1",
+  "test_evaluated": false,
+  "trial": "frozen_dth_high_dropout"
+}

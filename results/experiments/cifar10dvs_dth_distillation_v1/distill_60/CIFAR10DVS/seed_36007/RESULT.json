@@ -1,0 +1,125 @@
+{
+  "best_checkpoint": "results/experiments/cifar10dvs_dth_distillation_v1/distill_60/CIFAR10DVS/seed_36007/ckpt/best-epoch-184.ckpt",
+  "best_checkpoint_sha256": "fca4d24c54ac6d0aac1f8f918fa2ba60d83a50b7133e602586d754513933b90b",
+  "clean_train_accuracy": 0.9997222222222222,
+  "completed_epochs": 200,
+  "config": {
+    "cache_sha256": "afa778c521ab4c1be8112ea3277aac862b59180b7dd77b6dc7ca47c1f912df79",
+    "dth": [
+      {
+        "alpha": 5.0,
+        "c": 0.4,
+        "cell": "dth_se_adlif",
+        "dt": 1.0,
+        "input_size": 2304,
+        "n_neurons": 360,
+        "q": 120,
+        "rho_fast": 0.9,
+        "rho_slow": 0.99,
+        "target_rate": 0.05,
+        "tau_u_range": [
+          5,
+          25
+        ],
+        "tau_w_range": [
+          60,
+          300
+        ],
+        "theta_max": 1.5,
+        "theta_min": 0.5
+      },
+      {
+        "alpha": 5.0,
+        "c": 0.4,
+        "cell": "dth_se_adlif",
+        "dt": 1.0,
+        "input_size": 360,
+        "n_neurons": 360,
+        "q": 120,
+        "rho_fast": 0.9,
+        "rho_slow": 0.99,
+        "target_rate": 0.05,
+        "tau_u_range": [
+          5,
+          25
+        ],
+        "tau_w_range": [
+          60,
+          300
+        ],
+        "theta_max": 1.5,
+        "theta_min": 0.5
+      }
+    ],
+    "dtype": "bfloat16_autocast_float32_dth",
+    "initial_weights": "fresh",
+    "manifest_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+    "model": "dth",
+    "paper_baseline": {
+      "dataset": "CIFAR10DVS",
+      "file": "config/paper_baseline.yaml",
+      "version": "paper_classification_v1"
+    },
+    "recipe": {
+      "batch_size": 32,
+      "cache": "equal_events",
+      "dropout": 0.1,
+      "encoding": "raw",
+      "epochs": 200,
+      "event_mix": 0.5,
+      "frames": 8,
+      "geometry": true,
+      "head": "dth",
+      "initial": 0.5,
+      "lr": 0.1,
+      "momentum": 0.9,
+      "optimizer": "sgd",
+      "slope": 1.0,
+      "smoothing": 0.01,
+      "stages": [
+        [
+          64
+        ],
+        [
+          128
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "teacher": {
+        "checkpoint": "results/experiments/cifar10dvs_dth_distillation_v1/volume_teacher/CIFAR10DVS/seed_36007/ckpt/best-epoch-157.ckpt",
+        "sha256": "2e18f2d99d64aefa0d3edac12d1d2a79355905dde225b0f6109bfb7f8f440dff",
+        "trial": "volume_teacher",
+        "validation_accuracy": 0.7855555555555556
+      },
+      "teacher_weight": 0.6,
+      "temperature": 3.0,
+      "tet": true,
+      "warmup": 0,
+      "weight_decay": 0.0005
+    },
+    "seed": 36007,
+    "source_sha256": "2f715eb37917932daebe3bfe2f5f8c2de6f045f2aab993f044dbdd46a2046978",
+    "split_seed": 42,
+    "study": "cifar10dvs_dth_distillation_v1",
+    "test_evaluated": false,
+    "trial": "distill_60"
+  },
+  "gap_pp": 22.027777777777768,
+  "metrics_sha256": "59db8e8cd7bf62be689c0c2c216528e54b37be1cd992eadec6e46ef9a65c75e5",
+  "selected_epoch": 184,
+  "status": "complete",
+  "validation_accuracy": 0.7794444444444445,
+  "validation_ce": 0.7567523871527778,
+  "validation_correct": 1403
+}

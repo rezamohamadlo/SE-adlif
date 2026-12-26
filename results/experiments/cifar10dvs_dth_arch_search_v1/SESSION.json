@@ -1,0 +1,34 @@
+{
+  "authorization": "The researcher explicitly authorized local execution, monitoring, retries and continued screening until the cutoff for this task.",
+  "confirmation_seeds": [
+    37003,
+    38011,
+    39019
+  ],
+  "criterion": "strictly above 85 percent mean validation accuracy in three completed confirmation runs",
+  "cutoff": "2026-12-26T07:00:00+03:30",
+  "pushed_before_search": "990e361b",
+  "recorded_at": "2026-12-24T14:48:45.153886+03:30",
+  "scheduling": "PC1. The early visual transfer, frozen feature probes, 20-bin transfer and first 20-bin saliency screen ran alongside the architecture search. The on-the-fly saliency run was paused at epoch 60 and replaced by cached relevance trials. All four cached screens completed. Their confirmation was paused to start the 96x96 ConvNeXt/DTH screen. Spatial-detail confirmation and finer-resolution ResNet trials have a separate queue. The remaining suites share the cutoff.",
+  "screen_seed": 36007,
+  "studies": [
+    "results/experiments/cifar10dvs_dth_arch_search_v1",
+    "results/experiments/cifar10dvs_dth_distillation_v1",
+    "results/experiments/cifar10dvs_dth_visual_transfer_v1",
+    "results/experiments/cifar10dvs_dth_refinement_v1",
+    "results/experiments/cifar10dvs_dth_frozen_features_v1",
+    "results/experiments/cifar10dvs_dth_twenty_saliency_v1",
+    "results/experiments/cifar10dvs_dth_cached_saliency_v1",
+    "results/experiments/cifar10dvs_dth_convnext_transfer_v1",
+    "results/experiments/cifar10dvs_dth_spatial_detail_v1",
+    "results/experiments/cifar10dvs_dth_temporal_context_v1",
+    "results/experiments/cifar10dvs_dth_transfer_distill_v1",
+    "results/experiments/cifar10dvs_dth_fine_resolution_v1",
+    "results/experiments/cifar10dvs_dth_convnext_detail_v1",
+    "results/experiments/cifar10dvs_dth_convnext_temporal_detail_v1",
+    "results/experiments/cifar10dvs_dth_ensemble_audit_v1",
+    "results/experiments/cifar10dvs_dth_convnext_ema_v1",
+    "results/experiments/cifar10dvs_dth_convnext_continuation_v1"
+  ],
+  "test_evaluation": false
+}

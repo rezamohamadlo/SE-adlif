@@ -1,0 +1,107 @@
+{
+  "best_checkpoint": "results/experiments/cifar10dvs_dth_convnext_continuation_v1/convnext_eight_temporal96_continued/CIFAR10DVS/seed_36007/ckpt/best-epoch-002.ckpt",
+  "best_checkpoint_sha256": "6dc8a4d99a10e6373dd4322ca2da333e9b95ee6f194065949416b572bf6ad72d",
+  "clean_train_accuracy": 1.0,
+  "completed_epochs": 30,
+  "config": {
+    "cache_sha256": "b542eb1e7c0c95ee35288304082952c1ba154c136e22249632d6d7c6937727cc",
+    "dth": [
+      {
+        "alpha": 5.0,
+        "c": 0.4,
+        "cell": "dth_se_adlif",
+        "dt": 1.0,
+        "input_size": 2304,
+        "n_neurons": 360,
+        "q": 120,
+        "rho_fast": 0.9,
+        "rho_slow": 0.99,
+        "target_rate": 0.05,
+        "tau_u_range": [
+          3.0,
+          15.0
+        ],
+        "tau_w_range": [
+          60,
+          300
+        ],
+        "theta_max": 1.5,
+        "theta_min": 0.5
+      },
+      {
+        "alpha": 5.0,
+        "c": 0.4,
+        "cell": "dth_se_adlif",
+        "dt": 1.0,
+        "input_size": 360,
+        "n_neurons": 360,
+        "q": 120,
+        "rho_fast": 0.9,
+        "rho_slow": 0.99,
+        "target_rate": 0.05,
+        "tau_u_range": [
+          3.0,
+          15.0
+        ],
+        "tau_w_range": [
+          60,
+          300
+        ],
+        "theta_max": 1.5,
+        "theta_min": 0.5
+      }
+    ],
+    "dtype": "bfloat16_autocast_float32_dth",
+    "initial_weights": "Selected 96-bin temporal checkpoint with a fresh optimizer and schedule",
+    "manifest_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+    "model": "dth",
+    "paper_baseline": {
+      "dataset": "CIFAR10DVS",
+      "file": "config/paper_baseline.yaml",
+      "version": "paper_classification_v1"
+    },
+    "recipe": {
+      "backbone_sha256": "983f1562536e84ff750a1576fb08e54de751dbf2e17c0d8a4a13704341fdcd3d",
+      "backbone_weights": "data/CIFAR10DVS/reference_weights/convnext_tiny-983f1562.pth",
+      "batch_size": 16,
+      "cache": "equal_events",
+      "continuation_from": {
+        "checkpoint": "results/experiments/cifar10dvs_dth_convnext_temporal_detail_v1/convnext_eight_temporal96/CIFAR10DVS/seed_36007/ckpt/best-epoch-136.ckpt",
+        "receipt": "results/experiments/cifar10dvs_dth_convnext_temporal_detail_v1/convnext_eight_temporal96/CIFAR10DVS/seed_36007/RESULT.json",
+        "sha256": "964da76f8710064ff764fc9ab06671b1ec7826209849c5a5154ec3d0f6bdc0eb"
+      },
+      "dropout": 0.2,
+      "ema_buffers": "average_float_copy_integer",
+      "ema_decay": 0.99,
+      "epochs": 30,
+      "event_mix": 0.4,
+      "frames": 8,
+      "geometry": true,
+      "head": "dth",
+      "input_side": 96,
+      "lr": 3e-05,
+      "membrane_scale": 0.6,
+      "optimizer": "adamw",
+      "pretrained": true,
+      "smoothing": 0.05,
+      "spatial_size": 128,
+      "temporal_groups": 8,
+      "tet": true,
+      "warmup": 0,
+      "weight_decay": 0.035
+    },
+    "seed": 36007,
+    "source_sha256": "d21af4847b6e89bacbfecf0f5f970c366e2b0c40e1b8540c739bd961150611ff",
+    "split_seed": 42,
+    "study": "cifar10dvs_dth_convnext_continuation_v1",
+    "test_evaluated": false,
+    "trial": "convnext_eight_temporal96_continued"
+  },
+  "gap_pp": 15.722222222222227,
+  "metrics_sha256": "48b3ced9163dbb9eb9adcb603bb9f4026f08cd2e0ed72f657c69892b7250e799",
+  "selected_epoch": 2,
+  "status": "complete",
+  "validation_accuracy": 0.8427777777777777,
+  "validation_ce": 0.6202608913845487,
+  "validation_correct": 1517
+}

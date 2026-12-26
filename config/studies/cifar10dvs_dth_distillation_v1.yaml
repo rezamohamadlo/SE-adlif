@@ -1,0 +1,27 @@
+version: cifar10dvs_dth_distillation_v1
+cutoff: '2026-12-26T07:00:00+03:30'
+teacher:
+  head: teacher
+  encoding: log
+  tet: false
+  optimizer: adamw
+  lr: 0.001
+  weight_decay: 0.02
+  warmup: 5
+  event_mix: 0.5
+  geometry: true
+  smoothing: 0.05
+  dropout: 0.2
+  batch_size: 64
+  epochs: 200
+students:
+  distill_20: {teacher_weight: 0.2, temperature: 2.0}
+  distill_40: {teacher_weight: 0.4, temperature: 2.0}
+  distill_60: {teacher_weight: 0.6, temperature: 3.0}
+  distill_mean: {teacher_weight: 0.4, temperature: 2.0, tet: false}
+  distill_wide: {teacher_weight: 0.4, temperature: 2.0, stages: [[64], [128], [256, 256], [512, 512]]}
+  guided_patch_20: {teacher_weight: 0.2, temperature: 2.0, guided_patch: true, event_mix: 0.5}
+  guided_patch_40: {teacher_weight: 0.4, temperature: 2.0, guided_patch: true, event_mix: 0.5}
+  guided_patch_more: {teacher_weight: 0.4, temperature: 2.0, guided_patch: true, event_mix: 0.75}
+  packed_saliency: {teacher_weight: 0.2, temperature: 2.0, packed_objects: true, event_mix: 0.5}
+  packed_saliency_strong: {teacher_weight: 0.4, temperature: 2.0, packed_objects: true, event_mix: 0.7}

@@ -1,0 +1,31 @@
+{
+  "family": "visual_transfer",
+  "parent": "visual_transfer_004",
+  "recipe": {
+    "adaptation_time_scale": 0.35,
+    "backbone_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+    "backbone_weights": "data/CIFAR10DVS/reference_weights/resnet18-f37072fd.pth",
+    "batch_size": 32,
+    "cache": "equal_events",
+    "dropout": 0.2,
+    "epochs": 160,
+    "event_mix": 0.35,
+    "frames": 8,
+    "freeze_encoder": false,
+    "geometry": true,
+    "head": "dth",
+    "lr": 0.0003,
+    "membrane_time_scale": 1.0,
+    "optimizer": "adamw",
+    "pretrained": true,
+    "smoothing": 0.03,
+    "spatial_size": 96,
+    "target_firing_rate": 0.05,
+    "temporal_groups": 8,
+    "tet": false,
+    "warmup": 5,
+    "weight_decay": 0.015
+  },
+  "seed": 36007,
+  "trial": "visual_transfer_008"
+}

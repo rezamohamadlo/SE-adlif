@@ -1,0 +1,120 @@
+{
+  "best_checkpoint": "results/experiments/cifar10dvs_dth_refinement_v1/spiking_scratch_001/CIFAR10DVS/seed_36007/ckpt/best-epoch-195.ckpt",
+  "best_checkpoint_sha256": "82be51d518f24adc97a701d2e5d683dd0f8df9d65ad7eec4ead43c5ecff2c073",
+  "clean_train_accuracy": 0.9998611111111111,
+  "completed_epochs": 200,
+  "config": {
+    "cache_sha256": "afa778c521ab4c1be8112ea3277aac862b59180b7dd77b6dc7ca47c1f912df79",
+    "dth": [
+      {
+        "alpha": 5.0,
+        "c": 0.4,
+        "cell": "dth_se_adlif",
+        "dt": 1.0,
+        "input_size": 2304,
+        "n_neurons": 360,
+        "q": 120,
+        "rho_fast": 0.9,
+        "rho_slow": 0.99,
+        "target_rate": 0.05,
+        "tau_u_range": [
+          5.0,
+          25.0
+        ],
+        "tau_w_range": [
+          21.0,
+          105.0
+        ],
+        "theta_max": 1.5,
+        "theta_min": 0.5
+      },
+      {
+        "alpha": 5.0,
+        "c": 0.4,
+        "cell": "dth_se_adlif",
+        "dt": 1.0,
+        "input_size": 360,
+        "n_neurons": 360,
+        "q": 120,
+        "rho_fast": 0.9,
+        "rho_slow": 0.99,
+        "target_rate": 0.05,
+        "tau_u_range": [
+          5.0,
+          25.0
+        ],
+        "tau_w_range": [
+          21.0,
+          105.0
+        ],
+        "theta_max": 1.5,
+        "theta_min": 0.5
+      }
+    ],
+    "dtype": "bfloat16_autocast_float32_dth",
+    "initial_weights": "fresh",
+    "manifest_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+    "model": "dth",
+    "paper_baseline": {
+      "dataset": "CIFAR10DVS",
+      "file": "config/paper_baseline.yaml",
+      "version": "paper_classification_v1"
+    },
+    "recipe": {
+      "adaptation_time_scale": 0.35,
+      "batch_size": 32,
+      "cache": "equal_events",
+      "dropout": 0.1,
+      "encoding": "raw",
+      "epochs": 200,
+      "event_mix": 0.5,
+      "frames": 8,
+      "geometry": true,
+      "head": "dth",
+      "initial": 0.5,
+      "lr": 0.1,
+      "membrane_time_scale": 1.0,
+      "momentum": 0.9,
+      "optimizer": "sgd",
+      "slope": 1.0,
+      "smoothing": 0.01,
+      "stages": [
+        [
+          64
+        ],
+        [
+          128
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "target_firing_rate": 0.05,
+      "tet": true,
+      "warmup": 0,
+      "weight_decay": 0.0005
+    },
+    "seed": 36007,
+    "source_sha256": "d3da07dcdb1e3fc6342643ed21b65d21215b66f91a22138db2d9327d04325c23",
+    "split_seed": 42,
+    "study": "cifar10dvs_dth_refinement_v1",
+    "test_evaluated": false,
+    "trial": "spiking_scratch_001"
+  },
+  "gap_pp": 22.486111111111107,
+  "metrics_sha256": "7b68b66891b03a90f426c5d0c9bd1005c7d0997bfffb988282e1d97252c93bd7",
+  "selected_epoch": 195,
+  "status": "complete",
+  "validation_accuracy": 0.775,
+  "validation_ce": 0.7661871337890624,
+  "validation_correct": 1395
+}

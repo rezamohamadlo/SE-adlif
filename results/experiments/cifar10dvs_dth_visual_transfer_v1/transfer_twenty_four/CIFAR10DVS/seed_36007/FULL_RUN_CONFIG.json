@@ -1,0 +1,86 @@
+{
+  "cache_sha256": "bbb7e5cffbbe621633a02ab1472d4cb849abbb50ac4b8ba1935bebb2118310e7",
+  "dth": [
+    {
+      "alpha": 5.0,
+      "c": 0.4,
+      "cell": "dth_se_adlif",
+      "dt": 1.0,
+      "input_size": 2304,
+      "n_neurons": 360,
+      "q": 120,
+      "rho_fast": 0.9,
+      "rho_slow": 0.99,
+      "target_rate": 0.05,
+      "tau_u_range": [
+        5,
+        25
+      ],
+      "tau_w_range": [
+        60,
+        300
+      ],
+      "theta_max": 1.5,
+      "theta_min": 0.5
+    },
+    {
+      "alpha": 5.0,
+      "c": 0.4,
+      "cell": "dth_se_adlif",
+      "dt": 1.0,
+      "input_size": 360,
+      "n_neurons": 360,
+      "q": 120,
+      "rho_fast": 0.9,
+      "rho_slow": 0.99,
+      "target_rate": 0.05,
+      "tau_u_range": [
+        5,
+        25
+      ],
+      "tau_w_range": [
+        60,
+        300
+      ],
+      "theta_max": 1.5,
+      "theta_min": 0.5
+    }
+  ],
+  "dtype": "bfloat16_autocast_float32_dth",
+  "initial_weights": "ImageNet-1K ResNet-18 with fresh DTH readout",
+  "manifest_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+  "model": "dth",
+  "paper_baseline": {
+    "dataset": "CIFAR10DVS",
+    "file": "config/paper_baseline.yaml",
+    "version": "paper_classification_v1"
+  },
+  "recipe": {
+    "backbone_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+    "backbone_weights": "data/CIFAR10DVS/reference_weights/resnet18-f37072fd.pth",
+    "batch_size": 32,
+    "cache": "fixed_twenty",
+    "dropout": 0.2,
+    "epochs": 160,
+    "event_mix": 0.35,
+    "frames": 20,
+    "freeze_encoder": false,
+    "geometry": true,
+    "head": "dth",
+    "lr": 0.0003,
+    "optimizer": "adamw",
+    "pretrained": true,
+    "smoothing": 0.05,
+    "spatial_size": 96,
+    "temporal_groups": 4,
+    "tet": false,
+    "warmup": 5,
+    "weight_decay": 0.015
+  },
+  "seed": 36007,
+  "source_sha256": "b5a501cc3eb51fb680e205b73be84608fda808ea6adee3f1665bbf83b76aba5a",
+  "split_seed": 42,
+  "study": "cifar10dvs_dth_visual_transfer_v1",
+  "test_evaluated": false,
+  "trial": "transfer_twenty_four"
+}
