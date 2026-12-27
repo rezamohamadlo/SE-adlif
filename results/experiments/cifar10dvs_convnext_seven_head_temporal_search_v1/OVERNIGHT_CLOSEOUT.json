@@ -1,0 +1,44 @@
+{
+  "best_results": "results/experiments/cifar10dvs_convnext_seven_head_temporal_search_v1/BEST_RESULTS.json",
+  "completed_runs": {
+    "encoder_transfer": 6,
+    "imagenet": 9,
+    "rates": 21,
+    "rates_with_jitter": 3,
+    "spatial": 0,
+    "temporal": 13
+  },
+  "cutoff": "2026-12-27T07:00:00+03:30",
+  "five_seed_confirmation": "pending",
+  "partial_runs": [
+    {
+      "checkpoint": "results/experiments/cifar10dvs_convnext_six_head_search_v1/MT_TC_SE_adLIF/maps96/CIFAR10DVS/seed_46021/ckpt/last.ckpt",
+      "checkpoint_sha256": "3a1b5930f140b493b9ed9476f25b0aada307ac8a47618234a84d5d7737b15fe5",
+      "cutoff_log": "results/experiments/cifar10dvs_convnext_six_head_search_v1/search-resumed-20261226.log",
+      "last_completed_epoch": 136,
+      "pc": "PC1"
+    },
+    {
+      "checkpoint": "results/experiments/cifar10dvs_convnext_seven_head_temporal_search_v1/DTH_SE_adLIF/jitter96_light_mix/CIFAR10DVS/seed_41011/ckpt/last.ckpt",
+      "checkpoint_sha256": "675697c2d8371fb7fc2abd69f4595aeb539b06f53a80f4b570180a6ade094c01",
+      "cutoff_log": "results/experiments/cifar10dvs_convnext_seven_head_temporal_search_v1/temporal-20261226.log",
+      "last_completed_epoch": 26,
+      "pc": "PC1"
+    },
+    {
+      "checkpoint": "results/experiments/cifar10dvs_convnext_seven_head_rate_jitter_search_v1/SE_adLIF/selected_rates_jitter96/CIFAR10DVS/seed_41011/ckpt/last.ckpt",
+      "checkpoint_copied_to_pc1": false,
+      "last_completed_epoch": 25,
+      "optimizer_checkpoint_preserved": true,
+      "pc": "PC2"
+    }
+  ],
+  "pc1_no_training_processes_verified_at": "2026-12-27T07:00:54+03:30",
+  "pc2_cutoff_receipt": "results/experiments/cifar10dvs_convnext_seven_head_rate_jitter_search_v1/PC2_CUTOFF.json",
+  "screen_seed": 41011,
+  "search_pcs": [
+    "PC1",
+    "PC2"
+  ],
+  "test_used_for_selection": false
+}

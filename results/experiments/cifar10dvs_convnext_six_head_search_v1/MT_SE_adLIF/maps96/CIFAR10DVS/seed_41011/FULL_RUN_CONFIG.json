@@ -1,0 +1,85 @@
+{
+  "cache_sha256": "b542eb1e7c0c95ee35288304082952c1ba154c136e22249632d6d7c6937727cc",
+  "dth": [
+    {
+      "alpha": 5.0,
+      "c": 0.4,
+      "cell": "mt_se_adlif",
+      "dt": 1.0,
+      "input_size": 768,
+      "n_neurons": 360,
+      "q": 120,
+      "tau_u_range": [
+        3.0,
+        15.0
+      ],
+      "tau_w_range": [
+        60,
+        300
+      ],
+      "tau_w_slow_range": [
+        300,
+        600
+      ]
+    },
+    {
+      "alpha": 5.0,
+      "c": 0.4,
+      "cell": "mt_se_adlif",
+      "dt": 1.0,
+      "input_size": 360,
+      "n_neurons": 360,
+      "q": 120,
+      "tau_u_range": [
+        3.0,
+        15.0
+      ],
+      "tau_w_range": [
+        60,
+        300
+      ],
+      "tau_w_slow_range": [
+        300,
+        600
+      ]
+    }
+  ],
+  "dtype": "bfloat16_autocast_float32_dth",
+  "initial_weights": "ImageNet-1K ConvNeXt-Tiny with fresh recurrent readout",
+  "manifest_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+  "model": "MT_SE_adLIF",
+  "paper_baseline": {
+    "dataset": "CIFAR10DVS",
+    "file": "config/paper_baseline.yaml",
+    "version": "paper_classification_v1"
+  },
+  "recipe": {
+    "backbone_sha256": "983f1562536e84ff750a1576fb08e54de751dbf2e17c0d8a4a13704341fdcd3d",
+    "backbone_weights": "data/CIFAR10DVS/reference_weights/convnext_tiny-983f1562.pth",
+    "batch_size": 16,
+    "cache": "equal_events",
+    "dropout": 0.2,
+    "epochs": 140,
+    "event_mix": 0.4,
+    "frames": 8,
+    "geometry": true,
+    "head": "MT_SE_adLIF",
+    "input_side": 96,
+    "lr": 0.0002,
+    "membrane_scale": 0.6,
+    "optimizer": "adamw",
+    "pretrained": true,
+    "smoothing": 0.05,
+    "spatial_size": 128,
+    "temporal_groups": 8,
+    "tet": true,
+    "warmup": 5,
+    "weight_decay": 0.035
+  },
+  "seed": 41011,
+  "source_sha256": "0060cce04106495c1ee58637d84d764adaf0a425c6e198bf9764a50e9f4b74f7",
+  "split_seed": 42,
+  "study": "cifar10dvs_convnext_six_head_search_v1",
+  "test_evaluated": false,
+  "trial": "MT_SE_adLIF/maps96"
+}

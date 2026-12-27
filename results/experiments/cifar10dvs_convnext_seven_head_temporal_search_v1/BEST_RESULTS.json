@@ -1,0 +1,91 @@
+{
+  "completed_runs": {
+    "encoder_transfer": 6,
+    "imagenet": 9,
+    "rates": 21,
+    "rates_with_jitter": 3,
+    "spatial": 0,
+    "temporal": 13
+  },
+  "cutoff": "2026-12-27T07:00:00+03:30",
+  "rows": [
+    {
+      "branch": "Encoder/readout learning rates",
+      "gain_pp": 0.7777777777777772,
+      "model": "SE_adLIF",
+      "previous_validation": 0.8488888888888889,
+      "receipt": "results/experiments/cifar10dvs_convnext_seven_head_rate_search_v1/SE_adLIF/medium_encoder/CIFAR10DVS/seed_41011/RESULT.json",
+      "recipe": "medium_encoder",
+      "seed": 41011,
+      "train": 1.0,
+      "validation": 0.8566666666666667
+    },
+    {
+      "branch": "Selected learning rates and temporal jitter",
+      "gain_pp": 0.8333333333333415,
+      "model": "DTH_SE_adLIF",
+      "previous_validation": 0.8477777777777777,
+      "receipt": "results/experiments/cifar10dvs_convnext_seven_head_rate_jitter_search_v1/DTH_SE_adLIF/selected_rates_jitter96/CIFAR10DVS/seed_41011/RESULT.json",
+      "recipe": "selected_rates_jitter96",
+      "seed": 41011,
+      "train": 1.0,
+      "validation": 0.8561111111111112
+    },
+    {
+      "branch": "Encoder/readout learning rates",
+      "gain_pp": 0.6111111111111178,
+      "model": "LT_DTH_SE_adLIF",
+      "previous_validation": 0.85,
+      "receipt": "results/experiments/cifar10dvs_convnext_seven_head_rate_search_v1/LT_DTH_SE_adLIF/medium_encoder/CIFAR10DVS/seed_41011/RESULT.json",
+      "recipe": "medium_encoder",
+      "seed": 41011,
+      "train": 1.0,
+      "validation": 0.8561111111111112
+    },
+    {
+      "branch": "Encoder/readout learning rates",
+      "gain_pp": 0.8333333333333415,
+      "model": "MT_SE_adLIF",
+      "previous_validation": 0.8455555555555555,
+      "receipt": "results/experiments/cifar10dvs_convnext_seven_head_rate_search_v1/MT_SE_adLIF/slow_encoder/CIFAR10DVS/seed_41011/RESULT.json",
+      "recipe": "slow_encoder",
+      "seed": 41011,
+      "train": 1.0,
+      "validation": 0.8538888888888889
+    },
+    {
+      "branch": "Encoder/readout learning rates",
+      "gain_pp": 1.5000000000000013,
+      "model": "MT_TC_SE_adLIF",
+      "previous_validation": 0.8427777777777777,
+      "receipt": "results/experiments/cifar10dvs_convnext_seven_head_rate_search_v1/MT_TC_SE_adLIF/medium_encoder/CIFAR10DVS/seed_41011/RESULT.json",
+      "recipe": "medium_encoder",
+      "seed": 41011,
+      "train": 1.0,
+      "validation": 0.8577777777777778
+    },
+    {
+      "branch": "Encoder/readout learning rates",
+      "gain_pp": 0.9444444444444478,
+      "model": "AMT_SE_adLIF",
+      "previous_validation": 0.8516666666666667,
+      "receipt": "results/experiments/cifar10dvs_convnext_seven_head_rate_search_v1/AMT_SE_adLIF/slow_encoder/CIFAR10DVS/seed_41011/RESULT.json",
+      "recipe": "slow_encoder",
+      "seed": 41011,
+      "train": 1.0,
+      "validation": 0.8611111111111112
+    },
+    {
+      "branch": "Encoder/readout learning rates",
+      "gain_pp": 0.5555555555555536,
+      "model": "SA_MT_SE_adLIF",
+      "previous_validation": 0.8516666666666667,
+      "receipt": "results/experiments/cifar10dvs_convnext_seven_head_rate_search_v1/SA_MT_SE_adLIF/medium_encoder/CIFAR10DVS/seed_41011/RESULT.json",
+      "recipe": "medium_encoder",
+      "seed": 41011,
+      "train": 1.0,
+      "validation": 0.8572222222222222
+    }
+  ],
+  "test_used_for_selection": false
+}

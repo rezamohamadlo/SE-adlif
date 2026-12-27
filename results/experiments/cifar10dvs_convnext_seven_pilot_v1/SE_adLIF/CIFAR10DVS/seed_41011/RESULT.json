@@ -1,0 +1,89 @@
+{
+  "best_checkpoint": "results/experiments/cifar10dvs_convnext_seven_pilot_v1/SE_adLIF/CIFAR10DVS/seed_41011/ckpt/best-epoch-131.ckpt",
+  "best_checkpoint_sha256": "b9b37f369a49c210d6f7a072bf5cea058ed206fec3d210dba777e1b9558257fd",
+  "clean_train_accuracy": 1.0,
+  "completed_epochs": 140,
+  "config": {
+    "cache_sha256": "afa778c521ab4c1be8112ea3277aac862b59180b7dd77b6dc7ca47c1f912df79",
+    "dth": [
+      {
+        "alpha": 5.0,
+        "c": 0.4,
+        "cell": "se_adlif",
+        "dt": 1.0,
+        "input_size": 768,
+        "n_neurons": 360,
+        "q": 120,
+        "tau_u_range": [
+          3.0,
+          15.0
+        ],
+        "tau_w_range": [
+          60,
+          300
+        ]
+      },
+      {
+        "alpha": 5.0,
+        "c": 0.4,
+        "cell": "se_adlif",
+        "dt": 1.0,
+        "input_size": 360,
+        "n_neurons": 360,
+        "q": 120,
+        "tau_u_range": [
+          3.0,
+          15.0
+        ],
+        "tau_w_range": [
+          60,
+          300
+        ]
+      }
+    ],
+    "dtype": "bfloat16_autocast_float32_dth",
+    "initial_weights": "ImageNet-1K ConvNeXt-Tiny with fresh recurrent readout",
+    "manifest_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+    "model": "SE_adLIF",
+    "paper_baseline": {
+      "dataset": "CIFAR10DVS",
+      "file": "config/paper_baseline.yaml",
+      "version": "paper_classification_v1"
+    },
+    "recipe": {
+      "backbone_sha256": "983f1562536e84ff750a1576fb08e54de751dbf2e17c0d8a4a13704341fdcd3d",
+      "backbone_weights": "data/CIFAR10DVS/reference_weights/convnext_tiny-983f1562.pth",
+      "batch_size": 16,
+      "cache": "equal_events",
+      "dropout": 0.2,
+      "epochs": 140,
+      "event_mix": 0.4,
+      "frames": 8,
+      "geometry": true,
+      "head": "SE_adLIF",
+      "lr": 0.0002,
+      "membrane_scale": 0.6,
+      "optimizer": "adamw",
+      "pretrained": true,
+      "smoothing": 0.05,
+      "spatial_size": 128,
+      "temporal_groups": 8,
+      "tet": true,
+      "warmup": 5,
+      "weight_decay": 0.035
+    },
+    "seed": 41011,
+    "source_sha256": "77c101b2134f3da32aee109cd01ae4b84f2371006944b76f7c745bac73454b97",
+    "split_seed": 42,
+    "study": "cifar10dvs_convnext_seven_pilot_v1",
+    "test_evaluated": false,
+    "trial": "SE_adLIF"
+  },
+  "gap_pp": 16.666666666666664,
+  "metrics_sha256": "611f24b49f3a06b3cb72a01582ac4716853d21ffac13dd46faba3844112ef0fb",
+  "selected_epoch": 131,
+  "status": "complete",
+  "validation_accuracy": 0.8333333333333334,
+  "validation_ce": 0.6414565022786458,
+  "validation_correct": 1500
+}

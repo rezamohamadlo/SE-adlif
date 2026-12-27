@@ -1,0 +1,87 @@
+{
+  "active_search_workers": 0,
+  "rows": [
+    {
+      "clean_train": 1.0,
+      "model": "SE_adLIF",
+      "receipt": "results/experiments/cifar10dvs_convnext_six_head_encoder_transfer_v1/SE_adLIF/dth_encoder96/CIFAR10DVS/seed_41011/RESULT.json",
+      "seed": 41011,
+      "test": null,
+      "training_mode": "CIFAR10-DVS-adapted ConvNeXt-Tiny encoder from the selected DTH checkpoint with a fresh recurrent readout",
+      "validation": 0.8488888888888889
+    },
+    {
+      "clean_train": 1.0,
+      "model": "MT_SE_adLIF",
+      "receipt": "results/experiments/cifar10dvs_convnext_six_head_search_v1/MT_SE_adLIF/maps96/CIFAR10DVS/seed_41011/RESULT.json",
+      "seed": 41011,
+      "test": null,
+      "training_mode": "ImageNet-1K ConvNeXt-Tiny with fresh recurrent readout",
+      "validation": 0.8455555555555555
+    },
+    {
+      "clean_train": 1.0,
+      "model": "LT_DTH_SE_adLIF",
+      "receipt": "results/experiments/cifar10dvs_convnext_six_head_search_v1/LT_DTH_SE_adLIF/maps96/CIFAR10DVS/seed_41011/RESULT.json",
+      "seed": 41011,
+      "test": null,
+      "training_mode": "ImageNet-1K ConvNeXt-Tiny with fresh recurrent readout",
+      "validation": 0.85
+    },
+    {
+      "clean_train": 1.0,
+      "model": "MT_TC_SE_adLIF",
+      "receipt": "results/experiments/cifar10dvs_convnext_six_head_encoder_transfer_v1/MT_TC_SE_adLIF/dth_encoder96/CIFAR10DVS/seed_41011/RESULT.json",
+      "seed": 41011,
+      "test": null,
+      "training_mode": "CIFAR10-DVS-adapted ConvNeXt-Tiny encoder from the selected DTH checkpoint with a fresh recurrent readout",
+      "validation": 0.8427777777777777
+    },
+    {
+      "clean_train": 1.0,
+      "model": "AMT_SE_adLIF",
+      "receipt": "results/experiments/cifar10dvs_convnext_six_head_encoder_transfer_v1/AMT_SE_adLIF/dth_encoder96/CIFAR10DVS/seed_41011/RESULT.json",
+      "seed": 41011,
+      "test": null,
+      "training_mode": "CIFAR10-DVS-adapted ConvNeXt-Tiny encoder from the selected DTH checkpoint with a fresh recurrent readout",
+      "validation": 0.8516666666666667
+    },
+    {
+      "clean_train": 1.0,
+      "model": "SA_MT_SE_adLIF",
+      "receipt": "results/experiments/cifar10dvs_convnext_six_head_encoder_transfer_v1/SA_MT_SE_adLIF/dth_encoder96/CIFAR10DVS/seed_41011/RESULT.json",
+      "seed": 41011,
+      "test": null,
+      "training_mode": "CIFAR10-DVS-adapted ConvNeXt-Tiny encoder from the selected DTH checkpoint with a fresh recurrent readout",
+      "validation": 0.8516666666666667
+    },
+    {
+      "clean_train": 1.0,
+      "model": "DTH_SE_adLIF",
+      "receipt": "results/experiments/cifar10dvs_dth_convnext_temporal_detail_v1/convnext_eight_temporal96/CIFAR10DVS/seed_36007/RESULT.json",
+      "seed": 36007,
+      "test": null,
+      "training_mode": "ImageNet-1K ConvNeXt-Tiny with fresh DTH readout",
+      "validation": 0.8477777777777777
+    }
+  ],
+  "stop_reason": "Researcher requested stop after all seven model families had completed validation scores above 84%.",
+  "stopped_at": "2026-12-26T15:41:14.000017+03:30",
+  "test_evaluated": false,
+  "verified_partial_runs": [
+    {
+      "checkpoint_sha256": "b37dda0f95e566c892b7e4178cc5529ae631fb5034a75b083be9ea7fa9bba709",
+      "completed_epochs": 105,
+      "optimizer_checkpoint": "results/experiments/cifar10dvs_convnext_six_head_search_v1/MT_TC_SE_adLIF/maps96/CIFAR10DVS/seed_41011/ckpt/last.ckpt",
+      "seed": 41011,
+      "trial": "MT_TC_SE_adLIF/maps96"
+    },
+    {
+      "checkpoint_sha256": "e99e65bb567a6a6fb1e4e33b7e7a459e30e612d77f5c25a6d6a913cf9ebd0ece",
+      "completed_epochs": 34,
+      "optimizer_checkpoint": "results/experiments/cifar10dvs_convnext_six_head_encoder_transfer_v1/SE_adLIF/dth_encoder96/CIFAR10DVS/seed_46021/ckpt/last.ckpt",
+      "seed": 46021,
+      "trial": "SE_adLIF/dth_encoder96"
+    }
+  ]
+}

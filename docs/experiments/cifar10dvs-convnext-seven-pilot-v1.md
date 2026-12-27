@@ -4,7 +4,7 @@ Run all seven recurrent heads with the eight-step ConvNeXt-Tiny recipe that reac
 
 The seven heads inherit their registered CIFAR10-DVS cell settings and share two 360-neuron layers, a 0.6 membrane-timescale multiplier, batch size 16, 140 epochs, AdamW, the same cosine schedule and augmentation, and frame-wise cross-entropy. MT-TC adds its registered five-frame temporal JS loss with weight 0.1 during training. Validation uses mean logits. Report clean training accuracy, validation accuracy and validation cross-entropy at the validation-selected epoch. Use split seed 42 with 7,200 training and 1,800 validation recordings. The held-out 1,000 recordings are excluded from this pilot.
 
-Run the matching line in [command.txt](../../command.txt) from each checkout root. Append `--check-only` to check the data, weights, CUDA and model configs. Repeat the same command after an interruption to resume its own optimizer checkpoint. The two PC assignments keep DTH and LT-DTH together and keep MT with MT-TC, AMT and SA-MT.
+The original pilot commands were `python -m scripts.cifar10dvs_dth_arch_search.seven_model_pilot --pc 1` and `python -m scripts.cifar10dvs_dth_arch_search.seven_model_pilot --pc 2`, using each checkout's project Python. The expanded [five-seed study](cifar10dvs-convnext-seven-full-v1.md) uses the first completed pilot run from each PC. The two pilot assignments keep DTH and LT-DTH together and keep MT with MT-TC, AMT and SA-MT.
 
 The existing pilot data under `data/CIFAR10DVS/` must be available on both PCs. Copy the following additional inputs into the same relative paths on PC2. The prepared transfer folder under `F:\result\cifar10dvs_convnext_seven_inputs` contains those paths.
 

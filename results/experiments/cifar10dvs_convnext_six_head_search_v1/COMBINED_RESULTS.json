@@ -1,0 +1,119 @@
+{
+  "completed_runs": 9,
+  "cutoff": "2026-12-27T07:00:00+03:30",
+  "models_above_target": 6,
+  "rows": [
+    {
+      "above_target": true,
+      "correct": 1528,
+      "encoder_transfer": [
+        {
+          "accuracy": 0.8488888888888889,
+          "trial": "SE_adLIF/dth_encoder96"
+        }
+      ],
+      "imagenet": [
+        {
+          "accuracy": 0.8438888888888889,
+          "trial": "SE_adLIF/maps96"
+        }
+      ],
+      "model": "SE_adLIF",
+      "receipt": "results/experiments/cifar10dvs_convnext_six_head_encoder_transfer_v1/SE_adLIF/dth_encoder96/CIFAR10DVS/seed_41011/RESULT.json",
+      "repeat_scores": [],
+      "trial": "SE_adLIF/dth_encoder96",
+      "validation": 0.8488888888888889
+    },
+    {
+      "above_target": true,
+      "correct": 1522,
+      "encoder_transfer": [
+        {
+          "accuracy": 0.8427777777777777,
+          "trial": "MT_SE_adLIF/dth_encoder96"
+        }
+      ],
+      "imagenet": [
+        {
+          "accuracy": 0.8455555555555555,
+          "trial": "MT_SE_adLIF/maps96"
+        }
+      ],
+      "model": "MT_SE_adLIF",
+      "receipt": "results/experiments/cifar10dvs_convnext_six_head_search_v1/MT_SE_adLIF/maps96/CIFAR10DVS/seed_41011/RESULT.json",
+      "repeat_scores": [],
+      "trial": "MT_SE_adLIF/maps96",
+      "validation": 0.8455555555555555
+    },
+    {
+      "above_target": true,
+      "correct": 1530,
+      "encoder_transfer": [
+        {
+          "accuracy": 0.8472222222222222,
+          "trial": "LT_DTH_SE_adLIF/dth_encoder96"
+        }
+      ],
+      "imagenet": [
+        {
+          "accuracy": 0.85,
+          "trial": "LT_DTH_SE_adLIF/maps96"
+        }
+      ],
+      "model": "LT_DTH_SE_adLIF",
+      "receipt": "results/experiments/cifar10dvs_convnext_six_head_search_v1/LT_DTH_SE_adLIF/maps96/CIFAR10DVS/seed_41011/RESULT.json",
+      "repeat_scores": [],
+      "trial": "LT_DTH_SE_adLIF/maps96",
+      "validation": 0.85
+    },
+    {
+      "above_target": true,
+      "correct": 1517,
+      "encoder_transfer": [
+        {
+          "accuracy": 0.8427777777777777,
+          "trial": "MT_TC_SE_adLIF/dth_encoder96"
+        }
+      ],
+      "imagenet": [],
+      "model": "MT_TC_SE_adLIF",
+      "receipt": "results/experiments/cifar10dvs_convnext_six_head_encoder_transfer_v1/MT_TC_SE_adLIF/dth_encoder96/CIFAR10DVS/seed_41011/RESULT.json",
+      "repeat_scores": [],
+      "trial": "MT_TC_SE_adLIF/dth_encoder96",
+      "validation": 0.8427777777777777
+    },
+    {
+      "above_target": true,
+      "correct": 1533,
+      "encoder_transfer": [
+        {
+          "accuracy": 0.8516666666666667,
+          "trial": "AMT_SE_adLIF/dth_encoder96"
+        }
+      ],
+      "imagenet": [],
+      "model": "AMT_SE_adLIF",
+      "receipt": "results/experiments/cifar10dvs_convnext_six_head_encoder_transfer_v1/AMT_SE_adLIF/dth_encoder96/CIFAR10DVS/seed_41011/RESULT.json",
+      "repeat_scores": [],
+      "trial": "AMT_SE_adLIF/dth_encoder96",
+      "validation": 0.8516666666666667
+    },
+    {
+      "above_target": true,
+      "correct": 1533,
+      "encoder_transfer": [
+        {
+          "accuracy": 0.8516666666666667,
+          "trial": "SA_MT_SE_adLIF/dth_encoder96"
+        }
+      ],
+      "imagenet": [],
+      "model": "SA_MT_SE_adLIF",
+      "receipt": "results/experiments/cifar10dvs_convnext_six_head_encoder_transfer_v1/SA_MT_SE_adLIF/dth_encoder96/CIFAR10DVS/seed_41011/RESULT.json",
+      "repeat_scores": [],
+      "trial": "SA_MT_SE_adLIF/dth_encoder96",
+      "validation": 0.8516666666666667
+    }
+  ],
+  "test_evaluated": false
+}

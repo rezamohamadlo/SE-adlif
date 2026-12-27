@@ -83,6 +83,9 @@ sections in model result reports are retained when the runner refreshes tables.
 
 ### Working across computers
 
+See the [PC2 and PC3 SSH runbook](docs/transfers/windows-lan-ssh-pc2-pc3.md)
+for reconnection, Windows domain and key diagnostics, and SFTP transfer.
+
 New classification run manifests and checkpoint configuration fields use
 repository-relative artifact paths. `project_paths.py` resolves them against
 the checkout root, including when Hydra changes the working directory.

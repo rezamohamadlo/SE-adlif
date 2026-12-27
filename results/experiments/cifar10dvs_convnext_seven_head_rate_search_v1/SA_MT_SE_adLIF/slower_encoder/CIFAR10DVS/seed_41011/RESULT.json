@@ -1,0 +1,108 @@
+{
+  "best_checkpoint": "results/experiments/cifar10dvs_convnext_seven_head_rate_search_v1/SA_MT_SE_adLIF/slower_encoder/CIFAR10DVS/seed_41011/ckpt/best-epoch-041.ckpt",
+  "best_checkpoint_sha256": "ff308ff86788688ccd3dcf43a46fd3f4fce81c3b93465915c5fe7a053c715cc8",
+  "clean_train_accuracy": 1.0,
+  "completed_epochs": 65,
+  "config": {
+    "cache_sha256": "b542eb1e7c0c95ee35288304082952c1ba154c136e22249632d6d7c6937727cc",
+    "dth": [
+      {
+        "alpha": 5.0,
+        "c": 0.4,
+        "cell": "sa_mt_se_adlif",
+        "dt": 1.0,
+        "input_size": 768,
+        "n_neurons": 360,
+        "q": 120,
+        "tau_u_range": [
+          3.0,
+          15.0
+        ],
+        "tau_w_range": [
+          60,
+          300
+        ],
+        "tau_w_slow_range": [
+          300,
+          600
+        ]
+      },
+      {
+        "alpha": 5.0,
+        "c": 0.4,
+        "cell": "sa_mt_se_adlif",
+        "dt": 1.0,
+        "input_size": 360,
+        "n_neurons": 360,
+        "q": 120,
+        "tau_u_range": [
+          3.0,
+          15.0
+        ],
+        "tau_w_range": [
+          60,
+          300
+        ],
+        "tau_w_slow_range": [
+          300,
+          600
+        ]
+      }
+    ],
+    "dtype": "bfloat16_autocast_float32_dth",
+    "initial_weights": "CIFAR10-DVS-adapted ConvNeXt-Tiny encoder from the selected DTH checkpoint with a fresh recurrent readout",
+    "manifest_sha256": "76ae18d8630a4b2abc13aaeef27fc7cd247749b72ada1c7a2cb4577ee53557b4",
+    "model": "SA_MT_SE_adLIF",
+    "paper_baseline": {
+      "dataset": "CIFAR10DVS",
+      "file": "config/paper_baseline.yaml",
+      "version": "paper_classification_v1"
+    },
+    "recipe": {
+      "backbone_sha256": "983f1562536e84ff750a1576fb08e54de751dbf2e17c0d8a4a13704341fdcd3d",
+      "backbone_weights": "data/CIFAR10DVS/reference_weights/convnext_tiny-983f1562.pth",
+      "batch_size": 16,
+      "cache": "equal_events",
+      "dropout": 0.2,
+      "encoder_lr": 2e-05,
+      "encoder_source": {
+        "checkpoint": "results/experiments/cifar10dvs_dth_convnext_temporal_detail_v1/convnext_eight_temporal96/CIFAR10DVS/seed_36007/ckpt/best-epoch-136.ckpt",
+        "checkpoint_sha256": "964da76f8710064ff764fc9ab06671b1ec7826209849c5a5154ec3d0f6bdc0eb",
+        "result": "results/experiments/cifar10dvs_dth_convnext_temporal_detail_v1/convnext_eight_temporal96/CIFAR10DVS/seed_36007/RESULT.json",
+        "result_sha256": "a3fddbf0ba699c3c3e22b22cacb929323a2df806b816a9190ada0662be7fbd16",
+        "source_seed": 36007,
+        "source_validation_accuracy": 0.8477777777777777
+      },
+      "epochs": 65,
+      "event_mix": 0.4,
+      "frames": 8,
+      "geometry": true,
+      "head": "SA_MT_SE_adLIF",
+      "input_side": 96,
+      "lr": 8e-05,
+      "membrane_scale": 0.6,
+      "optimizer": "adamw",
+      "pretrained": true,
+      "readout_lr": 0.00015,
+      "smoothing": 0.05,
+      "spatial_size": 128,
+      "temporal_groups": 8,
+      "tet": true,
+      "warmup": 4,
+      "weight_decay": 0.035
+    },
+    "seed": 41011,
+    "source_sha256": "b85b90bb332ffba4e91de31135f03a342da77cefcaae80f94e5de55eb9b9b0cb",
+    "split_seed": 42,
+    "study": "cifar10dvs_convnext_seven_head_rate_search_v1",
+    "test_evaluated": false,
+    "trial": "SA_MT_SE_adLIF/slower_encoder"
+  },
+  "gap_pp": 14.66666666666666,
+  "metrics_sha256": "4994a53930d9de5fbe6f074d586ce84d7f30ca308c1e591dbf895e7ac3935350",
+  "selected_epoch": 41,
+  "status": "complete",
+  "validation_accuracy": 0.8533333333333334,
+  "validation_ce": 0.5845332166883681,
+  "validation_correct": 1536
+}

@@ -1,8 +1,11 @@
-# CIFAR10-DVS ConvNeXt pilot | run the matching command from each project root.
+# CIFAR10-DVS ConvNeXt five-seed study | run from each project root.
 # Append --check-only to verify prerequisites before launching.
 
-# PC1 - SE-adLIF, DTH and LT-DTH
-.\.venv\Scripts\python.exe -m scripts.cifar10dvs_dth_arch_search.seven_model_pilot --pc 1
+# PC1 - 11 fresh runs | wait for the SE-adLIF pilot to finish and stop its queue
+.\.venv\Scripts\python.exe -m scripts.cifar10dvs_dth_arch_search.seven_model_full --pc 1
 
-# PC2 - MT, MT-TC, AMT and SA-MT
-.\.ven\Scripts\python.exe -m scripts.cifar10dvs_dth_arch_search.seven_model_pilot --pc 2
+# PC2 - 11 fresh runs | wait for the MT pilot to finish and stop its queue
+.\.ven\Scripts\python.exe -m scripts.cifar10dvs_dth_arch_search.seven_model_full --pc 2
+
+# PC3 - 11 fresh runs
+.\.ven\Scripts\python.exe -m scripts.cifar10dvs_dth_arch_search.seven_model_full --pc 3

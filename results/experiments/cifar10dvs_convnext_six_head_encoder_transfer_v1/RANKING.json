@@ -1,0 +1,61 @@
+{
+  "rows": [
+    {
+      "above_target": true,
+      "model": "SE_adLIF",
+      "seed": 41011,
+      "trial": "SE_adLIF/dth_encoder96",
+      "validation_accuracy": 0.8488888888888889,
+      "validation_correct": 1528
+    },
+    {
+      "above_target": true,
+      "model": "MT_SE_adLIF",
+      "seed": 41011,
+      "trial": "MT_SE_adLIF/dth_encoder96",
+      "validation_accuracy": 0.8427777777777777,
+      "validation_correct": 1517
+    },
+    {
+      "above_target": true,
+      "model": "LT_DTH_SE_adLIF",
+      "seed": 41011,
+      "trial": "LT_DTH_SE_adLIF/dth_encoder96",
+      "validation_accuracy": 0.8472222222222222,
+      "validation_correct": 1525
+    },
+    {
+      "above_target": true,
+      "model": "MT_TC_SE_adLIF",
+      "seed": 41011,
+      "trial": "MT_TC_SE_adLIF/dth_encoder96",
+      "validation_accuracy": 0.8427777777777777,
+      "validation_correct": 1517
+    },
+    {
+      "above_target": true,
+      "model": "AMT_SE_adLIF",
+      "seed": 41011,
+      "trial": "AMT_SE_adLIF/dth_encoder96",
+      "validation_accuracy": 0.8516666666666667,
+      "validation_correct": 1533
+    },
+    {
+      "above_target": true,
+      "model": "SA_MT_SE_adLIF",
+      "seed": 41011,
+      "trial": "SA_MT_SE_adLIF/dth_encoder96",
+      "validation_accuracy": 0.8516666666666667,
+      "validation_correct": 1533
+    }
+  ],
+  "source": {
+    "checkpoint": "results/experiments/cifar10dvs_dth_convnext_temporal_detail_v1/convnext_eight_temporal96/CIFAR10DVS/seed_36007/ckpt/best-epoch-136.ckpt",
+    "checkpoint_sha256": "964da76f8710064ff764fc9ab06671b1ec7826209849c5a5154ec3d0f6bdc0eb",
+    "result": "results/experiments/cifar10dvs_dth_convnext_temporal_detail_v1/convnext_eight_temporal96/CIFAR10DVS/seed_36007/RESULT.json",
+    "result_sha256": "a3fddbf0ba699c3c3e22b22cacb929323a2df806b816a9190ada0662be7fbd16",
+    "source_seed": 36007,
+    "source_validation_accuracy": 0.8477777777777777
+  },
+  "test_evaluated": false
+}
