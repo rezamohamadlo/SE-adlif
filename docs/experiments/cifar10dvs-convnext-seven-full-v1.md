@@ -10,7 +10,7 @@ Reuse only the finished SE-adLIF and MT pilot runs at seed `41011`, with the ori
 | PC2 | MT-TC, AMT and SA-MT | MT, MT-TC, AMT and SA-MT at 42013 and 43019 | 11 |
 | PC3 | | SE-adLIF, DTH and LT-DTH at 45007. MT, MT-TC, AMT and SA-MT at 44021 and 45007 | 11 |
 
-On PC1 and PC2, wait for the first pilot model’s completion message and `RESULT.json`. The pilot queue automatically advances. Stop it with `Ctrl+C` once the first model is complete, then launch the new command for that PC. PC3's queue can start independently. Append `--check-only` to any line in [command.txt](../../command.txt) to check the model, event cache and weights. Repeat the same line after an interrupted full run to resume it from its optimizer checkpoint.
+On PC1 and PC2, wait for the first pilot model’s completion message and `RESULT.json`. The pilot queue automatically advances. Stop it with `Ctrl+C` once the first model is complete, then launch `scripts.cifar10dvs_dth_arch_search.seven_model_full --pc N` in Python module mode. PC3's queue can start independently. Append `--check-only` to check the model, event cache and weights. Repeat the same command after an interruption to resume from the optimizer checkpoint. The newer study has its own [confirmation guide](cifar10dvs-five-seed-confirmation-v1.md).
 
 Each PC needs the previous pilot’s `PILOT_DATA_MANIFEST.json` and `pilot_frames_packed.npy` under `data/CIFAR10DVS/`. A PC that still needs the shared event cache and backbone can copy the `data` folder from the existing transfer package into its checkout root.
 
